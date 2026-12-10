@@ -534,6 +534,18 @@ public class MainActivity extends FragmentActivity {
     }
 
     private void requestVoiceInput(EditText target){
+        if(getSharedPreferences("dandan_state",MODE_PRIVATE).getBoolean("voice_data_consent",false)){
+            requestVoicePermission(target);return;
+        }
+        new AlertDialog.Builder(this).setTitle("语音输入说明")
+            .setMessage("语音识别由设备当前的语音服务提供，可能需要联网并由该服务处理音频。蛋蛋不会在未获麦克风权限时录音。")
+            .setNegativeButton("取消",null).setPositiveButton("我已了解",(d,w)->{
+                getSharedPreferences("dandan_state",MODE_PRIVATE).edit().putBoolean("voice_data_consent",true).apply();
+                requestVoicePermission(target);
+            }).show();
+    }
+
+    private void requestVoicePermission(EditText target){
         pendingVoiceInput=target;
         if(android.os.Build.VERSION.SDK_INT>=23 && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){
             requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO},REQ_RECORD_AUDIO);
