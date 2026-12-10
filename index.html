@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的任务清单</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #f4f6fb; color: #202534; padding: 28px 16px; }
+    main { width: min(100%, 620px); margin: 0 auto; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    .subtitle { margin: 0 0 24px; color: #697386; }
+    .panel { background: white; border-radius: 18px; padding: 18px; box-shadow: 0 8px 28px #26324a12; }
+    form { display: flex; gap: 8px; }
+    input { min-width: 0; flex: 1; padding: 13px 14px; border: 1px solid #d8deea; border-radius: 12px; font: inherit; }
+    button { border: 0; border-radius: 12px; padding: 12px 16px; font: inherit; cursor: pointer; }
+    .add { background: #2563eb; color: white; font-weight: 600; }
+    .filters { display: flex; gap: 8px; margin: 18px 0 12px; flex-wrap: wrap; }
+    .filter { background: #eef1f7; color: #4b5568; padding: 8px 12px; }
+    .filter.active { background: #dce8ff; color: #1749ad; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { display: flex; align-items: center; gap: 10px; padding: 13px 2px; border-bottom: 1px solid #edf0f5; }
+    li:last-child { border-bottom: 0; }
+    li span { flex: 1; overflow-wrap: anywhere; }
+    li.done span { color: #929aaa; text-decoration: line-through; }
+    .delete { background: #fff0f0; color: #b42318; padding: 7px 10px; }
+    .empty { color: #8a93a4; text-align: center; padding: 26px 8px; }
+    .count { color: #7a8496; font-size: 13px; margin: 14px 2px 0; }
+    @media (max-width: 420px) { body { padding: 20px 12px; } .panel { padding: 14px; } .add { padding-inline: 13px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>我的任务清单</h1>
+    <p class="subtitle">把想做的事一件件完成。</p>
+    <section class="panel" aria-label="任务管理">
+      <form id="task-form">
+        <input id="task-input" type="text" placeholder="输入一项任务…" maxlength="120" autocomplete="off" required>
+        <button class="add" type="submit">添加</button>
+      </form>
+      <nav class="filters" aria-label="筛选任务">
+        <button class="filter active" type="button" data-filter="all">全部</button>
+        <button class="filter" type="button" data-filter="active">未完成</button>
+        <button class="filter" type="button" data-filter="done">已完成</button>
+      </nav>
+      <ul id="task-list"></ul>
+      <p class="count" id="task-count"></p>
+    </section>
+  </main>
+  <script>
+    const STORAGE_KEY = "my-first-ai-tool-tasks";
+    const form = document.querySelector("#task-form");
+    const input = document.querySelector("#task-input");
+    const list = document.querySelector("#task-list");
+    const count = document.querySelector("#task-count");
+    const filterButtons = document.querySelectorAll("[data-filter]");
+    let tasks = [];
+    let currentFilter = "all";
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (Array.isArray(saved)) tasks = saved;
+    } catch { tasks = []; }
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    }
+
+    function render() {
+      list.replaceChildren();
+      const visible = tasks.filter(task =>
+        currentFilter === "all" ||
+        (currentFilter === "active" && !task.done) ||
+        (currentFilter === "done" && task.done)
+      );
+
+      if (visible.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "empty";
+        empty.textContent = tasks.length ? "这个分类暂时没有任务" : "还没有任务，添加第一项吧！";
+        list.append(empty);
+      }
+
+      visible.forEach(task => {
+        const item = document.createElement("li");
+        if (task.done) item.classList.add("done");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.done;
+        checkbox.setAttribute("aria-label", "标记任务完成");
+        checkbox.addEventListener("change", () => {
+          task.done = checkbox.checked;
+          save();
+          render();
+        });
+
+        const label = document.createElement("span");
+        label.textContent = task.text;
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "delete";
+        remove.textContent = "删除";
+        remove.addEventListener("click", () => {
+          tasks = tasks.filter(item => item.id !== task.id);
+          save();
+          render();
+        });
+
+        item.append(checkbox, label, remove);
+        list.append(item);
+      });
+
+      const remaining = tasks.filter(task => !task.done).length;
+      count.textContent = `共 ${tasks.length} 项任务，剩余 ${remaining} 项未完成`;
+      filterButtons.forEach(button => {
+        const active = button.dataset.filter === currentFilter;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      tasks.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2), text, done: false });
+      input.value = "";
+      save();
+      render();
+      input.focus();
+    });
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        currentFilter = button.dataset.filter;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
