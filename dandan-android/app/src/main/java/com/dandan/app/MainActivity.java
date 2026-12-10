@@ -611,7 +611,7 @@ public class MainActivity extends FragmentActivity {
         EditText query=new EditText(this);query.setSingleLine(true);query.setTextSize(14);query.setHint("输入要查找的问题…");
         searchBox.addView(query,lp(-1,50));
         Button go=new Button(this);go.setText("搜索");searchBox.addView(go,lp(-1,46));
-        TextView result=text("搜索结果会显示在这里。联网搜索需要在服务端明确启用；未获同意前不会发起可能产生费用的搜索。",13,muted,false);
+        TextView result=text("搜索结果会显示在这里。联网搜索使用 Tavily 每月免费额度；额度耗尽后停止，不自动切换付费服务。服务端需要配置搜索密钥。",13,muted,false);
         result.setPadding(0,dp(10),0,dp(10));result.setAutoLinkMask(Linkify.WEB_URLS);result.setLinksClickable(true);result.setMovementMethod(LinkMovementMethod.getInstance());
         searchBox.addView(result);
         LinearLayout.LayoutParams sp=lp(-1,-2);sp.setMargins(dp(16),dp(4),dp(16),dp(10));body.addView(searchBox,sp);
