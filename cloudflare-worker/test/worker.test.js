@@ -42,3 +42,19 @@ test("chat endpoint rejects invalid access code before calling Gemini", async ()
   });
   assert.equal(response.status, 401);
 });
+
+test("search is disabled unless explicit server-side opt-in is set", async () => {
+  const request = new Request("https://unit.test/v1/search", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "authorization": "Bearer this-is-a-long-test-access-code"
+    },
+    body: JSON.stringify({ message: "latest news" })
+  });
+  const response = await worker.fetch(request, {
+    GEMINI_API_KEY: "test-key",
+    APP_ACCESS_CODE: "this-is-a-long-test-access-code"
+  });
+  assert.equal(response.status, 403);
+});
