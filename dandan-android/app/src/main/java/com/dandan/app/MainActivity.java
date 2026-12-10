@@ -35,6 +35,10 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.biometric.BiometricManager;
+import androidx.biometric.BiometricPrompt;
+import androidx.core.content.ContextCompat;
 import android.text.util.Linkify;
 import android.text.method.LinkMovementMethod;
 
@@ -62,6 +66,8 @@ public class MainActivity extends Activity {
     private EditText pendingVoiceInput;
     private TextToSpeech speechOutput;
     private static final int REQ_PICK_IMAGE = 703;
+    private boolean appUnlocked = true;
+    private boolean authShowing = false;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -565,7 +571,8 @@ public class MainActivity extends Activity {
         }
         Button add=new Button(this);add.setText("＋ 添加一条记忆");panel.addView(add,lp(-1,46));add.setOnClickListener(v->editMemory(-1));
         LinearLayout.LayoutParams p=lp(-1,-2);p.setMargins(dp(18),dp(8),dp(18),dp(8));body.addView(panel,p);
-        card("隐私与安全","访问码通过 Android Keystore 加密保存。","敏感操作需确认 · 备份与日志开发中",null);
+        card("应用锁","生物识别优先，独立 APP 密码备用。",getSharedPreferences("dandan_state",MODE_PRIVATE).getBoolean("app_lock",false)?"已开启 · 点击管理":"未开启 · 点击设置",()->showLockSettings());
+        card("隐私与安全","访问码、聊天、记忆和提醒使用 Android Keystore 加密保存。","敏感操作需确认 · 备份与日志开发中",null);
         card("模型设置","Gemini 优先；不自动切换付费模型。","付费调用默认不启用",null);
     }
 
@@ -601,6 +608,77 @@ public class MainActivity extends Activity {
             }).show();
     }
     
+    private boolean isAppLockEnabled(){
+        return getSharedPreferences("dandan_state",MODE_PRIVATE).getBoolean("app_lock",false);
+    }
+
+    private void showLockSettings(){
+        if(isAppLockEnabled()){
+            EditText password=new EditText(this);password.setSingleLine(true);password.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);password.setHint("输入 APP 密码以关闭应用锁");
+            new AlertDialog.Builder(this).setTitle("关闭应用锁").setView(password).setNegativeButton("取消",null)
+                .setPositiveButton("关闭",(d,w)->{
+                    if(PasswordVault.verify(this,password.getText().toString())){
+                        getSharedPreferences("dandan_state",MODE_PRIVATE).edit().putBoolean("app_lock",false).apply();appUnlocked=true;render();
+                    }else Toast.makeText(this,"密码不正确。",Toast.LENGTH_SHORT).show();
+                }).show();
+        }else showSetAppPassword();
+    }
+
+    private void showSetAppPassword(){
+        LinearLayout form=column();form.setPadding(dp(18),dp(8),dp(18),0);
+        EditText first=new EditText(this);first.setSingleLine(true);first.setHint("设置 APP 密码（至少 8 位）");first.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);form.addView(first);
+        EditText second=new EditText(this);second.setSingleLine(true);second.setHint("再次输入密码");second.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);form.addView(second);
+        new AlertDialog.Builder(this).setTitle("设置应用锁").setMessage("可用手机生物识别快速解锁，APP 密码作为备用。").setView(form)
+            .setNegativeButton("取消",null).setPositiveButton("保存并开启",(d,w)->{
+                String a=first.getText().toString(),b=second.getText().toString();
+                if(a.length()<8||!a.equals(b)){Toast.makeText(this,"请确认两次密码一致，且至少 8 位。",Toast.LENGTH_LONG).show();return;}
+                try{PasswordVault.set(this,a);getSharedPreferences("dandan_state",MODE_PRIVATE).edit().putBoolean("app_lock",true).apply();appUnlocked=true;render();}
+                catch(Exception e){Toast.makeText(this,"密码保存失败，请重试。",Toast.LENGTH_LONG).show();}
+            }).show();
+    }
+
+    private void authenticateAppLock(){
+        if(authShowing||appUnlocked||!isAppLockEnabled())return;
+        authShowing=true;
+        if(!PasswordVault.hasPassword(this)){authShowing=false;showSetAppPassword();return;}
+        BiometricManager manager=BiometricManager.from(this);
+        if(manager.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG)!=BiometricManager.BIOMETRIC_SUCCESS){
+            authShowing=false;showPasswordUnlockDialog();return;
+        }
+        BiometricPrompt prompt=new BiometricPrompt(this,ContextCompat.getMainExecutor(this),new BiometricPrompt.AuthenticationCallback(){
+            @Override public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result){
+                authShowing=false;appUnlocked=true;
+            }
+            @Override public void onAuthenticationError(int code,CharSequence message){
+                authShowing=false;showPasswordUnlockDialog();
+            }
+        });
+        BiometricPrompt.PromptInfo info=new BiometricPrompt.PromptInfo.Builder()
+            .setTitle("解锁蛋蛋").setSubtitle("验证身份后继续使用")
+            .setNegativeButtonText("使用 APP 密码").build();
+        prompt.authenticate(info);
+    }
+
+    private void showPasswordUnlockDialog(){
+        EditText password=new EditText(this);password.setSingleLine(true);password.setHint("输入 APP 密码");
+        password.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        new AlertDialog.Builder(this).setTitle("解锁蛋蛋").setMessage("请使用备用 APP 密码验证身份。")
+            .setView(password).setCancelable(false).setPositiveButton("解锁",(d,w)->{
+                if(PasswordVault.verify(this,password.getText().toString()))appUnlocked=true;
+                else Toast.makeText(this,"密码不正确，应用仍处于锁定状态。",Toast.LENGTH_LONG).show();
+            }).show();
+    }
+
+    @Override protected void onResume(){
+        super.onResume();
+        if(isAppLockEnabled()&&!appUnlocked)authenticateAppLock();
+    }
+
+    @Override protected void onPause(){
+        if(isAppLockEnabled())appUnlocked=false;
+        super.onPause();
+    }
+
     private static class Mascot extends View {
         private final Paint p=new Paint(3);
         Mascot(Activity a){super(a);setLayerType(View.LAYER_TYPE_SOFTWARE,null);}
