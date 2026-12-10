@@ -38,6 +38,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.fragment.app.FragmentActivity;
 import androidx.biometric.BiometricManager;
 import androidx.biometric.BiometricPrompt;
 import androidx.core.content.ContextCompat;
@@ -55,7 +56,7 @@ import java.io.InputStream;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-public class MainActivity extends Activity {
+public class MainActivity extends FragmentActivity {
     private final int bg = Color.rgb(255, 250, 244);
     private final int purple = Color.rgb(151, 126, 205);
     private final int ink = Color.rgb(74, 64, 83);
