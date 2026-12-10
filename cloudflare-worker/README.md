@@ -5,8 +5,10 @@ Worker 名称：`dandan-ai`
 
 ## API
 - `GET /health`：健康检查，不返回任何密钥。
-- `POST /v1/chat`：需要 `Authorization: Bearer <APP_ACCESS_CODE>`。
-- JSON 请求：`{"message":"你好","history":"可选的近期对话文本" }`
+- `POST /v1/chat`：需要 `Authorization: Bearer <APP_ACCESS_CODE>`；支持文本和受限大小的 JPG/PNG/WebP 图片理解。
+- `POST /v1/search`：同样需要访问码；只有显式设置 `ALLOW_PAID_SEARCH=true` 才启用联网搜索并返回引用来源。
+- 文本请求：`{"message":"你好","history":"可选的近期对话文本" }`
+- 图片请求可额外传入 `image: {"data":"base64","mimeType":"image/jpeg"}`。
 - JSON 响应：`{"reply":"...","model":"gemini-3.8-flash"}`
 
 ## Secrets / Variables
