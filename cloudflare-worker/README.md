@@ -9,15 +9,16 @@ Worker 名称：`dandan-ai`
 - JSON 请求：`{"message":"你好","history":"可选的近期对话文本" }`
 - JSON 响应：`{"reply":"...","model":"gemini-3.8-flash"}`
 
-## Secrets
+## Secrets / Variables
 在 Cloudflare Worker 的 Settings → Variables and Secrets 中配置：
 - `GEMINI_API_KEY`：Google AI Studio API Key（Secret）
 - `APP_ACCESS_CODE`：独立访问码（Secret，建议至少 24 个随机字符）
+- `ALLOW_PAID_SEARCH`：普通变量，默认不设置（等同关闭）。只有在用户明确同意可能产生费用的联网搜索后，才可设为文本 `true`。
 
 不要把任何 Secret 写入 Android 源码或 APK。
 
 ## 部署注意
-本文件尚未自动部署到 Cloudflare。部署前应先确认现有 Worker 当前版本及回滚点，再将 `src/index.js` 发布。此 Worker 只调用固定的 Gemini 模型，不做自动模型回退；遇到额度/速率限制时返回错误，不尝试其他模型或服务。
+本文件尚未自动部署到 Cloudflare。部署前应先确认现有 Worker 当前版本及回滚点，再将 `src/index.js` 发布。此 Worker 只调用固定的 Gemini 模型，不做自动模型回退；遇到额度/速率限制时返回错误，不尝试其他模型或服务。`/v1/search` 使用 Google Search grounding，必须显式设置 `ALLOW_PAID_SEARCH=true` 才会调用；默认关闭以防止未经同意的潜在费用。
 
 ## 费用边界
 代码不主动选择其他模型，但 Google API 项目的计费状态仍由 Google AI Studio / Google Cloud 项目决定。若要求严格避免付费，需确保该 API 项目没有启用付费结算，并检查 AI Studio 的免费层级与配额；单靠客户端或 Worker 代码无法判断账户是否会对请求收费。
