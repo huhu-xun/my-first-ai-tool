@@ -663,6 +663,7 @@ public class MainActivity extends FragmentActivity {
         android.graphics.drawable.GradientDrawable shape=new android.graphics.drawable.GradientDrawable();shape.setColor(Color.WHITE);shape.setCornerRadius(dp(18));panel.setBackground(shape);
         TextView title=text("我的提醒",16,ink,true);panel.addView(title);
         TextView list=text(reminderSummary(),13,muted,false);list.setPadding(0,dp(8),0,dp(10));panel.addView(list);
+        list.setOnClickListener(v->showReminderList());
         Button add=new Button(this);add.setText("＋ 添加提醒");panel.addView(add,lp(-1,46));
         add.setOnClickListener(v->addReminder(list));
         LinearLayout.LayoutParams p=lp(-1,-2);p.setMargins(dp(18),dp(8),dp(18),dp(8));body.addView(panel,p);
@@ -684,6 +685,32 @@ public class MainActivity extends FragmentActivity {
         return out.length()==0?"还没有安排提醒。":out.toString().trim();
     }
 
+    private void showReminderList(){
+        JSONArray items=loadReminders();if(items.length()==0){Toast.makeText(this,"还没有提醒。",Toast.LENGTH_SHORT).show();return;}
+        String[] labels=new String[items.length()];
+        for(int i=0;i<items.length();i++){
+            JSONObject item=items.optJSONObject(i);long when=item==null?0:item.optLong("when",0);
+            labels[i]=(item==null?"提醒":item.optString("title"))+" · "+DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT).format(new java.util.Date(when));
+        }
+        new AlertDialog.Builder(this).setTitle("提醒管理").setItems(labels,(d,index)->{
+            JSONObject selected=items.optJSONObject(index);if(selected==null)return;
+            new AlertDialog.Builder(this).setTitle(selected.optString("title")).setItems(new String[]{"删除提醒"},(x,y)->{
+                cancelReminder(selected);
+                JSONArray updated=new JSONArray();for(int i=0;i<items.length();i++)if(i!=index)updated.put(items.opt(i));
+                saveReminderItems(updated);render();
+            }).show();
+        }).show();
+    }
+
+    private void saveReminderItems(JSONArray items){SecureStore.put(this,"reminder_items",items.toString());}
+
+    private void cancelReminder(JSONObject item){
+        long when=item.optLong("when",0);int id=(int)(when%Integer.MAX_VALUE);
+        Intent intent=new Intent(this,ReminderReceiver.class);
+        PendingIntent pending=PendingIntent.getBroadcast(this,id,intent,PendingIntent.FLAG_NO_CREATE|PendingIntent.FLAG_IMMUTABLE);
+        if(pending!=null){AlarmManager alarms=(AlarmManager)getSystemService(ALARM_SERVICE);if(alarms!=null)alarms.cancel(pending);pending.cancel();}
+    }
+
     private void addReminder(TextView list){
         EditText titleInput=new EditText(this);titleInput.setSingleLine(true);titleInput.setHint("提醒内容，例如：记得休息一下");
         new AlertDialog.Builder(this).setTitle("添加提醒").setView(titleInput)
@@ -701,7 +728,7 @@ public class MainActivity extends FragmentActivity {
                         scheduleReminder(title,selected.getTimeInMillis());
                         JSONArray items=loadReminders();JSONObject item=new JSONObject();
                         try{item.put("id",(int)(System.currentTimeMillis()%Integer.MAX_VALUE));item.put("title",title);item.put("when",selected.getTimeInMillis());items.put(item);}catch(Exception ignored){}
-                        SecureStore.put(this,"reminder_items",items.toString());
+                        saveReminderItems(items);
                         list.setText(reminderSummary());
                         Toast.makeText(this,"提醒已安排。",Toast.LENGTH_SHORT).show();
                     },now.get(Calendar.HOUR_OF_DAY),now.get(Calendar.MINUTE),true).show();
