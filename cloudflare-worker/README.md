@@ -25,3 +25,15 @@ Worker 名称：`dandan-ai`
 
 ## 费用边界
 代码不主动选择其他模型，但 Google API 项目的计费状态仍由 Google AI Studio / Google Cloud 项目决定。若要求严格避免付费，需确保该 API 项目没有启用付费结算，并检查 AI Studio 的免费层级与配额；单靠客户端或 Worker 代码无法判断账户是否会对请求收费。
+
+
+## 通过 GitHub Actions 部署（尚未执行）
+仓库已准备 `.github/workflows/deploy-dandan-worker.yml`，只允许手动触发。要启用它：
+1. 在 Cloudflare 为现有 `dandan-ai` Worker 创建一个最小权限 API Token，权限为该 Worker 的 **Editor**（只部署现有 Worker，不需要创建/删除权限）。
+2. 在 Cloudflare Workers & Pages 概览复制 Account ID。
+3. 在 GitHub 仓库 Settings → Secrets and variables → Actions 中添加：
+   - `CLOUDFLARE_API_TOKEN`
+   - `CLOUDFLARE_ACCOUNT_ID`
+4. 在 Actions 页面手动运行 “Deploy Dandan Worker”。
+
+不要把 Token 发到聊天中。部署工作流尚未运行；当前 Worker 线上代码尚未被检查或替换。现有 `GEMINI_API_KEY` 和 `APP_ACCESS_CODE` 需要继续保留在 Cloudflare Secrets 中。
