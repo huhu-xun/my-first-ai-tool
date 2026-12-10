@@ -62,16 +62,11 @@ export default {
       return json({ error: "图片格式不支持或文件过大，请使用 JPG、PNG 或 WebP 图片。" }, 400);
     }
     const supportedDocuments = [
-      "application/pdf", "text/plain", "text/csv", "text/markdown", "text/html", "application/json",
-      "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/msword",
-      "application/vnd.openxmlformats-officedocument.wordprocessingml.template", "application/vnd.oasis.opendocument.text",
-      "application/vnd.openxmlformats-officedocument.presentationml.presentation", "application/vnd.ms-powerpoint",
-      "application/vnd.oasis.opendocument.presentation", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      "application/vnd.ms-excel", "application/vnd.oasis.opendocument.spreadsheet"
+      "application/pdf", "text/plain", "text/csv", "text/markdown", "text/html", "application/json"
     ];
     if (isDocument && (!document || typeof document.data !== "string" || document.data.length > 11_000_000 ||
         !supportedDocuments.includes(document.mimeType))) {
-      return json({ error: "文件格式不支持或文件超过 8 MB。请使用 PDF、Office、OpenDocument、TXT、CSV、Markdown、HTML 或 JSON 文件。" }, 400);
+      return json({ error: "文件格式不支持或文件超过 8 MB。请使用 PDF、TXT、CSV、Markdown、HTML 或 JSON 文件；Office/OpenDocument 暂未开放。" }, 400);
     }
 
     // Search is performed with Tavily's free monthly credits; no paid Google Search fallback.
