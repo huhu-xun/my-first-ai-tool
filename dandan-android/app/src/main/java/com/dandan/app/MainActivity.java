@@ -11,6 +11,8 @@ import android.graphics.Canvas;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
+import android.database.Cursor;
+import android.provider.OpenableColumns;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Path;
@@ -66,6 +68,7 @@ public class MainActivity extends Activity {
     private EditText pendingVoiceInput;
     private TextToSpeech speechOutput;
     private static final int REQ_PICK_IMAGE = 703;
+    private static final int REQ_PICK_DOCUMENT = 704;
     private boolean appUnlocked = true;
     private boolean authShowing = false;
 
@@ -183,8 +186,10 @@ public class MainActivity extends Activity {
         Button send=new Button(this);send.setText("发送");composer.addView(send,lp(68,48));
         Button mic=new Button(this);mic.setText("语音");composer.addView(mic,lp(58,48));
         mic.setOnClickListener(v->requestVoiceInput(input));
-        Button image=new Button(this);image.setText("图片");composer.addView(image,lp(58,48));
+        Button image=new Button(this);image.setText("图片");composer.addView(image,lp(54,48));
         image.setOnClickListener(v->openImagePicker());
+        Button file=new Button(this);file.setText("文件");composer.addView(file,lp(54,48));
+        file.setOnClickListener(v->openDocumentPicker());
         send.setOnClickListener(v->{
             String value=input.getText().toString().trim();
             if(value.isEmpty() || sending) return;
@@ -340,6 +345,94 @@ public class MainActivity extends Activity {
                 }else sendImageToDandan(access,encoded);
             }catch(Exception e){Toast.makeText(this,"暂时无法读取这张图片。",Toast.LENGTH_LONG).show();}
         }
+        if(requestCode==REQ_PICK_DOCUMENT&&resultCode==RESULT_OK&&data!=null&&data.getData()!=null){
+            try{
+                Uri uri=data.getData();String mime=getContentResolver().getType(uri);String name=getDocumentName(uri);
+                if(mime==null)mime=guessMime(name);
+                if(!isSupportedDocumentMime(mime)){Toast.makeText(this,"目前支持 PDF、TXT、CSV、Markdown、HTML 和 JSON 文件。",Toast.LENGTH_LONG).show();return;}
+                byte[] bytes=readDocumentBytes(uri);
+                if(bytes==null){Toast.makeText(this,"文件超过 8 MB 或读取失败。",Toast.LENGTH_LONG).show();return;}
+                String encoded=Base64.encodeToString(bytes,Base64.NO_WRAP);
+                final String selectedMime=mime,selectedName=name;
+                new AlertDialog.Builder(this).setTitle("上传文件给蛋蛋？")
+                    .setMessage("文件将通过加密连接上传到 Google Gemini 文件服务用于分析，并由 Google 自动清理（通常 48 小时内）。请勿上传你不愿交给第三方处理的敏感文件。")
+                    .setNegativeButton("取消",null).setPositiveButton("同意并继续",(d,w)->{
+                        String access=SecureStore.get(this,"worker_access_code","");
+                        if(access.isEmpty())showDocumentAccessDialog(selectedName,selectedMime,encoded);
+                        else sendDocumentToDandan(access,selectedName,selectedMime,encoded);
+                    }).show();
+            }catch(Exception e){Toast.makeText(this,"暂时无法读取这个文件。",Toast.LENGTH_LONG).show();}
+        }
+    }
+
+    private void openDocumentPicker(){
+        Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);intent.setType("*/*");
+        intent.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"application/pdf","text/plain","text/csv","text/markdown","text/html","application/json"});
+        startActivityForResult(intent,REQ_PICK_DOCUMENT);
+    }
+
+    private String getDocumentName(Uri uri){
+        String name="document";
+        try(Cursor cursor=getContentResolver().query(uri,null,null,null,null)){
+            if(cursor!=null&&cursor.moveToFirst()){
+                int column=cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                if(column>=0)name=cursor.getString(column);
+            }
+        }catch(Exception ignored){}
+        return name;
+    }
+
+    private String guessMime(String name){
+        String n=name.toLowerCase(Locale.ROOT);
+        if(n.endsWith(".pdf"))return "application/pdf";
+        if(n.endsWith(".csv"))return "text/csv";
+        if(n.endsWith(".md"))return "text/markdown";
+        if(n.endsWith(".html")||n.endsWith(".htm"))return "text/html";
+        if(n.endsWith(".json"))return "application/json";
+        return "text/plain";
+    }
+
+    private boolean isSupportedDocumentMime(String mime){
+        return "application/pdf".equals(mime)||"text/plain".equals(mime)||"text/csv".equals(mime)
+            ||"text/markdown".equals(mime)||"text/html".equals(mime)||"application/json".equals(mime);
+    }
+
+    private byte[] readDocumentBytes(Uri uri)throws Exception{
+        try(InputStream in=getContentResolver().openInputStream(uri);ByteArrayOutputStream out=new ByteArrayOutputStream()){
+            if(in==null)return null;byte[] buffer=new byte[8192];int count,total=0;
+            while((count=in.read(buffer))!=-1){total+=count;if(total>8*1024*1024)return null;out.write(buffer,0,count);}
+            return out.toByteArray();
+        }
+    }
+
+    private void showDocumentAccessDialog(String name,String mime,String encoded){
+        EditText code=new EditText(this);code.setSingleLine(true);code.setHint("输入 APP_ACCESS_CODE");
+        code.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        new AlertDialog.Builder(this).setTitle("连接蛋蛋服务").setView(code).setNegativeButton("取消",null)
+            .setPositiveButton("保存并分析",(d,w)->{
+                String value=code.getText().toString().trim();
+                if(value.length()<16){Toast.makeText(this,"访问码长度不正确。",Toast.LENGTH_SHORT).show();return;}
+                SecureStore.put(this,"worker_access_code",value);sendDocumentToDandan(value,name,mime,encoded);
+            }).show();
+    }
+
+    private void sendDocumentToDandan(String access,String name,String mime,String encoded){
+        if(sending)return;
+        String question="请阅读并分析这个文件。先概括主要内容，再整理重要信息；如果是表格，请说明字段和关键数据。";
+        JSONArray prior=loadChat();String history=chatHistory(prior);
+        JSONArray withUser=loadChat();withUser.put(messageObject("user","[文件] "+name+"：请分析这个文件。"));saveChat(withUser);
+        sending=true;
+        new Thread(()->DocumentApi.analyze(access,question,history,name,mime,encoded,new ChatApi.Callback(){
+            @Override public void onSuccess(String reply){
+                mainHandler.post(()->{
+                    JSONArray updated=loadChat();updated.put(messageObject("assistant",reply));saveChat(updated);
+                    sending=false;Toast.makeText(MainActivity.this,"蛋蛋已经读完文件。",Toast.LENGTH_SHORT).show();
+                    if(speechOutput!=null)speechOutput.speak(reply,TextToSpeech.QUEUE_ADD,null,"dandan_document_reply");
+                });
+            }
+            @Override public void onError(String error){mainHandler.post(()->{sending=false;Toast.makeText(MainActivity.this,error,Toast.LENGTH_LONG).show();});}
+        })).start();
     }
 
     private String encodeImage(Uri uri)throws Exception{
