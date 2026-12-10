@@ -31,7 +31,6 @@ final class ChatApi {
             connection.setReadTimeout(60000);
             connection.setDoOutput(true);
             connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-            connection.setRequestProperty("Authorization", "Bearer " + accessCode);
             JSONObject body = new JSONObject();
             body.put("message", message);
             body.put("history", history == null ? "" : history);
