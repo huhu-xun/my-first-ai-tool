@@ -40,6 +40,14 @@ test("chat calls the fixed Cloudflare model and returns text", async () => {
   assert.equal(body.provider, "cloudflare-workers-ai");
 });
 
+test("chat parses the OpenAI-compatible choices message content shape", async () => {
+  const env = { AI: { async run() { return { choices: [{ message: { role: "assistant", content: "聊天连接正常。" } }] }; } } };
+  const response = await worker.fetch(post("/v1/chat", { message: "请只回复：聊天连接正常。" }), env);
+  const body = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(body.reply, "聊天连接正常。");
+});
+
 test("search uses Tavily and passes search context to Cloudflare AI", async () => {
   const originalFetch = globalThis.fetch;
   let aiPrompt = "";
