@@ -51,6 +51,7 @@ export default {
       if (rawBody.length > MAX_BODY_BYTES) return json({ error: "请求内容过大。" }, 413);
       body = JSON.parse(rawBody);
     } catch { return json({ error: "请求格式无效。" }, 400); }
+    if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "请求内容必须是 JSON 对象。" }, 400);
     const message = typeof body.message === "string" ? body.message.trim() : "";
     const history = typeof body.history === "string" ? body.history.slice(-MAX_HISTORY_CHARS) : "";
     if (!message || message.length > 5000) return json({ error: "消息不能为空，且不能超过 5000 字。" }, 400);
