@@ -22,7 +22,6 @@ final class SearchApi {
             connection.setReadTimeout(90000);
             connection.setDoOutput(true);
             connection.setRequestProperty("Content-Type","application/json; charset=utf-8");
-            connection.setRequestProperty("Authorization","Bearer "+accessCode);
             JSONObject body=new JSONObject();body.put("message",query);
             try(OutputStream out=connection.getOutputStream()){out.write(body.toString().getBytes(StandardCharsets.UTF_8));}
             int status=connection.getResponseCode();
