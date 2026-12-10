@@ -418,7 +418,59 @@ public class MainActivity extends Activity {
             requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},702);
         }
     }
-    private void showMine(){heading("MY DANDAN","我的蛋蛋","人格、记忆、隐私与应用设置。");card("蛋蛋的人格","温暖、聪明、俏皮，也有独立判断。","已确定设计",null);card("记忆管理","查看、修改和删除长期记忆。","后续接入",null);card("隐私与安全","密钥保护、访问验证、操作记录。","基础安全待完善",null);card("模型设置","免费模型优先，任何付费调用先征求同意。","当前规划：Gemini",null);}
+    private void showMine(){
+        heading("MY DANDAN","我的蛋蛋","人格、记忆、隐私与应用设置。");
+        card("蛋蛋的人格","温暖、聪明、俏皮，也有独立判断。","建议型自主权限 · 未经同意不擅自执行",null);
+        LinearLayout panel=column();panel.setPadding(dp(16),dp(14),dp(16),dp(14));
+        android.graphics.drawable.GradientDrawable shape=new android.graphics.drawable.GradientDrawable();shape.setColor(Color.WHITE);shape.setCornerRadius(dp(18));panel.setBackground(shape);
+        TextView title=text("我们的记忆",16,ink,true);panel.addView(title);
+        TextView desc=text("重要的共同经历可以保存在本机；你可以随时编辑或删除。",12,muted,false);desc.setPadding(0,dp(5),0,dp(8));panel.addView(desc);
+        JSONArray memories=loadMemories();
+        if(memories.length()==0){TextView empty=text("还没有保存的长期记忆。",13,muted,false);panel.addView(empty);}
+        for(int i=0;i<memories.length();i++){
+            JSONObject item=memories.optJSONObject(i);if(item==null)continue;
+            final int index=i;
+            TextView entry=text("• "+item.optString("title")+"\n"+item.optString("content"),13,ink,false);
+            entry.setPadding(0,dp(8),0,dp(8));panel.addView(entry);
+            entry.setOnClickListener(v->showMemoryActions(index));
+        }
+        Button add=new Button(this);add.setText("＋ 添加一条记忆");panel.addView(add,lp(-1,46));add.setOnClickListener(v->editMemory(-1));
+        LinearLayout.LayoutParams p=lp(-1,-2);p.setMargins(dp(18),dp(8),dp(18),dp(8));body.addView(panel,p);
+        card("隐私与安全","访问码通过 Android Keystore 加密保存。","敏感操作需确认 · 备份与日志开发中",null);
+        card("模型设置","Gemini 优先；不自动切换付费模型。","付费调用默认不启用",null);
+    }
+
+    private JSONArray loadMemories(){
+        try{return new JSONArray(getSharedPreferences("dandan_memories",MODE_PRIVATE).getString("items","[]"));}
+        catch(Exception e){return new JSONArray();}
+    }
+    private void saveMemories(JSONArray items){
+        getSharedPreferences("dandan_memories",MODE_PRIVATE).edit().putString("items",items.toString()).apply();
+    }
+    private void showMemoryActions(int index){
+        new AlertDialog.Builder(this).setTitle("记忆管理").setItems(new String[]{"编辑","删除"},(d,which)->{
+            if(which==0)editMemory(index);
+            else new AlertDialog.Builder(this).setMessage("确定删除这条记忆吗？").setNegativeButton("取消",null).setPositiveButton("删除",(x,y)->{
+                JSONArray items=loadMemories();JSONArray updated=new JSONArray();
+                for(int i=0;i<items.length();i++)if(i!=index)updated.put(items.opt(i));
+                saveMemories(updated);render();
+            }).show();
+        }).show();
+    }
+    private void editMemory(int index){
+        JSONArray items=loadMemories();JSONObject existing=index>=0?items.optJSONObject(index):null;
+        LinearLayout form=column();form.setPadding(dp(16),dp(8),dp(16),0);
+        EditText title=new EditText(this);title.setSingleLine(true);title.setHint("标题");if(existing!=null)title.setText(existing.optString("title"));form.addView(title);
+        EditText content=new EditText(this);content.setHint("记忆内容");content.setMinLines(3);if(existing!=null)content.setText(existing.optString("content"));form.addView(content);
+        new AlertDialog.Builder(this).setTitle(index>=0?"编辑记忆":"添加记忆").setView(form)
+            .setNegativeButton("取消",null).setPositiveButton("保存",(d,w)->{
+                String t=title.getText().toString().trim(),c=content.getText().toString().trim();
+                if(t.isEmpty()||c.isEmpty()){Toast.makeText(this,"标题和内容都要填写。",Toast.LENGTH_SHORT).show();return;}
+                JSONObject item=new JSONObject();try{item.put("title",t);item.put("content",c);item.put("updatedAt",System.currentTimeMillis());}catch(Exception ignored){}
+                if(index>=0)items.put(index,item);else items.put(item);
+                saveMemories(items);render();
+            }).show();
+    }
     
     private static class Mascot extends View {
         private final Paint p=new Paint(3);
