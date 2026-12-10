@@ -68,6 +68,7 @@ public class MainActivity extends FragmentActivity {
     private final ArrayList<TextView> navLabels = new ArrayList<>();
     private int selected = 0;
     private boolean searchDetailOpen = false;
+    private String pendingSearchQuery = "";
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private volatile boolean sending = false;
     private static final int REQ_RECORD_AUDIO = 701;
@@ -533,6 +534,7 @@ public class MainActivity extends FragmentActivity {
             new AlertDialog.Builder(this).setTitle("设备没有语音识别服务")
                 .setMessage("语音转文字需要 Android 语音识别服务。你可以先点输入框，再使用手机键盘上的麦克风进行听写；如果键盘也没有麦克风，请在系统设置中安装或启用语音输入服务。")
                 .setPositiveButton("使用键盘输入",(d,w)->{target.requestFocus();((android.view.inputmethod.InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(target,android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT);})
+                .setNeutralButton("语音设置",(d,w)->{try{startActivity(new Intent(android.provider.Settings.ACTION_VOICE_INPUT_SETTINGS));}catch(Exception e){startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS));}})
                 .setNegativeButton("知道了",null).show();
             return;
         }
@@ -575,7 +577,7 @@ public class MainActivity extends FragmentActivity {
     private void bubble(LinearLayout parent,String who,String value,boolean user) {
         LinearLayout b=column();b.setPadding(dp(13),dp(10),dp(13),dp(10));
         android.graphics.drawable.GradientDrawable d=new android.graphics.drawable.GradientDrawable();
-        d.setColor(user?Color.rgb(250,235,240):Color.WHITE);d.setCornerRadius(dp(16));b.setBackground(d);
+        d.setColor(user?Color.rgb(240,234,250):Color.WHITE);d.setCornerRadius(dp(16));b.setBackground(d);
         TextView name=text(who,11,purple,true);b.addView(name);
         TextView msg=text(value,14,ink,false);msg.setPadding(0,dp(4),0,0);b.addView(msg);
         LinearLayout.LayoutParams p=lp(-1,-2);p.setMargins(0,dp(5),0,dp(8));parent.addView(b,p);
@@ -586,18 +588,18 @@ public class MainActivity extends FragmentActivity {
         LinearLayout pageShell=beginScrollablePage();
         heading("DISCOVER","发现","从一个好奇的问题开始，慢慢探索。");
         card("联网搜索","查资料、核实消息、追踪最新动态。","进入搜索  →",()->{searchDetailOpen=true;render();});
-        card("灵感与主题","把感兴趣的话题整理成探索方向。","内容入口即将开放",null);
-        card("深度研究","多来源比较，梳理事实、观点与不确定处。","功能完善中",null);
-        card("图片创作","用文字描述想法，生成或编辑图片。","功能完善中",null);
+        card("主题探索","从科技、音乐、学习或生活开始发现新话题。","选择一个方向  →",()->showTopicPicker());
         endScrollablePage(pageShell);
     }
 
     private void showSearchDetail(){
+        LinearLayout pageShell=beginScrollablePage();
         heading("DISCOVER  /  SEARCH","联网搜索","输入问题，蛋蛋会检索网页并整理来源。");
         TextView back=text("‹  返回发现",14,purple,true);back.setPadding(dp(20),0,0,dp(10));
         back.setOnClickListener(v->{searchDetailOpen=false;render();});body.addView(back);
         LinearLayout searchBox=column();searchBox.setPadding(dp(16),dp(12),dp(16),dp(12));
         EditText query=new EditText(this);query.setSingleLine(true);query.setTextSize(15);query.setHint("例如：最近有哪些值得关注的消息？");
+        if(!pendingSearchQuery.isEmpty()){query.setText(pendingSearchQuery);pendingSearchQuery="";}
         searchBox.addView(query,lp(-1,52));
         Button go=new Button(this);go.setText("开始搜索");searchBox.addView(go,lp(-1,46));
         TextView result=text("搜索结果和来源会显示在这里。免费额度用完后会停止，不会自动切换付费服务。",13,muted,false);
@@ -608,6 +610,13 @@ public class MainActivity extends FragmentActivity {
             String q=query.getText().toString().trim();if(q.isEmpty())return;
             requireSearchDataConsent(()->runSearch("",q,result,go));
         });
+        endScrollablePage(pageShell);
+    }
+
+    private void showTopicPicker(){
+        String[] topics={"科技与 AI 的新动态","音乐与文化","学习方法与成长","生活方式与灵感"};
+        new AlertDialog.Builder(this).setTitle("想探索哪个方向？")
+            .setItems(topics,(d,which)->{pendingSearchQuery=topics[which];searchDetailOpen=true;render();}).show();
     }
 
     private void requireSearchDataConsent(Runnable proceed){
@@ -644,9 +653,7 @@ public class MainActivity extends FragmentActivity {
     }
     private void showWorkspace(){
         LinearLayout pageShell=beginScrollablePage();
-        heading("WORKSPACE","工作台","把资料、计划和正在做的事放在一起。");
-        card("个人知识库","保存重要资料，建立可搜索的知识空间。","开发中",null);
-        card("文件与项目","整理文件、跟踪项目进度。","开发中",null);
+        heading("WORKSPACE","提醒与日程","把需要记住的事安排好。");
         LinearLayout panel=column();panel.setPadding(dp(16),dp(14),dp(16),dp(14));
         android.graphics.drawable.GradientDrawable shape=new android.graphics.drawable.GradientDrawable();shape.setColor(Color.WHITE);shape.setCornerRadius(dp(18));panel.setBackground(shape);
         TextView title=text("我的提醒",16,ink,true);panel.addView(title);
@@ -757,7 +764,6 @@ public class MainActivity extends FragmentActivity {
         card("应用锁","生物识别优先，独立 APP 密码备用。",getSharedPreferences("dandan_state",MODE_PRIVATE).getBoolean("app_lock",false)?"已开启 · 点击管理":"未开启 · 点击设置",()->showLockSettings());
         card("备份与恢复","使用独立密码加密导出或恢复本地资料。","支持聊天、记忆和提醒",()->showBackupMenu());
         card("隐私与安全","聊天、记忆和提醒保存在本机加密存储中。","服务器接口不再要求访问码；请勿公开分享服务地址",null);
-        card("模型设置","Gemini 优先；不自动切换付费模型。","付费调用默认不启用",null);
         endScrollablePage(pageShell);
     }
 
