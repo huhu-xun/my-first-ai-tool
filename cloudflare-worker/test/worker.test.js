@@ -112,3 +112,70 @@ test("chat endpoint rejects JSON null bodies cleanly", async () => {
   });
   assert.equal(response.status, 400);
 });
+
+test("chat endpoint sends one fixed model and returns model text", async () => {
+  const originalFetch = globalThis.fetch;
+  let sent = null;
+  globalThis.fetch = async (url, options) => {
+    sent = { url: String(url), body: JSON.parse(options.body) };
+    return new Response(JSON.stringify({
+      steps: [{ type: "model_output", content: [{ type: "text", text: "你好，我是蛋蛋。" }] }]
+    }), { status: 200, headers: { "content-type": "application/json" } });
+  };
+  try {
+    const request = new Request("https://unit.test/v1/chat", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "authorization": "Bearer this-is-a-long-test-access-code"
+      },
+      body: JSON.stringify({ message: "你好" })
+    });
+    const response = await worker.fetch(request, {
+      GEMINI_API_KEY: "test-key",
+      APP_ACCESS_CODE: "this-is-a-long-test-access-code"
+    });
+    const body = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal(body.reply, "你好，我是蛋蛋。");
+    assert.equal(sent.body.model, "gemini-3.8-flash");
+    assert.equal(sent.body.store, false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("search endpoint only calls Google Search after explicit opt-in", async () => {
+  const originalFetch = globalThis.fetch;
+  let sent = null;
+  globalThis.fetch = async (url, options) => {
+    sent = JSON.parse(options.body);
+    return new Response(JSON.stringify({
+      steps: [{ type: "model_output", content: [{
+        type: "text", text: "搜索结果摘要",
+        annotations: [{ type: "url_citation", title: "官方资料", url: "https://example.com/source" }]
+      }] }]
+    }), { status: 200, headers: { "content-type": "application/json" } });
+  };
+  try {
+    const request = new Request("https://unit.test/v1/search", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "authorization": "Bearer this-is-a-long-test-access-code"
+      },
+      body: JSON.stringify({ message: "查找资料" })
+    });
+    const response = await worker.fetch(request, {
+      GEMINI_API_KEY: "test-key",
+      APP_ACCESS_CODE: "this-is-a-long-test-access-code",
+      ALLOW_PAID_SEARCH: "true"
+    });
+    const body = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal(sent.tools[0].type, "google_search");
+    assert.equal(body.citations[0].url, "https://example.com/source");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
