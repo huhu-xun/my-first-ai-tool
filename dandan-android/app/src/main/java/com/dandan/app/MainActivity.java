@@ -144,7 +144,13 @@ public class MainActivity extends Activity {
     }
 
     private void showChat() {
-        heading("CHAT WITH DANDAN","聊聊天吧","和蛋蛋说说话；对话记录保存在这台设备上。");
+        heading("CHAT WITH DANDAN","聊聊天吧","对话记录保存在本机，可创建、切换、重命名或删除。");
+        LinearLayout sessionBar=new LinearLayout(this);sessionBar.setPadding(dp(16),0,dp(16),dp(6));
+        Button newSession=new Button(this);newSession.setText("＋ 新对话");sessionBar.addView(newSession,new LinearLayout.LayoutParams(0,dp(42),1));
+        Button history=new Button(this);history.setText("聊天记录");sessionBar.addView(history,new LinearLayout.LayoutParams(0,dp(42),1));
+        newSession.setOnClickListener(v->{createChatSession();render();});
+        history.setOnClickListener(v->showSessionHistory());
+        body.addView(sessionBar);
         ScrollView scroll=new ScrollView(this);
         LinearLayout messages=column(); messages.setPadding(dp(18),dp(10),dp(18),dp(10));
         JSONArray saved = loadChat();
@@ -180,13 +186,61 @@ public class MainActivity extends Activity {
         return o;
     }
 
-    private JSONArray loadChat(){
-        try{return new JSONArray(SecureStore.get(this,"chat_messages","[]"));}
+    private JSONArray loadSessions(){
+        try{return new JSONArray(SecureStore.get(this,"chat_sessions","[]"));}
         catch(Exception e){return new JSONArray();}
     }
-
+    private void saveSessions(JSONArray sessions){SecureStore.put(this,"chat_sessions",sessions.toString());}
+    private String activeSessionId(){return getSharedPreferences("dandan_state",MODE_PRIVATE).getString("active_session","");}
+    private void setActiveSessionId(String id){getSharedPreferences("dandan_state",MODE_PRIVATE).edit().putString("active_session",id).apply();}
+    private JSONObject findSession(JSONArray sessions,String id){
+        for(int i=0;i<sessions.length();i++){JSONObject item=sessions.optJSONObject(i);if(item!=null&&item.optString("id").equals(id))return item;}
+        return null;
+    }
+    private void createChatSession(){
+        JSONArray sessions=loadSessions();String id=String.valueOf(System.currentTimeMillis());
+        JSONObject session=new JSONObject();
+        try{session.put("id",id);session.put("title","新对话");session.put("updatedAt",System.currentTimeMillis());session.put("messages",new JSONArray());sessions.put(session);}catch(Exception ignored){}
+        saveSessions(sessions);setActiveSessionId(id);
+    }
+    private JSONArray loadChat(){
+        JSONArray sessions=loadSessions();String id=activeSessionId();JSONObject session=findSession(sessions,id);
+        if(session==null){createChatSession();sessions=loadSessions();session=findSession(sessions,activeSessionId());}
+        JSONArray messages=session==null?null:session.optJSONArray("messages");
+        return messages==null?new JSONArray():messages;
+    }
     private void saveChat(JSONArray messages){
-        SecureStore.put(this,"chat_messages",messages.toString());
+        JSONArray sessions=loadSessions();String id=activeSessionId();JSONObject session=findSession(sessions,id);
+        if(session==null){createChatSession();sessions=loadSessions();session=findSession(sessions,activeSessionId());}
+        if(session==null)return;
+        try{
+            session.put("messages",messages);session.put("updatedAt",System.currentTimeMillis());
+            if("新对话".equals(session.optString("title"))){
+                for(int i=0;i<messages.length();i++){JSONObject m=messages.optJSONObject(i);if(m!=null&&"user".equals(m.optString("role"))){String title=m.optString("text");session.put("title",title.length()>18?title.substring(0,18)+"…":title);break;}}
+            }
+        }catch(Exception ignored){}
+        saveSessions(sessions);
+    }
+    private void showSessionHistory(){
+        JSONArray sessions=loadSessions();if(sessions.length()==0){Toast.makeText(this,"还没有聊天记录。",Toast.LENGTH_SHORT).show();return;}
+        String[] titles=new String[sessions.length()];String[] ids=new String[sessions.length()];
+        for(int i=0;i<sessions.length();i++){JSONObject item=sessions.optJSONObject(i);ids[i]=item==null?"":item.optString("id");titles[i]=item==null?"未命名":item.optString("title","新对话");}
+        new AlertDialog.Builder(this).setTitle("聊天记录").setItems(titles,(d,which)->showSessionActions(ids[which])).show();
+    }
+    private void showSessionActions(String id){
+        new AlertDialog.Builder(this).setTitle("对话管理").setItems(new String[]{"打开","重命名","删除"},(d,which)->{
+            JSONArray sessions=loadSessions();JSONObject session=findSession(sessions,id);if(session==null)return;
+            if(which==0){setActiveSessionId(id);render();}
+            else if(which==1){
+                EditText name=new EditText(this);name.setSingleLine(true);name.setText(session.optString("title"));
+                new AlertDialog.Builder(this).setTitle("重命名对话").setView(name).setNegativeButton("取消",null).setPositiveButton("保存",(x,y)->{try{session.put("title",name.getText().toString().trim());}catch(Exception ignored){}saveSessions(sessions);render();}).show();
+            }else{
+                new AlertDialog.Builder(this).setMessage("删除这段对话及其本地记录？").setNegativeButton("取消",null).setPositiveButton("删除",(x,y)->{
+                    JSONArray updated=new JSONArray();for(int i=0;i<sessions.length();i++){JSONObject item=sessions.optJSONObject(i);if(item!=null&&!item.optString("id").equals(id))updated.put(item);}
+                    saveSessions(updated);if(id.equals(activeSessionId())){if(updated.length()>0)setActiveSessionId(updated.optJSONObject(0).optString("id"));else createChatSession();}render();
+                }).show();
+            }
+        }).show();
     }
 
     private String chatHistory(JSONArray messages){
