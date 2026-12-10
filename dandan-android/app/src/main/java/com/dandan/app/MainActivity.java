@@ -163,6 +163,19 @@ public class MainActivity extends FragmentActivity {
         card("我的工作台","知识库、文件、项目和日程入口。","打开工作台  →",()->{selected=3;render();});
     }
 
+    private void requireAiDataConsent(Runnable proceed){
+        if(getSharedPreferences("dandan_state",MODE_PRIVATE).getBoolean("ai_data_consent",false)){
+            proceed.run();return;
+        }
+        new AlertDialog.Builder(this).setTitle("首次使用 AI 服务")
+            .setMessage("聊天内容和你选择发送的图片会通过蛋蛋的 Cloudflare Worker 转发给 Google Gemini 处理。免费层级下，Google 可能使用提交内容改进产品。应用不会自动切换付费模型；但请确认你的 Google AI Studio 项目仍处于免费层级。不要发送密码、证件号码或其他敏感信息。")
+            .setNegativeButton("暂不使用",null)
+            .setPositiveButton("我已了解并同意",(d,w)->{
+                getSharedPreferences("dandan_state",MODE_PRIVATE).edit().putBoolean("ai_data_consent",true).apply();
+                proceed.run();
+            }).show();
+    }
+
     private void showChat() {
         heading("CHAT WITH DANDAN","聊聊天吧","对话记录保存在本机，可创建、切换、重命名或删除。");
         LinearLayout sessionBar=new LinearLayout(this);sessionBar.setPadding(dp(16),0,dp(16),dp(6));
@@ -197,9 +210,11 @@ public class MainActivity extends FragmentActivity {
         send.setOnClickListener(v->{
             String value=input.getText().toString().trim();
             if(value.isEmpty() || sending) return;
-            String access=SecureStore.get(this,"worker_access_code","");
-            if(access.isEmpty()){showAccessCodeDialog(input,messages,scroll,value,send);return;}
-            sendChatMessage(access,value,messages,scroll,input,send);
+            requireAiDataConsent(()->{
+                String access=SecureStore.get(this,"worker_access_code","");
+                if(access.isEmpty()){showAccessCodeDialog(input,messages,scroll,value,send);return;}
+                sendChatMessage(access,value,messages,scroll,input,send);
+            });
         });
         body.addView(composer);
     }
@@ -336,17 +351,19 @@ public class MainActivity extends FragmentActivity {
             try{
                 String encoded=encodeImage(data.getData());
                 if(encoded==null){Toast.makeText(this,"图片读取失败，请换一张试试。",Toast.LENGTH_SHORT).show();return;}
-                String access=SecureStore.get(this,"worker_access_code","");
-                if(access.isEmpty()){
-                    EditText code=new EditText(this);code.setSingleLine(true);code.setHint("输入 APP_ACCESS_CODE");
-                    code.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
-                    new AlertDialog.Builder(this).setTitle("连接蛋蛋服务").setView(code).setNegativeButton("取消",null)
-                        .setPositiveButton("保存并发送",(d,w)->{
-                            String value=code.getText().toString().trim();
-                            if(value.length()<16){Toast.makeText(this,"访问码长度不正确。",Toast.LENGTH_SHORT).show();return;}
-                            SecureStore.put(this,"worker_access_code",value);sendImageToDandan(value,encoded);
-                        }).show();
-                }else sendImageToDandan(access,encoded);
+                requireAiDataConsent(()->{
+                    String access=SecureStore.get(this,"worker_access_code","");
+                    if(access.isEmpty()){
+                        EditText code=new EditText(this);code.setSingleLine(true);code.setHint("输入 APP_ACCESS_CODE");
+                        code.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+                        new AlertDialog.Builder(this).setTitle("连接蛋蛋服务").setView(code).setNegativeButton("取消",null)
+                            .setPositiveButton("保存并发送",(d,w)->{
+                                String value=code.getText().toString().trim();
+                                if(value.length()<16){Toast.makeText(this,"访问码长度不正确。",Toast.LENGTH_SHORT).show();return;}
+                                SecureStore.put(this,"worker_access_code",value);sendImageToDandan(value,encoded);
+                            }).show();
+                    }else sendImageToDandan(access,encoded);
+                });
             }catch(Exception e){Toast.makeText(this,"暂时无法读取这张图片。",Toast.LENGTH_LONG).show();}
         }
         if(requestCode==REQ_EXPORT_BACKUP&&resultCode==RESULT_OK&&data!=null&&data.getData()!=null){
@@ -375,7 +392,7 @@ public class MainActivity extends FragmentActivity {
                 String encoded=Base64.encodeToString(bytes,Base64.NO_WRAP);
                 final String selectedMime=mime,selectedName=name;
                 new AlertDialog.Builder(this).setTitle("上传文件给蛋蛋？")
-                    .setMessage("文件将通过加密连接上传到 Google Gemini 文件服务用于分析，并由 Google 自动清理（通常 48 小时内）。请勿上传你不愿交给第三方处理的敏感文件。")
+                    .setMessage("文件将通过加密连接上传到 Google Gemini 文件服务用于分析，并由 Google 自动清理（48 小时）。免费层级提交的内容可能用于改进 Google 产品。请勿上传你不愿交给第三方处理的敏感文件。")
                     .setNegativeButton("取消",null).setPositiveButton("同意并继续",(d,w)->{
                         String access=SecureStore.get(this,"worker_access_code","");
                         if(access.isEmpty())showDocumentAccessDialog(selectedName,selectedMime,encoded);
