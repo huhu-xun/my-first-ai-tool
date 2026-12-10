@@ -70,6 +70,9 @@ public class MainActivity extends FragmentActivity {
     private TextToSpeech speechOutput;
     private static final int REQ_PICK_IMAGE = 703;
     private static final int REQ_PICK_DOCUMENT = 704;
+    private static final int REQ_EXPORT_BACKUP = 705;
+    private static final int REQ_IMPORT_BACKUP = 706;
+    private String pendingBackupPassword = "";
     private boolean appUnlocked = true;
     private boolean authShowing = false;
 
@@ -345,6 +348,22 @@ public class MainActivity extends FragmentActivity {
                         }).show();
                 }else sendImageToDandan(access,encoded);
             }catch(Exception e){Toast.makeText(this,"暂时无法读取这张图片。",Toast.LENGTH_LONG).show();}
+        }
+        if(requestCode==REQ_EXPORT_BACKUP&&resultCode==RESULT_OK&&data!=null&&data.getData()!=null){
+            try(java.io.OutputStream out=getContentResolver().openOutputStream(data.getData())){
+                if(out==null)throw new Exception("无法创建备份文件。");
+                BackupManager.exportBackup(this,out,pendingBackupPassword);
+                Toast.makeText(this,"加密备份已导出。",Toast.LENGTH_LONG).show();
+            }catch(Exception e){Toast.makeText(this,"备份导出失败，请检查存储空间。",Toast.LENGTH_LONG).show();}
+            finally{pendingBackupPassword="";}
+        }
+        if(requestCode==REQ_IMPORT_BACKUP&&resultCode==RESULT_OK&&data!=null&&data.getData()!=null){
+            try(InputStream in=getContentResolver().openInputStream(data.getData())){
+                if(in==null)throw new Exception("无法读取备份文件。");
+                BackupManager.importBackup(this,in,pendingBackupPassword);
+                Toast.makeText(this,"备份恢复成功。",Toast.LENGTH_LONG).show();render();
+            }catch(Exception e){Toast.makeText(this,"恢复失败：密码不正确或备份文件无效。",Toast.LENGTH_LONG).show();}
+            finally{pendingBackupPassword="";}
         }
         if(requestCode==REQ_PICK_DOCUMENT&&resultCode==RESULT_OK&&data!=null&&data.getData()!=null){
             try{
@@ -687,7 +706,8 @@ public class MainActivity extends FragmentActivity {
         Button add=new Button(this);add.setText("＋ 添加一条记忆");panel.addView(add,lp(-1,46));add.setOnClickListener(v->editMemory(-1));
         LinearLayout.LayoutParams p=lp(-1,-2);p.setMargins(dp(18),dp(8),dp(18),dp(8));body.addView(panel,p);
         card("应用锁","生物识别优先，独立 APP 密码备用。",getSharedPreferences("dandan_state",MODE_PRIVATE).getBoolean("app_lock",false)?"已开启 · 点击管理":"未开启 · 点击设置",()->showLockSettings());
-        card("隐私与安全","访问码、聊天、记忆和提醒使用 Android Keystore 加密保存。","敏感操作需确认 · 备份与日志开发中",null);
+        card("备份与恢复","使用独立密码加密导出或恢复本地资料。","支持聊天、记忆和提醒",()->showBackupMenu());
+        card("隐私与安全","访问码、聊天、记忆和提醒使用 Android Keystore 加密保存。","敏感操作需确认 · 操作日志开发中",null);
         card("模型设置","Gemini 优先；不自动切换付费模型。","付费调用默认不启用",null);
     }
 
@@ -723,6 +743,29 @@ public class MainActivity extends FragmentActivity {
             }).show();
     }
     
+    private void showBackupMenu(){
+        new AlertDialog.Builder(this).setTitle("备份与恢复").setItems(new String[]{"导出加密备份","从备份恢复"},(d,which)->{
+            if(which==0)askBackupPassword(true);
+            else new AlertDialog.Builder(this).setTitle("恢复备份").setMessage("恢复会覆盖本机当前的聊天记录、记忆和提醒。建议先导出当前数据备份。")
+                .setNegativeButton("取消",null).setPositiveButton("继续",(x,y)->askBackupPassword(false)).show();
+        }).show();
+    }
+
+    private void askBackupPassword(boolean exporting){
+        EditText password=new EditText(this);password.setSingleLine(true);password.setHint("备份密码（至少 8 位）");
+        password.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        new AlertDialog.Builder(this).setTitle(exporting?"加密备份":"解密备份").setMessage("这个密码不会上传给任何服务，请自行妥善保存。")
+            .setView(password).setNegativeButton("取消",null).setPositiveButton("继续",(d,w)->{
+                String value=password.getText().toString();
+                if(value.length()<8){Toast.makeText(this,"密码至少需要 8 位。",Toast.LENGTH_SHORT).show();return;}
+                pendingBackupPassword=value;
+                Intent intent=new Intent(exporting?Intent.ACTION_CREATE_DOCUMENT:Intent.ACTION_OPEN_DOCUMENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);intent.setType("application/octet-stream");
+                if(exporting)intent.putExtra(Intent.EXTRA_TITLE,"dandan-backup.ddbackup");
+                startActivityForResult(intent,exporting?REQ_EXPORT_BACKUP:REQ_IMPORT_BACKUP);
+            }).show();
+    }
+
     private boolean isAppLockEnabled(){
         return getSharedPreferences("dandan_state",MODE_PRIVATE).getBoolean("app_lock",false);
     }
