@@ -58,3 +58,22 @@ test("search is disabled unless explicit server-side opt-in is set", async () =>
   });
   assert.equal(response.status, 403);
 });
+
+test("chat endpoint rejects unsupported inline image mime types", async () => {
+  const request = new Request("https://unit.test/v1/chat", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "authorization": "Bearer this-is-a-long-test-access-code"
+    },
+    body: JSON.stringify({
+      message: "What is this?",
+      image: { data: "ZmFrZQ==", mimeType: "application/x-msdownload" }
+    })
+  });
+  const response = await worker.fetch(request, {
+    GEMINI_API_KEY: "test-key",
+    APP_ACCESS_CODE: "this-is-a-long-test-access-code"
+  });
+  assert.equal(response.status, 400);
+});
