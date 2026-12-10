@@ -645,7 +645,9 @@ public class MainActivity extends FragmentActivity {
                     StringBuilder display=new StringBuilder(reply);
                     for(int i=0;i<citations.length();i++){
                         JSONObject c=citations.optJSONObject(i);if(c==null)continue;
-                        display.append("\n\n来源：").append(c.optString("title")).append("\n").append(c.optString("url"));
+                        display.append("\n\n来源：").append(c.optString("title"))
+                            .append("\n日期：").append(c.optString("publishedDate","未提供"))
+                            .append("\n").append(c.optString("url"));
                     }
                     result.setText(display.toString());go.setEnabled(true);go.setText("搜索");
                 });
