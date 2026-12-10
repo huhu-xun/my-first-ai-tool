@@ -2,6 +2,10 @@ package com.dandan.app;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.DatePickerDialog;
+import android.app.TimePickerDialog;
+import android.app.AlarmManager;
+import android.app.PendingIntent;
 import android.content.SharedPreferences;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -11,6 +15,7 @@ import android.graphics.RectF;
 import android.graphics.LinearGradient;
 import android.graphics.Shader;
 import android.os.Bundle;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.content.Intent;
@@ -32,6 +37,8 @@ import android.text.method.LinkMovementMethod;
 
 import java.util.ArrayList;
 import java.util.Locale;
+import java.util.Calendar;
+import java.text.DateFormat;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -347,7 +354,70 @@ public class MainActivity extends Activity {
             }
         })).start();
     }
-    private void showWorkspace(){heading("WORKSPACE","工作台","把资料、计划和正在做的事放在一起。");card("个人知识库","保存重要资料，建立可搜索的知识空间。","规划中",null);card("文件与项目","整理文件、跟踪项目进度。","规划中",null);card("日历与待办","管理提醒、重要日期和任务。","规划中",null);}
+    private void showWorkspace(){
+        heading("WORKSPACE","工作台","把资料、计划和正在做的事放在一起。");
+        card("个人知识库","保存重要资料，建立可搜索的知识空间。","开发中",null);
+        card("文件与项目","整理文件、跟踪项目进度。","开发中",null);
+        LinearLayout panel=column();panel.setPadding(dp(16),dp(14),dp(16),dp(14));
+        android.graphics.drawable.GradientDrawable shape=new android.graphics.drawable.GradientDrawable();shape.setColor(Color.WHITE);shape.setCornerRadius(dp(18));panel.setBackground(shape);
+        TextView title=text("我的提醒",16,ink,true);panel.addView(title);
+        TextView list=text(reminderSummary(),13,muted,false);list.setPadding(0,dp(8),0,dp(10));panel.addView(list);
+        Button add=new Button(this);add.setText("＋ 添加提醒");panel.addView(add,lp(-1,46));
+        add.setOnClickListener(v->addReminder(list));
+        LinearLayout.LayoutParams p=lp(-1,-2);p.setMargins(dp(18),dp(8),dp(18),dp(8));body.addView(panel,p);
+    }
+
+    private JSONArray loadReminders(){
+        try{return new JSONArray(getSharedPreferences("dandan_reminders",MODE_PRIVATE).getString("items","[]"));}
+        catch(Exception e){return new JSONArray();}
+    }
+
+    private String reminderSummary(){
+        JSONArray items=loadReminders();StringBuilder out=new StringBuilder();
+        for(int i=0;i<items.length();i++){
+            JSONObject item=items.optJSONObject(i);if(item==null)continue;
+            long when=item.optLong("when",0);if(when<System.currentTimeMillis())continue;
+            out.append("• ").append(item.optString("title")).append("  ·  ")
+               .append(DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT).format(new java.util.Date(when))).append("\n");
+        }
+        return out.length()==0?"还没有安排提醒。":out.toString().trim();
+    }
+
+    private void addReminder(TextView list){
+        EditText titleInput=new EditText(this);titleInput.setSingleLine(true);titleInput.setHint("提醒内容，例如：记得休息一下");
+        new AlertDialog.Builder(this).setTitle("添加提醒").setView(titleInput)
+            .setNegativeButton("取消",null).setPositiveButton("下一步",(d,w)->{
+                String title=titleInput.getText().toString().trim();
+                if(title.isEmpty()){Toast.makeText(this,"先写下提醒内容哦。",Toast.LENGTH_SHORT).show();return;}
+                Calendar now=Calendar.getInstance();
+                new DatePickerDialog(this,(view,year,month,day)->{
+                    Calendar selected=Calendar.getInstance();selected.set(year,month,day);
+                    new TimePickerDialog(this,(timeView,hour,minute)->{
+                        selected.set(Calendar.HOUR_OF_DAY,hour);selected.set(Calendar.MINUTE,minute);selected.set(Calendar.SECOND,0);
+                        if(selected.getTimeInMillis()<=System.currentTimeMillis()){
+                            Toast.makeText(this,"提醒时间要设在未来哦。",Toast.LENGTH_LONG).show();return;
+                        }
+                        scheduleReminder(title,selected.getTimeInMillis());
+                        JSONArray items=loadReminders();JSONObject item=new JSONObject();
+                        try{item.put("id",(int)(System.currentTimeMillis()%Integer.MAX_VALUE));item.put("title",title);item.put("when",selected.getTimeInMillis());items.put(item);}catch(Exception ignored){}
+                        getSharedPreferences("dandan_reminders",MODE_PRIVATE).edit().putString("items",items.toString()).apply();
+                        list.setText(reminderSummary());
+                        Toast.makeText(this,"提醒已安排。",Toast.LENGTH_SHORT).show();
+                    },now.get(Calendar.HOUR_OF_DAY),now.get(Calendar.MINUTE),true).show();
+                },now.get(Calendar.YEAR),now.get(Calendar.MONTH),now.get(Calendar.DAY_OF_MONTH)).show();
+            }).show();
+    }
+
+    private void scheduleReminder(String title,long when){
+        int id=(int)(when%Integer.MAX_VALUE);
+        Intent intent=new Intent(this,ReminderReceiver.class);intent.putExtra("title",title);intent.putExtra("notification_id",id);
+        PendingIntent pending=PendingIntent.getBroadcast(this,id,intent,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
+        AlarmManager alarms=(AlarmManager)getSystemService(ALARM_SERVICE);
+        if(alarms!=null)alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,when,pending);
+        if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED){
+            requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},702);
+        }
+    }
     private void showMine(){heading("MY DANDAN","我的蛋蛋","人格、记忆、隐私与应用设置。");card("蛋蛋的人格","温暖、聪明、俏皮，也有独立判断。","已确定设计",null);card("记忆管理","查看、修改和删除长期记忆。","后续接入",null);card("隐私与安全","密钥保护、访问验证、操作记录。","基础安全待完善",null);card("模型设置","免费模型优先，任何付费调用先征求同意。","当前规划：Gemini",null);}
     
     private static class Mascot extends View {
