@@ -1,0 +1,44 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import worker from "../src/index.js";
+
+test("health endpoint exposes service status but no secrets", async () => {
+  const response = await worker.fetch(new Request("https://unit.test/health"), {});
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.service, "dandan-ai");
+  assert.equal(body.paidFallback, false);
+  assert.equal("apiKey" in body, false);
+});
+
+test("unknown route is rejected", async () => {
+  const response = await worker.fetch(new Request("https://unit.test/unknown"), {});
+  assert.equal(response.status, 404);
+});
+
+test("chat endpoint rejects missing server secrets", async () => {
+  const request = new Request("https://unit.test/v1/chat", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ message: "hello" })
+  });
+  const response = await worker.fetch(request, {});
+  assert.equal(response.status, 503);
+});
+
+test("chat endpoint rejects invalid access code before calling Gemini", async () => {
+  const request = new Request("https://unit.test/v1/chat", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "authorization": "Bearer wrong-code"
+    },
+    body: JSON.stringify({ message: "hello" })
+  });
+  const response = await worker.fetch(request, {
+    GEMINI_API_KEY: "test-key",
+    APP_ACCESS_CODE: "this-is-a-long-test-access-code"
+  });
+  assert.equal(response.status, 401);
+});
