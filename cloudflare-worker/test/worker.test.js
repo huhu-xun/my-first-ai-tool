@@ -77,3 +77,22 @@ test("chat endpoint rejects unsupported inline image mime types", async () => {
   });
   assert.equal(response.status, 400);
 });
+
+test("document endpoint rejects unsupported file types before upload", async () => {
+  const request = new Request("https://unit.test/v1/document", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "authorization": "Bearer this-is-a-long-test-access-code"
+    },
+    body: JSON.stringify({
+      message: "Analyze this file",
+      document: { data: "ZmFrZQ==", mimeType: "application/x-unknown", displayName: "bad.bin" }
+    })
+  });
+  const response = await worker.fetch(request, {
+    GEMINI_API_KEY: "test-key",
+    APP_ACCESS_CODE: "this-is-a-long-test-access-code"
+  });
+  assert.equal(response.status, 400);
+});
