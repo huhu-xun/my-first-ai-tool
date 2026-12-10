@@ -212,11 +212,13 @@ public class MainActivity extends Activity {
         String history=chatHistory(prior);
         bubble(messages,"我",value,true);
         input.setText("");
+        JSONArray withUser=loadChat();
+        withUser.put(messageObject("user",value));
+        saveChat(withUser);
         ChatApi.send(access,value,history,new ChatApi.Callback(){
             @Override public void onSuccess(String reply){
                 mainHandler.post(()->{
                     JSONArray updated=loadChat();
-                    updated.put(messageObject("user",value));
                     updated.put(messageObject("assistant",reply));
                     saveChat(updated);
                     bubble(messages,"蛋蛋",reply,false);
