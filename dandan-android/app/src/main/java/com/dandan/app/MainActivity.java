@@ -13,6 +13,12 @@ import android.graphics.Shader;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.speech.RecognitionListener;
+import android.speech.RecognizerIntent;
+import android.speech.SpeechRecognizer;
+import android.speech.tts.TextToSpeech;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -21,6 +27,9 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import java.util.ArrayList;
+import java.util.Locale;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -34,6 +43,9 @@ public class MainActivity extends Activity {
     private int selected = 0;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private volatile boolean sending = false;
+    private static final int REQ_RECORD_AUDIO = 701;
+    private EditText pendingVoiceInput;
+    private TextToSpeech speechOutput;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -41,6 +53,7 @@ public class MainActivity extends Activity {
         getWindow().setNavigationBarColor(bg);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         buildShell();
+        speechOutput = new TextToSpeech(this, status -> { if(status == TextToSpeech.SUCCESS) speechOutput.setLanguage(Locale.SIMPLIFIED_CHINESE); });
         showHome();
     }
 
@@ -139,7 +152,9 @@ public class MainActivity extends Activity {
         LinearLayout composer=new LinearLayout(this);composer.setPadding(dp(12),dp(8),dp(12),dp(12));composer.setGravity(Gravity.CENTER_VERTICAL);
         EditText input=new EditText(this);input.setSingleLine(true);input.setTextSize(14);input.setHint("写下你想说的话…");
         composer.addView(input,new LinearLayout.LayoutParams(0,dp(48),1));
-        Button send=new Button(this);send.setText("发送");composer.addView(send,lp(76,48));
+        Button send=new Button(this);send.setText("发送");composer.addView(send,lp(68,48));
+        Button mic=new Button(this);mic.setText("语音");composer.addView(mic,lp(64,48));
+        mic.setOnClickListener(v->requestVoiceInput(input));
         send.setOnClickListener(v->{
             String value=input.getText().toString().trim();
             if(value.isEmpty() || sending) return;
@@ -205,6 +220,7 @@ public class MainActivity extends Activity {
                     updated.put(messageObject("assistant",reply));
                     saveChat(updated);
                     bubble(messages,"蛋蛋",reply,false);
+                    if(speechOutput!=null) speechOutput.speak(reply,TextToSpeech.QUEUE_ADD,null,"dandan_reply");
                     scroll.post(()->scroll.fullScroll(View.FOCUS_DOWN));
                     sending=false;send.setEnabled(true);send.setText("发送");
                 });
@@ -217,6 +233,55 @@ public class MainActivity extends Activity {
                 });
             }
         });
+    }
+
+    private void requestVoiceInput(EditText target){
+        pendingVoiceInput=target;
+        if(android.os.Build.VERSION.SDK_INT>=23 && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){
+            requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO},REQ_RECORD_AUDIO);
+            return;
+        }
+        startVoiceInput(target);
+    }
+
+    private void startVoiceInput(EditText target){
+        if(!SpeechRecognizer.isRecognitionAvailable(this)){
+            Toast.makeText(this,"这台设备暂时没有可用的语音识别服务。",Toast.LENGTH_LONG).show();return;
+        }
+        SpeechRecognizer recognizer=SpeechRecognizer.createSpeechRecognizer(this);
+        Intent intent=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE,"zh-CN");
+        intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS,false);
+        recognizer.setRecognitionListener(new RecognitionListener(){
+            @Override public void onReadyForSpeech(Bundle params){}
+            @Override public void onBeginningOfSpeech(){}
+            @Override public void onRmsChanged(float rmsdB){}
+            @Override public void onBufferReceived(byte[] buffer){}
+            @Override public void onEndOfSpeech(){}
+            @Override public void onError(int error){recognizer.destroy();runOnUiThread(()->Toast.makeText(MainActivity.this,"没有识别到语音，请再试一次。",Toast.LENGTH_SHORT).show());}
+            @Override public void onResults(Bundle results){
+                ArrayList<String> matches=results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+                recognizer.destroy();
+                if(matches!=null&&!matches.isEmpty())runOnUiThread(()->target.setText(matches.get(0)));
+            }
+            @Override public void onPartialResults(Bundle partialResults){}
+            @Override public void onEvent(int eventType,Bundle params){}
+        });
+        recognizer.startListening(intent);
+    }
+
+    @Override public void onRequestPermissionsResult(int requestCode,String[] permissions,int[] grantResults){
+        super.onRequestPermissionsResult(requestCode,permissions,grantResults);
+        if(requestCode==REQ_RECORD_AUDIO){
+            if(grantResults.length>0&&grantResults[0]==PackageManager.PERMISSION_GRANTED&&pendingVoiceInput!=null)startVoiceInput(pendingVoiceInput);
+            else Toast.makeText(this,"需要麦克风权限才能使用语音输入。",Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override protected void onDestroy(){
+        if(speechOutput!=null){speechOutput.stop();speechOutput.shutdown();}
+        super.onDestroy();
     }
 
     private void bubble(LinearLayout parent,String who,String value,boolean user) {
