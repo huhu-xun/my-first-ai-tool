@@ -107,7 +107,7 @@ export default {
         if (!file || !file.uri) return json({ error: "文档服务没有返回有效文件地址。" }, 502);
         input = [
           { type: "text", text: prompt },
-          { type: "document", uri: file.uri, mime_type: file.mime_type || document.mimeType }
+          { type: "document", uri: file.uri, mime_type: file.mime_type || file.mimeType || document.mimeType }
         ];
       } catch {
         return json({ error: "文档上传或解析暂时失败，请稍后重试。" }, 502);
