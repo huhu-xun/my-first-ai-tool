@@ -12,13 +12,6 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
   headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
 });
 
-function safeEqual(a, b) {
-  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
-}
-
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -34,13 +27,8 @@ export default {
     if (isSearch && !env.TAVILY_API_KEY) {
       return json({ error: "免费联网搜索尚未配置。蛋蛋不会自动改用可能收费的搜索服务。" }, 503);
     }
-    if (!env.GEMINI_API_KEY || !env.APP_ACCESS_CODE) {
-      return json({ error: "服务端尚未完成密钥配置。" }, 503);
-    }
-    const auth = request.headers.get("authorization") || "";
-    const supplied = auth.startsWith("Bearer ") ? auth.slice(7) : "";
-    if (!safeEqual(supplied, env.APP_ACCESS_CODE)) {
-      return json({ error: "访问码不正确。" }, 401);
+    if (!env.GEMINI_API_KEY) {
+      return json({ error: "服务端尚未配置 AI 服务密钥。" }, 503);
     }
     const length = Number(request.headers.get("content-length") || 0);
     if (length > MAX_BODY_BYTES) return json({ error: "请求内容过大。" }, 413);
