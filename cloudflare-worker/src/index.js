@@ -60,9 +60,17 @@ export default {
         !["image/jpeg", "image/png", "image/webp"].includes(image.mimeType))) {
       return json({ error: "图片格式不支持或文件过大，请使用 JPG、PNG 或 WebP 图片。" }, 400);
     }
+    const supportedDocuments = [
+      "application/pdf", "text/plain", "text/csv", "text/markdown", "text/html", "application/json",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/msword",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.template", "application/vnd.oasis.opendocument.text",
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation", "application/vnd.ms-powerpoint",
+      "application/vnd.oasis.opendocument.presentation", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "application/vnd.ms-excel", "application/vnd.oasis.opendocument.spreadsheet"
+    ];
     if (isDocument && (!document || typeof document.data !== "string" || document.data.length > 11_000_000 ||
-        !["application/pdf", "text/plain", "text/csv", "text/markdown", "text/html", "application/json"].includes(document.mimeType))) {
-      return json({ error: "目前支持 PDF、TXT、CSV、Markdown、HTML 和 JSON 文件，单个文件请控制在 8 MB 内。" }, 400);
+        !supportedDocuments.includes(document.mimeType))) {
+      return json({ error: "文件格式不支持或文件超过 8 MB。请使用 PDF、Office、OpenDocument、TXT、CSV、Markdown、HTML 或 JSON 文件。" }, 400);
     }
 
     // One fixed model only. No automatic paid-model fallback or model switching.
@@ -103,8 +111,17 @@ export default {
         });
         if (!uploaded.ok) return json({ error: "文档上传失败，请检查文件格式或大小。" }, 502);
         const fileResult = await uploaded.json();
-        const file = fileResult.file;
-        if (!file || !file.uri) return json({ error: "文档服务没有返回有效文件地址。" }, 502);
+        let file = fileResult.file;
+        if (!file || !file.uri || !file.name) return json({ error: "文档服务没有返回有效文件地址。" }, 502);
+        for (let attempt = 0; file.state === "PROCESSING" && attempt < 10; attempt++) {
+          await new Promise(resolve => setTimeout(resolve, 3000));
+          const statusResponse = await fetch("https://generativelanguage.googleapis.com/v1beta/" + file.name, {
+            headers: { "x-goog-api-key": env.GEMINI_API_KEY }
+          });
+          if (!statusResponse.ok) return json({ error: "暂时无法确认文件处理状态，请稍后重试。" }, 502);
+          file = await statusResponse.json();
+        }
+        if (file.state && file.state !== "ACTIVE") return json({ error: "Google 文件服务暂时无法处理这个文档。" }, 502);
         input = [
           { type: "text", text: prompt },
           { type: "document", uri: file.uri, mime_type: file.mime_type || file.mimeType || document.mimeType }
