@@ -12,6 +12,8 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          ref: dandan-first-build
       - name: Deploy Worker
         uses: cloudflare/wrangler-action@v3
         with:
