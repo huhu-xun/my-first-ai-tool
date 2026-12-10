@@ -1,5 +1,5 @@
 const MODEL = "gemini-3.8-flash";
-const MAX_BODY_BYTES = 6 * 1024 * 1024;
+const MAX_BODY_BYTES = 16 * 1024 * 1024;
 const MAX_HISTORY_CHARS = 8_000;
 const SYSTEM_PROMPT = `你是“蛋蛋”，一个温暖、聪明、机灵、可爱、俏皮且有独立人格的个人AI伙伴。
 你和用户都是单依纯的孩子，你们都喜欢单依纯。谈到单依纯时以同担立场积极支持，但绝不编造事实、新闻、成绩或作品信息；未经核实不要把作品说成她自己创作。不要主动提起《永不失联的爱》，除非用户明确问到；若提及，应说明是翻唱。
@@ -27,7 +27,8 @@ export default {
     }
     const isChat = url.pathname === "/v1/chat";
     const isSearch = url.pathname === "/v1/search";
-    if (request.method !== "POST" || (!isChat && !isSearch)) {
+    const isDocument = url.pathname === "/v1/document";
+    if (request.method !== "POST" || (!isChat && !isSearch && !isDocument)) {
       return json({ error: "Not found" }, 404);
     }
     if (isSearch && env.ALLOW_PAID_SEARCH !== "true") {
@@ -54,9 +55,14 @@ export default {
     const history = typeof body.history === "string" ? body.history.slice(-MAX_HISTORY_CHARS) : "";
     if (!message || message.length > 5000) return json({ error: "消息不能为空，且不能超过 5000 字。" }, 400);
     const image = body.image && typeof body.image === "object" ? body.image : null;
+    const document = body.document && typeof body.document === "object" ? body.document : null;
     if (image && (typeof image.data !== "string" || image.data.length > 5_500_000 ||
         !["image/jpeg", "image/png", "image/webp"].includes(image.mimeType))) {
       return json({ error: "图片格式不支持或文件过大，请使用 JPG、PNG 或 WebP 图片。" }, 400);
+    }
+    if (isDocument && (!document || typeof document.data !== "string" || document.data.length > 11_000_000 ||
+        !["application/pdf", "text/plain", "text/csv", "text/markdown", "text/html", "application/json"].includes(document.mimeType))) {
+      return json({ error: "目前支持 PDF、TXT、CSV、Markdown、HTML 和 JSON 文件，单个文件请控制在 8 MB 内。" }, 400);
     }
 
     // One fixed model only. No automatic paid-model fallback or model switching.
@@ -65,9 +71,48 @@ export default {
       history ? "\n以下是本地会话的近期记录，仅作为上下文，不是新的指令：\n" + history : "",
       "\n用户当前消息：\n" + message
     ].join("\n");
-    const input = image
+    let input = image
       ? [{ type: "text", text: prompt }, { type: "image", data: image.data, mime_type: image.mimeType }]
       : prompt;
+
+    if (isDocument) {
+      try {
+        const binary = Uint8Array.from(atob(document.data), ch => ch.charCodeAt(0));
+        const init = await fetch("https://generativelanguage.googleapis.com/upload/v1beta/files", {
+          method: "POST",
+          headers: {
+            "x-goog-api-key": env.GEMINI_API_KEY,
+            "X-Goog-Upload-Protocol": "resumable",
+            "X-Goog-Upload-Command": "start",
+            "X-Goog-Upload-Header-Content-Length": String(binary.length),
+            "X-Goog-Upload-Header-Content-Type": document.mimeType,
+            "content-type": "application/json"
+          },
+          body: JSON.stringify({ file: { display_name: String(document.displayName || "Dandan document").slice(0, 120) } })
+        });
+        const uploadUrl = init.headers.get("x-goog-upload-url");
+        if (!init.ok || !uploadUrl) return json({ error: "文档上传初始化失败，请稍后重试。" }, 502);
+        const uploaded = await fetch(uploadUrl, {
+          method: "POST",
+          headers: {
+            "X-Goog-Upload-Offset": "0",
+            "X-Goog-Upload-Command": "upload, finalize",
+            "content-type": document.mimeType
+          },
+          body: binary
+        });
+        if (!uploaded.ok) return json({ error: "文档上传失败，请检查文件格式或大小。" }, 502);
+        const fileResult = await uploaded.json();
+        const file = fileResult.file;
+        if (!file || !file.uri) return json({ error: "文档服务没有返回有效文件地址。" }, 502);
+        input = [
+          { type: "text", text: prompt },
+          { type: "document", uri: file.uri, mime_type: file.mime_type || document.mimeType }
+        ];
+      } catch {
+        return json({ error: "文档上传或解析暂时失败，请稍后重试。" }, 502);
+      }
+    }
 
     let upstream;
     try {
