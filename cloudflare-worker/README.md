@@ -6,7 +6,7 @@ Worker 名称：`dandan-ai`
 ## API
 - `GET /health`：健康检查，不返回任何密钥。
 - `POST /v1/chat`：需要 `Authorization: Bearer <APP_ACCESS_CODE>`；支持文本和受限大小的 JPG/PNG/WebP 图片理解。
-- `POST /v1/document`：支持 PDF、DOC/DOCX、PPT/PPTX、XLS/XLSX、ODT/ODS/ODP、TXT、CSV、Markdown、HTML、JSON，单个文件限制 8 MB。文件会上传到 Gemini Files API，官方文档说明上传文件保存 48 小时。
+- `POST /v1/document`：支持 PDF、TXT、CSV、Markdown、HTML、JSON，单个文件限制 8 MB。Office/OpenDocument 暂未开放，待完成格式转换和真实 API 验证后再启用。文件会上传到 Gemini Files API，官方文档说明上传文件保存 48 小时。
 - `POST /v1/search`：同样需要访问码；通过 Tavily Researcher 免费层级检索网页并返回来源。没有配置 `TAVILY_API_KEY` 时端点关闭。
 - 文本请求：`{"message":"你好","history":"可选的近期对话文本" }`
 - 图片请求可额外传入 `image: {"data":"base64","mimeType":"image/jpeg"}`。
