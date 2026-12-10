@@ -617,13 +617,27 @@ public class MainActivity extends FragmentActivity {
         LinearLayout.LayoutParams sp=lp(-1,-2);sp.setMargins(dp(16),dp(4),dp(16),dp(10));body.addView(searchBox,sp);
         go.setOnClickListener(v->{
             String q=query.getText().toString().trim();if(q.isEmpty())return;
-            String access=SecureStore.get(this,"worker_access_code","");
-            if(access.isEmpty()){showSearchAccessCodeDialog(q,result,go);return;}
-            runSearch(access,q,result,go);
+            requireSearchDataConsent(()->{
+                String access=SecureStore.get(this,"worker_access_code","");
+                if(access.isEmpty()){showSearchAccessCodeDialog(q,result,go);return;}
+                runSearch(access,q,result,go);
+            });
         });
         card("深度研究","整理多来源资料，区分事实、报道与推断。","开发中",null);
         card("图片创作","描述想法，生成或编辑图片。","开发中",null);
         card("模型管理","查看模型能力、费用与免费额度。","默认不自动切换付费模型",null);
+    }
+
+    private void requireSearchDataConsent(Runnable proceed){
+        if(getSharedPreferences("dandan_state",MODE_PRIVATE).getBoolean("search_data_consent",false)){
+            proceed.run();return;
+        }
+        new AlertDialog.Builder(this).setTitle("联网搜索数据说明")
+            .setMessage("搜索问题会发送给 Tavily 检索网页，检索到的标题、摘要和来源会交给 Google Gemini 整理。Tavily 免费层级每月 1,000 credits，无需信用卡；额度用完会停止，不自动升级或切换付费服务。")
+            .setNegativeButton("暂不搜索",null).setPositiveButton("我已了解",(d,w)->{
+                getSharedPreferences("dandan_state",MODE_PRIVATE).edit().putBoolean("search_data_consent",true).apply();
+                proceed.run();
+            }).show();
     }
 
     private void showSearchAccessCodeDialog(String query,TextView result,Button go){
