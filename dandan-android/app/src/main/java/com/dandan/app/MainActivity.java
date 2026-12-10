@@ -181,12 +181,12 @@ public class MainActivity extends Activity {
     }
 
     private JSONArray loadChat(){
-        try{return new JSONArray(getSharedPreferences("dandan_chat",MODE_PRIVATE).getString("messages","[]"));}
+        try{return new JSONArray(SecureStore.get(this,"chat_messages","[]"));}
         catch(Exception e){return new JSONArray();}
     }
 
     private void saveChat(JSONArray messages){
-        getSharedPreferences("dandan_chat",MODE_PRIVATE).edit().putString("messages",messages.toString()).apply();
+        SecureStore.put(this,"chat_messages",messages.toString());
     }
 
     private String chatHistory(JSONArray messages){
@@ -368,7 +368,7 @@ public class MainActivity extends Activity {
     }
 
     private JSONArray loadReminders(){
-        try{return new JSONArray(getSharedPreferences("dandan_reminders",MODE_PRIVATE).getString("items","[]"));}
+        try{return new JSONArray(SecureStore.get(this,"reminder_items","[]"));}
         catch(Exception e){return new JSONArray();}
     }
 
@@ -400,7 +400,7 @@ public class MainActivity extends Activity {
                         scheduleReminder(title,selected.getTimeInMillis());
                         JSONArray items=loadReminders();JSONObject item=new JSONObject();
                         try{item.put("id",(int)(System.currentTimeMillis()%Integer.MAX_VALUE));item.put("title",title);item.put("when",selected.getTimeInMillis());items.put(item);}catch(Exception ignored){}
-                        getSharedPreferences("dandan_reminders",MODE_PRIVATE).edit().putString("items",items.toString()).apply();
+                        SecureStore.put(this,"reminder_items",items.toString());
                         list.setText(reminderSummary());
                         Toast.makeText(this,"提醒已安排。",Toast.LENGTH_SHORT).show();
                     },now.get(Calendar.HOUR_OF_DAY),now.get(Calendar.MINUTE),true).show();
@@ -441,11 +441,11 @@ public class MainActivity extends Activity {
     }
 
     private JSONArray loadMemories(){
-        try{return new JSONArray(getSharedPreferences("dandan_memories",MODE_PRIVATE).getString("items","[]"));}
+        try{return new JSONArray(SecureStore.get(this,"memory_items","[]"));}
         catch(Exception e){return new JSONArray();}
     }
     private void saveMemories(JSONArray items){
-        getSharedPreferences("dandan_memories",MODE_PRIVATE).edit().putString("items",items.toString()).apply();
+        SecureStore.put(this,"memory_items",items.toString());
     }
     private void showMemoryActions(int index){
         new AlertDialog.Builder(this).setTitle("记忆管理").setItems(new String[]{"编辑","删除"},(d,which)->{
