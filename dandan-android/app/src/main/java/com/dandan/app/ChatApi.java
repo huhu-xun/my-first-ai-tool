@@ -18,6 +18,10 @@ final class ChatApi {
     }
 
     static void send(String accessCode, String message, String history, Callback callback) {
+        send(accessCode, message, history, null, null, callback);
+    }
+
+    static void send(String accessCode, String message, String history, String imageBase64, String mimeType, Callback callback) {
         HttpURLConnection connection = null;
         try {
             URL url = new URL(BASE_URL + "/v1/chat");
@@ -31,6 +35,12 @@ final class ChatApi {
             JSONObject body = new JSONObject();
             body.put("message", message);
             body.put("history", history == null ? "" : history);
+            if (imageBase64 != null && mimeType != null) {
+                JSONObject image = new JSONObject();
+                image.put("data", imageBase64);
+                image.put("mimeType", mimeType);
+                body.put("image", image);
+            }
             byte[] bytes = body.toString().getBytes(StandardCharsets.UTF_8);
             try (OutputStream out = connection.getOutputStream()) { out.write(bytes); }
             int status = connection.getResponseCode();
