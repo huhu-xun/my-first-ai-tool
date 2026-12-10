@@ -22,6 +22,9 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 public class MainActivity extends Activity {
     private final int bg = Color.rgb(255, 250, 244);
     private final int purple = Color.rgb(151, 126, 205);
