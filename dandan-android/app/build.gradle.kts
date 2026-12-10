@@ -25,3 +25,8 @@ dependencies {
     implementation("androidx.core:core:1.15.0")
     implementation("androidx.biometric:biometric:1.1.0")
 }
+
+configurations.configureEach {
+    exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk7")
+    exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk8")
+}
