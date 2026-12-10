@@ -855,7 +855,10 @@ public class MainActivity extends FragmentActivity {
         new AlertDialog.Builder(this).setTitle("解锁蛋蛋").setMessage("请使用备用 APP 密码验证身份。")
             .setView(password).setCancelable(false).setPositiveButton("解锁",(d,w)->{
                 if(PasswordVault.verify(this,password.getText().toString()))appUnlocked=true;
-                else Toast.makeText(this,"密码不正确，应用仍处于锁定状态。",Toast.LENGTH_LONG).show();
+                else{
+                    Toast.makeText(this,"密码不正确，应用仍处于锁定状态。",Toast.LENGTH_LONG).show();
+                    showPasswordUnlockDialog();
+                }
             }).show();
     }
 
