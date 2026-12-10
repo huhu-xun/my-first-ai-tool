@@ -140,8 +140,7 @@ public class MainActivity extends Activity {
         send.setOnClickListener(v->{
             String value=input.getText().toString().trim();
             if(value.isEmpty() || sending) return;
-            SharedPreferences prefs=getSharedPreferences("dandan_secure",MODE_PRIVATE);
-            String access=prefs.getString("worker_access_code","");
+            String access=SecureStore.get(this,"worker_access_code","");
             if(access.isEmpty()){showAccessCodeDialog(input,messages,scroll,value,send);return;}
             sendChatMessage(access,value,messages,scroll,input,send);
         });
@@ -183,7 +182,7 @@ public class MainActivity extends Activity {
             .setPositiveButton("保存并连接",(d,w)->{
                 String value=code.getText().toString().trim();
                 if(value.length()<16){Toast.makeText(this,"访问码长度不正确，请检查后重试",Toast.LENGTH_LONG).show();return;}
-                getSharedPreferences("dandan_secure",MODE_PRIVATE).edit().putString("worker_access_code",value).apply();
+                SecureStore.put(this,"worker_access_code",value);
                 sendChatMessage(value,firstMessage,messages,scroll,input,send);
             }).show();
     }
