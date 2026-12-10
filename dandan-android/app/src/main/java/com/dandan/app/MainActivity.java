@@ -122,7 +122,7 @@ public class MainActivity extends FragmentActivity {
             item.setPadding(0,dp(7),0,dp(6));
             navItems.add(item);navIcons.add(icon);navLabels.add(label);
             nav.addView(item,new LinearLayout.LayoutParams(0,dp(58),1));
-            item.setOnClickListener(v->{selected=index;updateNavSelection();render();});
+            item.setOnClickListener(v->{selected=index;if(index!=2)searchDetailOpen=false;updateNavSelection();render();});
         }
         updateNavSelection();
         root.addView(nav,lp(-1,58));
@@ -172,7 +172,17 @@ public class MainActivity extends FragmentActivity {
         if(click!=null)c.setOnClickListener(v->click.run());
     }
 
+    private LinearLayout beginScrollablePage(){
+        LinearLayout shell=body;
+        ScrollView pageScroll=new ScrollView(this);pageScroll.setFillViewport(true);
+        LinearLayout pageContent=column();pageScroll.addView(pageContent);
+        shell.addView(pageScroll,new LinearLayout.LayoutParams(-1,0,1));
+        body=pageContent;return shell;
+    }
+    private void endScrollablePage(LinearLayout shell){body=shell;}
+
     private void showHome() {
+        LinearLayout pageShell=beginScrollablePage();
         heading("DANDAN · 你的专属 AI 伙伴","早呀，我是蛋蛋！","今天也一起把生活过得可爱一点吧。");
         Mascot mascot=new Mascot(this);
         LinearLayout.LayoutParams mp=lp(-1,235); mp.setMargins(dp(24),dp(2),dp(24),dp(4));body.addView(mascot,mp);
@@ -181,6 +191,7 @@ public class MainActivity extends FragmentActivity {
         card("和蛋蛋聊聊","分享心情、讨论问题，或者单纯说说话。","开始聊天  →",()->{selected=1;render();});
         card("联网搜索","查找资料、核实消息与整理研究。","进入发现  →",()->{selected=2;render();});
         card("我的工作台","知识库、文件、项目和日程入口。","打开工作台  →",()->{selected=3;render();});
+        endScrollablePage(pageShell);
     }
 
     private void requireAiDataConsent(Runnable proceed){
@@ -572,11 +583,13 @@ public class MainActivity extends FragmentActivity {
 
     private void showDiscover(){
         if(searchDetailOpen){showSearchDetail();return;}
+        LinearLayout pageShell=beginScrollablePage();
         heading("DISCOVER","发现","从一个好奇的问题开始，慢慢探索。");
         card("联网搜索","查资料、核实消息、追踪最新动态。","进入搜索  →",()->{searchDetailOpen=true;render();});
         card("灵感与主题","把感兴趣的话题整理成探索方向。","内容入口即将开放",null);
         card("深度研究","多来源比较，梳理事实、观点与不确定处。","功能完善中",null);
         card("图片创作","用文字描述想法，生成或编辑图片。","功能完善中",null);
+        endScrollablePage(pageShell);
     }
 
     private void showSearchDetail(){
@@ -630,6 +643,7 @@ public class MainActivity extends FragmentActivity {
         })).start();
     }
     private void showWorkspace(){
+        LinearLayout pageShell=beginScrollablePage();
         heading("WORKSPACE","工作台","把资料、计划和正在做的事放在一起。");
         card("个人知识库","保存重要资料，建立可搜索的知识空间。","开发中",null);
         card("文件与项目","整理文件、跟踪项目进度。","开发中",null);
@@ -641,6 +655,7 @@ public class MainActivity extends FragmentActivity {
         Button add=new Button(this);add.setText("＋ 添加提醒");panel.addView(add,lp(-1,46));
         add.setOnClickListener(v->addReminder(list));
         LinearLayout.LayoutParams p=lp(-1,-2);p.setMargins(dp(18),dp(8),dp(18),dp(8));body.addView(panel,p);
+        endScrollablePage(pageShell);
     }
 
     private JSONArray loadReminders(){
@@ -721,6 +736,7 @@ public class MainActivity extends FragmentActivity {
         }
     }
     private void showMine(){
+        LinearLayout pageShell=beginScrollablePage();
         heading("MY DANDAN","我的蛋蛋","人格、记忆、隐私与应用设置。");
         LinearLayout personality=column();personality.setPadding(dp(18),dp(14),dp(18),dp(14));
         android.graphics.drawable.GradientDrawable personalityBg=new android.graphics.drawable.GradientDrawable();personalityBg.setColor(Color.WHITE);personalityBg.setCornerRadius(dp(20));personality.setBackground(personalityBg);
@@ -742,6 +758,7 @@ public class MainActivity extends FragmentActivity {
         card("备份与恢复","使用独立密码加密导出或恢复本地资料。","支持聊天、记忆和提醒",()->showBackupMenu());
         card("隐私与安全","聊天、记忆和提醒保存在本机加密存储中。","服务器接口不再要求访问码；请勿公开分享服务地址",null);
         card("模型设置","Gemini 优先；不自动切换付费模型。","付费调用默认不启用",null);
+        endScrollablePage(pageShell);
     }
 
     private JSONArray loadMemories(){
