@@ -99,7 +99,7 @@ jobs:
           });
           const data = await response.json().catch(() => ({}));
           if (!response.ok) {
-            throw new Error(`Chat API returned HTTP ${response.status}: ${data.error || "unknown error"}`);
+            throw new Error(`Chat API returned HTTP ${response.status}: ${JSON.stringify({ error: data.error || null, providerStatus: data.providerStatus ?? null, providerReason: data.providerReason ?? null, providerMessage: data.providerMessage ?? null })}`);
           }
           if (typeof data.reply !== "string" || !data.reply.trim()) {
             throw new Error("Chat API returned no reply text.");
