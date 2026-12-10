@@ -27,6 +27,8 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.text.util.Linkify;
+import android.text.method.LinkMovementMethod;
 
 import java.util.ArrayList;
 import java.util.Locale;
@@ -295,7 +297,56 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams p=lp(-1,-2);p.setMargins(0,dp(5),0,dp(8));parent.addView(b,p);
     }
 
-    private void showDiscover(){heading("DISCOVER","发现","把搜索、研究与灵感收纳在一起。");card("网络搜索","联网检索、交叉核实信息。","即将接入",null);card("深度研究","整理多来源资料，区分事实与推断。","即将接入",null);card("图片创作","描述想法，生成或编辑图片。","即将接入",null);card("模型管理","查看模型能力、免费额度和费用。","默认免费优先",null);}
+    private void showDiscover(){
+        heading("DISCOVER","发现","联网搜索、深度研究与灵感创作。");
+        LinearLayout searchBox=column();searchBox.setPadding(dp(16),dp(12),dp(16),dp(12));
+        EditText query=new EditText(this);query.setSingleLine(true);query.setTextSize(14);query.setHint("输入要查找的问题…");
+        searchBox.addView(query,lp(-1,50));
+        Button go=new Button(this);go.setText("搜索");searchBox.addView(go,lp(-1,46));
+        TextView result=text("搜索结果会显示在这里。联网搜索需要在服务端明确启用；未获同意前不会发起可能产生费用的搜索。",13,muted,false);
+        result.setPadding(0,dp(10),0,dp(10));result.setAutoLinkMask(Linkify.WEB_URLS);result.setLinksClickable(true);result.setMovementMethod(LinkMovementMethod.getInstance());
+        searchBox.addView(result);
+        LinearLayout.LayoutParams sp=lp(-1,-2);sp.setMargins(dp(16),dp(4),dp(16),dp(10));body.addView(searchBox,sp);
+        go.setOnClickListener(v->{
+            String q=query.getText().toString().trim();if(q.isEmpty())return;
+            String access=SecureStore.get(this,"worker_access_code","");
+            if(access.isEmpty()){showSearchAccessCodeDialog(q,result,go);return;}
+            runSearch(access,q,result,go);
+        });
+        card("深度研究","整理多来源资料，区分事实、报道与推断。","开发中",null);
+        card("图片创作","描述想法，生成或编辑图片。","开发中",null);
+        card("模型管理","查看模型能力、费用与免费额度。","默认不自动切换付费模型",null);
+    }
+
+    private void showSearchAccessCodeDialog(String query,TextView result,Button go){
+        EditText code=new EditText(this);code.setSingleLine(true);code.setHint("输入 APP_ACCESS_CODE");
+        code.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        new AlertDialog.Builder(this).setTitle("连接蛋蛋服务").setMessage("访问码只保存在本机加密存储中。")
+            .setView(code).setNegativeButton("取消",null).setPositiveButton("保存",(d,w)->{
+                String value=code.getText().toString().trim();
+                if(value.length()<16){result.setText("访问码长度不正确。");return;}
+                SecureStore.put(this,"worker_access_code",value);runSearch(value,query,result,go);
+            }).show();
+    }
+
+    private void runSearch(String access,String query,TextView result,Button go){
+        go.setEnabled(false);go.setText("正在搜索…");result.setText("正在整理搜索结果，请稍候。");
+        new Thread(()->SearchApi.search(access,query,new SearchApi.Callback(){
+            @Override public void onSuccess(String reply,JSONArray citations){
+                mainHandler.post(()->{
+                    StringBuilder display=new StringBuilder(reply);
+                    for(int i=0;i<citations.length();i++){
+                        JSONObject c=citations.optJSONObject(i);if(c==null)continue;
+                        display.append("\n\n来源：").append(c.optString("title")).append("\n").append(c.optString("url"));
+                    }
+                    result.setText(display.toString());go.setEnabled(true);go.setText("搜索");
+                });
+            }
+            @Override public void onError(String error){
+                mainHandler.post(()->{result.setText(error);go.setEnabled(true);go.setText("搜索");});
+            }
+        })).start();
+    }
     private void showWorkspace(){heading("WORKSPACE","工作台","把资料、计划和正在做的事放在一起。");card("个人知识库","保存重要资料，建立可搜索的知识空间。","规划中",null);card("文件与项目","整理文件、跟踪项目进度。","规划中",null);card("日历与待办","管理提醒、重要日期和任务。","规划中",null);}
     private void showMine(){heading("MY DANDAN","我的蛋蛋","人格、记忆、隐私与应用设置。");card("蛋蛋的人格","温暖、聪明、俏皮，也有独立判断。","已确定设计",null);card("记忆管理","查看、修改和删除长期记忆。","后续接入",null);card("隐私与安全","密钥保护、访问验证、操作记录。","基础安全待完善",null);card("模型设置","免费模型优先，任何付费调用先征求同意。","当前规划：Gemini",null);}
     
