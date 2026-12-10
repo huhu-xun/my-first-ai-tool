@@ -57,12 +57,14 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class MainActivity extends FragmentActivity {
-    private final int bg = Color.rgb(255, 250, 244);
-    private final int purple = Color.rgb(151, 126, 205);
-    private final int ink = Color.rgb(74, 64, 83);
-    private final int muted = Color.rgb(145, 133, 151);
+    // Calm lavender palette: cleaner contrast, less beige, more consistent purple identity.
+    private final int bg = Color.rgb(248, 246, 253);
+    private final int purple = Color.rgb(112, 82, 190);
+    private final int ink = Color.rgb(48, 41, 65);
+    private final int muted = Color.rgb(132, 124, 148);
     private LinearLayout root, body, nav;
     private int selected = 0;
+    private boolean searchDetailOpen = false;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private volatile boolean sending = false;
     private static final int REQ_RECORD_AUDIO = 701;
@@ -200,13 +202,12 @@ public class MainActivity extends FragmentActivity {
         LinearLayout composer=new LinearLayout(this);composer.setPadding(dp(12),dp(8),dp(12),dp(12));composer.setGravity(Gravity.CENTER_VERTICAL);
         EditText input=new EditText(this);input.setSingleLine(true);input.setTextSize(14);input.setHint("写下你想说的话…");
         composer.addView(input,new LinearLayout.LayoutParams(0,dp(48),1));
-        Button send=new Button(this);send.setText("发送");composer.addView(send,lp(68,48));
-        Button mic=new Button(this);mic.setText("语音");composer.addView(mic,lp(58,48));
+        Button mic=new Button(this);mic.setText("语音");composer.addView(mic,lp(52,48));
         mic.setOnClickListener(v->requestVoiceInput(input));
-        Button image=new Button(this);image.setText("图片");composer.addView(image,lp(54,48));
-        image.setOnClickListener(v->openImagePicker());
-        Button file=new Button(this);file.setText("文件");composer.addView(file,lp(54,48));
-        file.setOnClickListener(v->openDocumentPicker());
+        Button attach=new Button(this);attach.setText("＋");composer.addView(attach,lp(46,48));
+        attach.setOnClickListener(v->new AlertDialog.Builder(this).setTitle("添加内容")
+            .setItems(new String[]{"发送图片","分析文件"},(d,which)->{if(which==0)openImagePicker();else openDocumentPicker();}).show());
+        Button send=new Button(this);send.setText("发送");composer.addView(send,lp(64,48));
         send.setOnClickListener(v->{
             String value=input.getText().toString().trim();
             if(value.isEmpty() || sending) return;
@@ -500,7 +501,11 @@ public class MainActivity extends FragmentActivity {
 
     private void startVoiceInput(EditText target){
         if(!SpeechRecognizer.isRecognitionAvailable(this)){
-            Toast.makeText(this,"这台设备暂时没有可用的语音识别服务。",Toast.LENGTH_LONG).show();return;
+            new AlertDialog.Builder(this).setTitle("设备没有语音识别服务")
+                .setMessage("语音转文字需要 Android 语音识别服务。你可以先点输入框，再使用手机键盘上的麦克风进行听写；如果键盘也没有麦克风，请在系统设置中安装或启用语音输入服务。")
+                .setPositiveButton("使用键盘输入",(d,w)->{target.requestFocus();((android.view.inputmethod.InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(target,android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT);})
+                .setNegativeButton("知道了",null).show();
+            return;
         }
         SpeechRecognizer recognizer=SpeechRecognizer.createSpeechRecognizer(this);
         Intent intent=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
@@ -548,24 +553,30 @@ public class MainActivity extends FragmentActivity {
     }
 
     private void showDiscover(){
-        heading("DISCOVER","发现","联网搜索、深度研究与灵感创作。");
+        if(searchDetailOpen){showSearchDetail();return;}
+        heading("DISCOVER","发现","从一个好奇的问题开始，慢慢探索。");
+        card("联网搜索","查资料、核实消息、追踪最新动态。","进入搜索  →",()->{searchDetailOpen=true;render();});
+        card("灵感与主题","把感兴趣的话题整理成探索方向。","内容入口即将开放",null);
+        card("深度研究","多来源比较，梳理事实、观点与不确定处。","功能完善中",null);
+        card("图片创作","用文字描述想法，生成或编辑图片。","功能完善中",null);
+    }
+
+    private void showSearchDetail(){
+        heading("DISCOVER  /  SEARCH","联网搜索","输入问题，蛋蛋会检索网页并整理来源。");
+        TextView back=text("‹  返回发现",14,purple,true);back.setPadding(dp(20),0,0,dp(10));
+        back.setOnClickListener(v->{searchDetailOpen=false;render();});body.addView(back);
         LinearLayout searchBox=column();searchBox.setPadding(dp(16),dp(12),dp(16),dp(12));
-        EditText query=new EditText(this);query.setSingleLine(true);query.setTextSize(14);query.setHint("输入要查找的问题…");
-        searchBox.addView(query,lp(-1,50));
-        Button go=new Button(this);go.setText("搜索");searchBox.addView(go,lp(-1,46));
-        TextView result=text("搜索结果会显示在这里。联网搜索使用 Tavily 每月免费额度；额度耗尽后停止，不自动切换付费服务。服务端需要配置搜索密钥。",13,muted,false);
-        result.setPadding(0,dp(10),0,dp(10));result.setAutoLinkMask(Linkify.WEB_URLS);result.setLinksClickable(true);result.setMovementMethod(LinkMovementMethod.getInstance());
+        EditText query=new EditText(this);query.setSingleLine(true);query.setTextSize(15);query.setHint("例如：最近有哪些值得关注的消息？");
+        searchBox.addView(query,lp(-1,52));
+        Button go=new Button(this);go.setText("开始搜索");searchBox.addView(go,lp(-1,46));
+        TextView result=text("搜索结果和来源会显示在这里。免费额度用完后会停止，不会自动切换付费服务。",13,muted,false);
+        result.setPadding(0,dp(12),0,dp(10));result.setAutoLinkMask(Linkify.WEB_URLS);result.setLinksClickable(true);result.setMovementMethod(LinkMovementMethod.getInstance());
         searchBox.addView(result);
         LinearLayout.LayoutParams sp=lp(-1,-2);sp.setMargins(dp(16),dp(4),dp(16),dp(10));body.addView(searchBox,sp);
         go.setOnClickListener(v->{
             String q=query.getText().toString().trim();if(q.isEmpty())return;
-            requireSearchDataConsent(()->{
-                runSearch("",q,result,go);
-            });
+            requireSearchDataConsent(()->runSearch("",q,result,go));
         });
-        card("深度研究","整理多来源资料，区分事实、报道与推断。","开发中",null);
-        card("图片创作","描述想法，生成或编辑图片。","开发中",null);
-        card("模型管理","查看模型能力、费用与免费额度。","默认不自动切换付费模型",null);
     }
 
     private void requireSearchDataConsent(Runnable proceed){
@@ -693,7 +704,12 @@ public class MainActivity extends FragmentActivity {
     }
     private void showMine(){
         heading("MY DANDAN","我的蛋蛋","人格、记忆、隐私与应用设置。");
-        card("蛋蛋的人格","温暖、聪明、俏皮，也有独立判断。","建议型自主权限 · 未经同意不擅自执行",null);
+        LinearLayout personality=column();personality.setPadding(dp(18),dp(14),dp(18),dp(14));
+        android.graphics.drawable.GradientDrawable personalityBg=new android.graphics.drawable.GradientDrawable();personalityBg.setColor(Color.WHITE);personalityBg.setCornerRadius(dp(20));personality.setBackground(personalityBg);
+        TextView personalityTitle=text("性格",16,ink,true);personality.addView(personalityTitle);
+        TextView traits=text("温暖  ·  聪明  ·  俏皮  ·  有主见  ·  尊重边界",13,purple,true);traits.setPadding(0,dp(7),0,dp(3));personality.addView(traits);
+        TextView personalityNote=text("会认真倾听，也会独立思考；主动提供建议，但不会擅自替你做决定。",12,muted,false);personalityNote.setPadding(0,dp(4),0,0);personality.addView(personalityNote);
+        LinearLayout.LayoutParams personalityParams=lp(-1,-2);personalityParams.setMargins(dp(18),dp(4),dp(18),dp(8));body.addView(personality,personalityParams);
         LinearLayout panel=column();panel.setPadding(dp(16),dp(14),dp(16),dp(14));
         android.graphics.drawable.GradientDrawable shape=new android.graphics.drawable.GradientDrawable();shape.setColor(Color.WHITE);shape.setCornerRadius(dp(18));panel.setBackground(shape);
         TextView title=text("我们的记忆",16,ink,true);panel.addView(title);
