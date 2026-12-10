@@ -16,7 +16,6 @@ final class DocumentApi {
             connection=(HttpURLConnection)new URL(ChatApi.BASE_URL+"/v1/document").openConnection();
             connection.setRequestMethod("POST");connection.setConnectTimeout(20000);connection.setReadTimeout(120000);connection.setDoOutput(true);
             connection.setRequestProperty("Content-Type","application/json; charset=utf-8");
-            connection.setRequestProperty("Authorization","Bearer "+accessCode);
             JSONObject document=new JSONObject();document.put("displayName",name);document.put("mimeType",mimeType);document.put("data",base64);
             JSONObject body=new JSONObject();body.put("message",question);body.put("history",history==null?"":history);body.put("document",document);
             try(OutputStream out=connection.getOutputStream()){out.write(body.toString().getBytes(StandardCharsets.UTF_8));}
