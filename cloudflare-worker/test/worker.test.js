@@ -96,3 +96,19 @@ test("document endpoint rejects unsupported file types before upload", async () 
   });
   assert.equal(response.status, 400);
 });
+
+test("chat endpoint rejects JSON null bodies cleanly", async () => {
+  const request = new Request("https://unit.test/v1/chat", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "authorization": "Bearer this-is-a-long-test-access-code"
+    },
+    body: "null"
+  });
+  const response = await worker.fetch(request, {
+    GEMINI_API_KEY: "test-key",
+    APP_ACCESS_CODE: "this-is-a-long-test-access-code"
+  });
+  assert.equal(response.status, 400);
+});
