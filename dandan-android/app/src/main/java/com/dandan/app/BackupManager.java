@@ -31,8 +31,14 @@ final class BackupManager {
     }
 
     static void importBackup(Context context, InputStream input, String password) throws Exception {
-        byte[] all = input.readAllBytes();
-        if (all.length < 45 || all.length > 30 * 1024 * 1024) throw new IllegalArgumentException("备份文件大小无效。");
+        java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+        byte[] chunk = new byte[8192]; int count;
+        while ((count = input.read(chunk)) != -1) {
+            if (buffer.size() + count > 30 * 1024 * 1024) throw new IllegalArgumentException("备份文件过大。");
+            buffer.write(chunk, 0, count);
+        }
+        byte[] all = buffer.toByteArray();
+        if (all.length < 45) throw new IllegalArgumentException("备份文件大小无效。");
         byte[] salt = new byte[16], iv = new byte[12], encrypted = new byte[all.length - 28];
         System.arraycopy(all, 0, salt, 0, 16);
         System.arraycopy(all, 16, iv, 0, 12);
