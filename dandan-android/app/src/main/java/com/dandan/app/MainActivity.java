@@ -1,0 +1,158 @@
+package com.dandan.app;
+
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.os.Bundle;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+public class MainActivity extends Activity {
+    private final int bg = Color.rgb(255, 250, 244);
+    private final int purple = Color.rgb(151, 126, 205);
+    private final int ink = Color.rgb(74, 64, 83);
+    private final int muted = Color.rgb(145, 133, 151);
+    private LinearLayout root, body, nav;
+    private int selected = 0;
+
+    @Override public void onCreate(Bundle state) {
+        super.onCreate(state);
+        getWindow().setStatusBarColor(bg);
+        getWindow().setNavigationBarColor(bg);
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+        buildShell();
+        showHome();
+    }
+
+    private int dp(float v) { return (int)(v * getResources().getDisplayMetrics().density + .5f); }
+
+    private TextView text(String value, int size, int color, boolean bold) {
+        TextView t = new TextView(this);
+        t.setText(value); t.setTextSize(size); t.setTextColor(color);
+        if (bold) t.setTypeface(null, android.graphics.Typeface.BOLD);
+        return t;
+    }
+
+    private LinearLayout column() {
+        LinearLayout l = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL); return l;
+    }
+
+    private LinearLayout.LayoutParams lp(int w, int h) { return new LinearLayout.LayoutParams(w < 0 ? w : dp(w), h < 0 ? h : dp(h)); }
+
+    private void buildShell() {
+        root = column(); root.setBackgroundColor(bg);
+        body = column();
+        root.addView(body, new LinearLayout.LayoutParams(-1, 0, 1));
+        nav = new LinearLayout(this); nav.setGravity(Gravity.CENTER); nav.setBackgroundColor(Color.WHITE);
+        String[] labels = {"首页", "聊天", "发现", "工作台", "我的"};
+        String[] icons = {"⌂", "♡", "✧", "▦", "☻"};
+        for (int i=0;i<labels.length;i++) {
+            final int index=i;
+            LinearLayout item=column(); item.setGravity(Gravity.CENTER);
+            TextView icon=text(icons[i],22,purple,true); icon.setGravity(Gravity.CENTER);
+            TextView label=text(labels[i],11,muted,false); label.setGravity(Gravity.CENTER);
+            item.addView(icon); item.addView(label);
+            item.setPadding(0,dp(8),0,dp(7));
+            nav.addView(item,new LinearLayout.LayoutParams(0,dp(58),1));
+            item.setOnClickListener(v->{selected=index; render();});
+        }
+        root.addView(nav,lp(-1,58));
+        setContentView(root);
+    }
+
+    private void render() {
+        body.removeAllViews();
+        switch(selected) {
+            case 0: showHome(); break;
+            case 1: showChat(); break;
+            case 2: showDiscover(); break;
+            case 3: showWorkspace(); break;
+            default: showMine();
+        }
+    }
+
+    private void heading(String eyebrow, String title, String subtitle) {
+        LinearLayout top=column(); top.setPadding(dp(22),dp(24),dp(22),dp(12));
+        TextView e=text(eyebrow,11,purple,true); top.addView(e);
+        TextView h=text(title,27,ink,true); h.setPadding(0,dp(5),0,0); top.addView(h);
+        TextView s=text(subtitle,13,muted,false); s.setPadding(0,dp(5),0,0); top.addView(s);
+        body.addView(top);
+    }
+
+    private void card(String title, String desc, String action, Runnable click) {
+        LinearLayout c=column(); c.setPadding(dp(17),dp(15),dp(17),dp(15));
+        android.graphics.drawable.GradientDrawable shape=new android.graphics.drawable.GradientDrawable();
+        shape.setColor(Color.WHITE); shape.setCornerRadius(dp(18)); c.setBackground(shape);
+        TextView h=text(title,16,ink,true); c.addView(h);
+        TextView d=text(desc,13,muted,false); d.setPadding(0,dp(6),0,0); c.addView(d);
+        if(action!=null){TextView a=text(action,13,purple,true);a.setPadding(0,dp(10),0,0);c.addView(a);}
+        LinearLayout.LayoutParams p=lp(-1,-2);p.setMargins(dp(18),dp(6),dp(18),dp(8));body.addView(c,p);
+        if(click!=null)c.setOnClickListener(v->click.run());
+    }
+
+    private void showHome() {
+        heading("DANDAN · 你的专属 AI 伙伴","早呀，我是蛋蛋！","今天也一起把生活过得可爱一点吧。");
+        Mascot mascot=new Mascot(this);
+        LinearLayout.LayoutParams mp=lp(-1,235); mp.setMargins(dp(24),dp(2),dp(24),dp(4));body.addView(mascot,mp);
+        TextView hello=text("我在这里，随时可以陪你聊天。",15,ink,true);hello.setGravity(Gravity.CENTER);
+        body.addView(hello,lp(-1,38));
+        card("和蛋蛋聊聊","分享心情、讨论问题，或者单纯说说话。","开始聊天  →",()->{selected=1;render();});
+        card("联网搜索","查找资料、核实消息与整理研究。","进入发现  →",()->{selected=2;render();});
+        card("我的工作台","知识库、文件、项目和日程入口。","打开工作台  →",()->{selected=3;render();});
+    }
+
+    private void showChat() {
+        heading("CHAT WITH DANDAN","聊聊天吧","这是第一版聊天界面；AI 服务接入后即可进行真实对话。");
+        ScrollView scroll=new ScrollView(this);
+        LinearLayout messages=column(); messages.setPadding(dp(18),dp(10),dp(18),dp(10));
+        bubble(messages,"蛋蛋","嗨！我在呢。现在的我还是初始版本，聊天服务正在接入中。",false);
+        scroll.addView(messages);body.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
+        LinearLayout composer=new LinearLayout(this);composer.setPadding(dp(12),dp(8),dp(12),dp(12));composer.setGravity(Gravity.CENTER_VERTICAL);
+        EditText input=new EditText(this);input.setSingleLine(true);input.setTextSize(14);input.setHint("写下你想说的话…");
+        composer.addView(input,new LinearLayout.LayoutParams(0,dp(48),1));
+        Button send=new Button(this);send.setText("发送");composer.addView(send,lp(76,48));
+        send.setOnClickListener(v->{String s=input.getText().toString().trim();if(!s.isEmpty()){bubble(messages,"我",s,true);input.setText("");bubble(messages,"蛋蛋","我收到啦！当前版本还没有连接 AI 服务，这条消息不会发送到网络。",false);scroll.post(()->scroll.fullScroll(View.FOCUS_DOWN));}});
+        body.addView(composer);
+    }
+
+    private void bubble(LinearLayout parent,String who,String value,boolean user) {
+        LinearLayout b=column();b.setPadding(dp(13),dp(10),dp(13),dp(10));
+        android.graphics.drawable.GradientDrawable d=new android.graphics.drawable.GradientDrawable();
+        d.setColor(user?Color.rgb(250,235,240):Color.WHITE);d.setCornerRadius(dp(16));b.setBackground(d);
+        TextView name=text(who,11,purple,true);b.addView(name);
+        TextView msg=text(value,14,ink,false);msg.setPadding(0,dp(4),0,0);b.addView(msg);
+        LinearLayout.LayoutParams p=lp(-1,-2);p.setMargins(0,dp(5),0,dp(8));parent.addView(b,p);
+    }
+
+    private void showDiscover(){heading("DISCOVER","发现","把搜索、研究与灵感收纳在一起。");card("网络搜索","联网检索、交叉核实信息。","即将接入",null);card("深度研究","整理多来源资料，区分事实与推断。","即将接入",null);card("图片创作","描述想法，生成或编辑图片。","即将接入",null);card("模型管理","查看模型能力、免费额度和费用。","默认免费优先",null);}
+    private void showWorkspace(){heading("WORKSPACE","工作台","把资料、计划和正在做的事放在一起。");card("个人知识库","保存重要资料，建立可搜索的知识空间。","规划中",null);card("文件与项目","整理文件、跟踪项目进度。","规划中",null);card("日历与待办","管理提醒、重要日期和任务。","规划中",null);}
+    private void showMine(){heading("MY DANDAN","我的蛋蛋","人格、记忆、隐私与应用设置。");card("蛋蛋的人格","温暖、聪明、俏皮，也有独立判断。","已确定设计",null);card("记忆管理","查看、修改和删除长期记忆。","后续接入",null);card("隐私与安全","密钥保护、访问验证、操作记录。","基础安全待完善",null);card("模型设置","免费模型优先，任何付费调用先征求同意。","当前规划：Gemini",null);}
+    
+    private static class Mascot extends View {
+        private final Paint p=new Paint(3);
+        Mascot(Activity a){super(a);setLayerType(View.LAYER_TYPE_SOFTWARE,null);}
+        @Override protected void onDraw(Canvas c){
+            super.onDraw(c);float w=getWidth(),h=getHeight();c.save();c.translate(w/2f,h/2f);
+            p.setShadowLayer(18,0,9,0x1C8D78B8);p.setShader(new LinearGradient(-85,-100,80,110,0xFFFFFEFC,0xFFF0E9E4,Shader.TileMode.CLAMP));
+            RectF egg=new RectF(-86,-112,86,112);c.drawOval(egg,p);p.clearShadowLayer();p.setShader(null);
+            p.setColor(0xFFFFB8C7);c.drawCircle(-48,10,12,p);c.drawCircle(48,10,12,p);
+            p.setColor(0xFFB9A6E8);c.drawOval(new RectF(-48,-28,-14,16),p);c.drawOval(new RectF(14,-28,48,16),p);
+            p.setColor(Color.WHITE);c.drawCircle(-34,-17,6,p);c.drawCircle(28,-17,6,p);
+            p.setColor(0xFFE98FA8);p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(4);p.setStrokeCap(Paint.Cap.ROUND);
+            Path smile=new Path();smile.moveTo(-10,38);smile.quadTo(0,49,10,38);c.drawPath(smile,p);p.setStyle(Paint.Style.FILL);
+            p.setColor(0xFFF4EDE8);c.drawRoundRect(new RectF(-112,62,-86,100),13,13,p);c.drawRoundRect(new RectF(86,62,112,100),13,13,p);
+            c.restore();
+        }
+    }
+}
