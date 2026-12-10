@@ -596,7 +596,7 @@ public class MainActivity extends Activity {
                 String t=title.getText().toString().trim(),c=content.getText().toString().trim();
                 if(t.isEmpty()||c.isEmpty()){Toast.makeText(this,"标题和内容都要填写。",Toast.LENGTH_SHORT).show();return;}
                 JSONObject item=new JSONObject();try{item.put("title",t);item.put("content",c);item.put("updatedAt",System.currentTimeMillis());}catch(Exception ignored){}
-                if(index>=0)items.put(index,item);else items.put(item);
+                try{if(index>=0)items.put(index,item);else items.put(item);}catch(Exception ignored){}
                 saveMemories(items);render();
             }).show();
     }
