@@ -1,6 +1,8 @@
 package com.dandan.app;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.SharedPreferences;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -9,6 +11,8 @@ import android.graphics.RectF;
 import android.graphics.LinearGradient;
 import android.graphics.Shader;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -25,6 +29,8 @@ public class MainActivity extends Activity {
     private final int muted = Color.rgb(145, 133, 151);
     private LinearLayout root, body, nav;
     private int selected = 0;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private volatile boolean sending = false;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -113,17 +119,102 @@ public class MainActivity extends Activity {
     }
 
     private void showChat() {
-        heading("CHAT WITH DANDAN","聊聊天吧","这是第一版聊天界面；AI 服务接入后即可进行真实对话。");
+        heading("CHAT WITH DANDAN","聊聊天吧","和蛋蛋说说话；对话记录保存在这台设备上。");
         ScrollView scroll=new ScrollView(this);
         LinearLayout messages=column(); messages.setPadding(dp(18),dp(10),dp(18),dp(10));
-        bubble(messages,"蛋蛋","嗨！我在呢。现在的我还是初始版本，聊天服务正在接入中。",false);
+        JSONArray saved = loadChat();
+        if (saved.length() == 0) {
+            bubble(messages,"蛋蛋","嗨！我在呢。今天想聊点什么？",false);
+            saveChat(new JSONArray().put(messageObject("assistant","嗨！我在呢。今天想聊点什么？")));
+        } else {
+            for(int i=0;i<saved.length();i++){
+                JSONObject item=saved.optJSONObject(i);
+                if(item!=null) bubble(messages,item.optString("role").equals("user")?"我":"蛋蛋",item.optString("text"),item.optString("role").equals("user"));
+            }
+        }
         scroll.addView(messages);body.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         LinearLayout composer=new LinearLayout(this);composer.setPadding(dp(12),dp(8),dp(12),dp(12));composer.setGravity(Gravity.CENTER_VERTICAL);
         EditText input=new EditText(this);input.setSingleLine(true);input.setTextSize(14);input.setHint("写下你想说的话…");
         composer.addView(input,new LinearLayout.LayoutParams(0,dp(48),1));
         Button send=new Button(this);send.setText("发送");composer.addView(send,lp(76,48));
-        send.setOnClickListener(v->{String s=input.getText().toString().trim();if(!s.isEmpty()){bubble(messages,"我",s,true);input.setText("");bubble(messages,"蛋蛋","我收到啦！当前版本还没有连接 AI 服务，这条消息不会发送到网络。",false);scroll.post(()->scroll.fullScroll(View.FOCUS_DOWN));}});
+        send.setOnClickListener(v->{
+            String value=input.getText().toString().trim();
+            if(value.isEmpty() || sending) return;
+            SharedPreferences prefs=getSharedPreferences("dandan_secure",MODE_PRIVATE);
+            String access=prefs.getString("worker_access_code","");
+            if(access.isEmpty()){showAccessCodeDialog(input,messages,scroll,value,send);return;}
+            sendChatMessage(access,value,messages,scroll,input,send);
+        });
         body.addView(composer);
+    }
+
+    private JSONObject messageObject(String role,String value){
+        JSONObject o=new JSONObject();
+        try{o.put("role",role);o.put("text",value);}catch(Exception ignored){}
+        return o;
+    }
+
+    private JSONArray loadChat(){
+        try{return new JSONArray(getSharedPreferences("dandan_chat",MODE_PRIVATE).getString("messages","[]"));}
+        catch(Exception e){return new JSONArray();}
+    }
+
+    private void saveChat(JSONArray messages){
+        getSharedPreferences("dandan_chat",MODE_PRIVATE).edit().putString("messages",messages.toString()).apply();
+    }
+
+    private String chatHistory(JSONArray messages){
+        StringBuilder b=new StringBuilder();
+        for(int i=0;i<messages.length();i++){
+            JSONObject o=messages.optJSONObject(i); if(o==null)continue;
+            b.append(o.optString("role").equals("user")?"用户：":"蛋蛋：")
+             .append(o.optString("text")).append("\n");
+        }
+        String value=b.toString();
+        return value.length()>7500?value.substring(value.length()-7500):value;
+    }
+
+    private void showAccessCodeDialog(EditText input,LinearLayout messages,ScrollView scroll,String firstMessage,Button send){
+        EditText code=new EditText(this);code.setSingleLine(true);code.setHint("输入你在 Cloudflare 设置的 APP_ACCESS_CODE");
+        code.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        new AlertDialog.Builder(this).setTitle("连接蛋蛋服务")
+            .setMessage("访问码只用于验证你的请求，不要发给任何人。")
+            .setView(code).setNegativeButton("稍后",null)
+            .setPositiveButton("保存并连接",(d,w)->{
+                String value=code.getText().toString().trim();
+                if(value.length()<16){Toast.makeText(this,"访问码长度不正确，请检查后重试",Toast.LENGTH_LONG).show();return;}
+                getSharedPreferences("dandan_secure",MODE_PRIVATE).edit().putString("worker_access_code",value).apply();
+                sendChatMessage(value,firstMessage,messages,scroll,input,send);
+            }).show();
+    }
+
+    private void sendChatMessage(String access,String value,LinearLayout messages,ScrollView scroll,EditText input,Button send){
+        if(sending)return;
+        sending=true;send.setEnabled(false);send.setText("…");
+        JSONArray prior=loadChat();
+        String history=chatHistory(prior);
+        bubble(messages,"我",value,true);
+        input.setText("");
+        ChatApi.send(access,value,history,new ChatApi.Callback(){
+            @Override public void onSuccess(String reply){
+                mainHandler.post(()->{
+                    JSONArray updated=loadChat();
+                    updated.put(messageObject("user",value));
+                    updated.put(messageObject("assistant",reply));
+                    saveChat(updated);
+                    bubble(messages,"蛋蛋",reply,false);
+                    scroll.post(()->scroll.fullScroll(View.FOCUS_DOWN));
+                    sending=false;send.setEnabled(true);send.setText("发送");
+                });
+            }
+            @Override public void onError(String error){
+                mainHandler.post(()->{
+                    bubble(messages,"连接提示",error,false);
+                    scroll.post(()->scroll.fullScroll(View.FOCUS_DOWN));
+                    sending=false;send.setEnabled(true);send.setText("发送");
+                });
+            }
+        });
     }
 
     private void bubble(LinearLayout parent,String who,String value,boolean user) {
