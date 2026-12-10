@@ -385,7 +385,9 @@ public class MainActivity extends FragmentActivity {
         if(requestCode==REQ_PICK_DOCUMENT&&resultCode==RESULT_OK&&data!=null&&data.getData()!=null){
             try{
                 Uri uri=data.getData();String mime=getContentResolver().getType(uri);String name=getDocumentName(uri);
-                if(mime==null)mime=guessMime(name);
+                if(mime==null||!isSupportedDocumentMime(mime)){
+                    String guessed=guessMime(name);if(isSupportedDocumentMime(guessed))mime=guessed;
+                }
                 if(!isSupportedDocumentMime(mime)){Toast.makeText(this,"目前支持 PDF、Word、Excel、PowerPoint、OpenDocument、TXT、CSV、Markdown、HTML 和 JSON 文件。",Toast.LENGTH_LONG).show();return;}
                 byte[] bytes=readDocumentBytes(uri);
                 if(bytes==null){Toast.makeText(this,"文件超过 8 MB 或读取失败。",Toast.LENGTH_LONG).show();return;}
