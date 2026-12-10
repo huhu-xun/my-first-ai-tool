@@ -302,7 +302,7 @@ public class MainActivity extends FragmentActivity {
         JSONArray withUser=loadChat();
         withUser.put(messageObject("user",value));
         saveChat(withUser);
-        ChatApi.send(access,value,history,new ChatApi.Callback(){
+        new Thread(()->ChatApi.send(access,value,history,new ChatApi.Callback(){
             @Override public void onSuccess(String reply){
                 mainHandler.post(()->{
                     JSONArray updated=loadChat();
@@ -321,7 +321,7 @@ public class MainActivity extends FragmentActivity {
                     sending=false;send.setEnabled(true);send.setText("发送");
                 });
             }
-        });
+        })).start();
     }
 
     private void openImagePicker(){
