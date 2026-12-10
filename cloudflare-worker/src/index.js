@@ -89,8 +89,13 @@ export default {
       const messageText = String(error?.message || "Workers AI request failed").replace(/[\r\n\t]+/g, " ").slice(0, 240);
       return json({ error: "Cloudflare AI 暂时无法完成请求，请稍后重试。", provider: "cloudflare-workers-ai", providerMessage: messageText }, 502);
     }
+    const choiceContent = result?.choices?.[0]?.message?.content ??
+      result?.result?.choices?.[0]?.message?.content;
     const reply = typeof result?.response === "string" ? result.response :
-      typeof result?.result?.response === "string" ? result.result.response : "";
+      typeof result?.result?.response === "string" ? result.result.response :
+      typeof choiceContent === "string" ? choiceContent :
+      Array.isArray(choiceContent) ? choiceContent.filter(part => part?.type === "text" && typeof part.text === "string").map(part => part.text).join("\n") :
+      typeof result?.generated_text === "string" ? result.generated_text : "";
     if (!reply.trim()) return json({ error: "AI 模型没有返回可显示的文字，请重试。" }, 502);
     return json({ reply, citations, model: MODEL, provider: "cloudflare-workers-ai", usage: result?.usage || null });
   }
