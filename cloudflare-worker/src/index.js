@@ -186,13 +186,23 @@ export default {
     let data;
     try { data = JSON.parse(raw); } catch { data = {}; }
     if (!upstream.ok) {
-      // Do not retry with another model or another provider.
+      // Do not retry with another model or another provider. Return a bounded,
+      // credential-redacted provider diagnostic so configuration failures can
+      // be distinguished from project-level access denials.
       const status = upstream.status === 429 ? 429 : 502;
+      const providerError = data && typeof data.error === "object" ? data.error : {};
+      const rawMessage = typeof providerError.message === "string" ? providerError.message : "";
+      const safeMessage = rawMessage
+        .replaceAll(env.GEMINI_API_KEY, "[redacted]")
+        .replace(/[\\r\\n\\t]+/g, " ")
+        .slice(0, 300);
       return json({
         error: upstream.status === 429
           ? "当前模型额度或速率限制已达到。蛋蛋不会自动切换到付费模型，请稍后再试。"
-          : "AI 服务暂时不可用（" + upstream.status + "）。没有进行付费模型回退。",
-        providerStatus: upstream.status
+          : "AI 服务拒绝了请求（HTTP " + upstream.status + "）。请根据 providerMessage 检查 Google AI 项目权限。",
+        providerStatus: upstream.status,
+        providerReason: typeof providerError.status === "string" ? providerError.status : null,
+        providerMessage: safeMessage || null
       }, status);
     }
     const steps = Array.isArray(data.steps) ? data.steps : [];
