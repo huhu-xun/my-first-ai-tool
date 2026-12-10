@@ -61,6 +61,14 @@ public class MainActivity extends Activity {
         buildScreen();
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (grid != null) {
+            renderApps(search == null ? "" : search.getText().toString());
+        }
+    }
+
     private void buildScreen() {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
