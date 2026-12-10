@@ -696,7 +696,7 @@ public class MainActivity extends FragmentActivity {
             JSONObject selected=items.optJSONObject(index);if(selected==null)return;
             new AlertDialog.Builder(this).setTitle(selected.optString("title")).setItems(new String[]{"删除提醒"},(x,y)->{
                 cancelReminder(selected);
-                JSONArray updated=new JSONArray();for(int i=0;i<items.length();i++)if(i!=index)updated.put(items.opt(i));
+                JSONArray updated=new JSONArray();for(int i=0;i<items.length();i++)if(i!=index){try{updated.put(items.opt(i));}catch(Exception ignored){}}
                 saveReminderItems(updated);render();
             }).show();
         }).show();
