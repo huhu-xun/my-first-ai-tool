@@ -755,7 +755,7 @@ public class MainActivity extends FragmentActivity {
     private void askBackupPassword(boolean exporting){
         EditText password=new EditText(this);password.setSingleLine(true);password.setHint("备份密码（至少 8 位）");
         password.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        new AlertDialog.Builder(this).setTitle(exporting?"加密备份":"解密备份").setMessage("这个密码不会上传给任何服务，请自行妥善保存。")
+        new AlertDialog.Builder(this).setTitle(exporting?"加密备份":"解密备份").setMessage("这个密码不会上传给任何服务，请自行妥善保存。备份包含聊天、记忆和提醒；访问码不会备份，恢复后需重新输入。")
             .setView(password).setNegativeButton("取消",null).setPositiveButton("继续",(d,w)->{
                 String value=password.getText().toString();
                 if(value.length()<8){Toast.makeText(this,"密码至少需要 8 位。",Toast.LENGTH_SHORT).show();return;}
