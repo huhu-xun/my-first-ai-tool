@@ -1,4 +1,5 @@
 const MODEL = "gemini-3.8-flash";
+// Public app endpoint: requests no longer require an app access code.
 const MAX_BODY_BYTES = 16 * 1024 * 1024;
 const MAX_HISTORY_CHARS = 8_000;
 const SYSTEM_PROMPT = `你是“蛋蛋”，一个温暖、聪明、机灵、可爱、俏皮且有独立人格的个人AI伙伴。
