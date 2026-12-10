@@ -36,7 +36,7 @@ Worker 名称：`dandan-ai`
    - `CLOUDFLARE_ACCOUNT_ID`
 4. 在 Actions 页面手动运行 “Deploy Dandan Worker”。
 
-不要把 Token 发到聊天中。部署工作流尚未运行；当前 Worker 线上代码尚未被检查或替换。现有 `GEMINI_API_KEY` 和 `APP_ACCESS_CODE` 需要继续保留在 Cloudflare Secrets 中。
+不要把 Token 发到聊天中。部署工作流尚未运行；当前 Worker 线上代码尚未被检查或替换。现有 `GEMINI_API_KEY`、`APP_ACCESS_CODE` 和 `TAVILY_API_KEY` 需要继续保留在 Cloudflare Secrets 中。
 
 
 ## 当前模型与免费/付费边界（核对日期：2026-12-10）
