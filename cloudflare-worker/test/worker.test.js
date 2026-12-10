@@ -27,34 +27,16 @@ test("chat endpoint rejects missing server secrets", async () => {
   assert.equal(response.status, 503);
 });
 
-test("chat endpoint rejects invalid access code before calling Gemini", async () => {
-  const request = new Request("https://unit.test/v1/chat", {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      "authorization": "Bearer wrong-code"
-    },
-    body: JSON.stringify({ message: "hello" })
-  });
-  const response = await worker.fetch(request, {
-    GEMINI_API_KEY: "test-key",
-    APP_ACCESS_CODE: "this-is-a-long-test-access-code"
-  });
-  assert.equal(response.status, 401);
-});
-
 test("search endpoint stops when the free Tavily key is not configured", async () => {
   const request = new Request("https://unit.test/v1/search", {
     method: "POST",
     headers: {
       "content-type": "application/json",
-      "authorization": "Bearer this-is-a-long-test-access-code"
     },
     body: JSON.stringify({ message: "latest news" })
   });
   const response = await worker.fetch(request, {
     GEMINI_API_KEY: "test-key",
-    APP_ACCESS_CODE: "this-is-a-long-test-access-code"
   });
   assert.equal(response.status, 503);
 });
@@ -64,7 +46,6 @@ test("document endpoint rejects unsupported file types before upload", async () 
     method: "POST",
     headers: {
       "content-type": "application/json",
-      "authorization": "Bearer this-is-a-long-test-access-code"
     },
     body: JSON.stringify({
       message: "Analyze this file",
@@ -73,7 +54,6 @@ test("document endpoint rejects unsupported file types before upload", async () 
   });
   const response = await worker.fetch(request, {
     GEMINI_API_KEY: "test-key",
-    APP_ACCESS_CODE: "this-is-a-long-test-access-code"
   });
   assert.equal(response.status, 400);
 });
@@ -83,13 +63,11 @@ test("chat endpoint rejects JSON null bodies cleanly", async () => {
     method: "POST",
     headers: {
       "content-type": "application/json",
-      "authorization": "Bearer this-is-a-long-test-access-code"
     },
     body: "null"
   });
   const response = await worker.fetch(request, {
     GEMINI_API_KEY: "test-key",
-    APP_ACCESS_CODE: "this-is-a-long-test-access-code"
   });
   assert.equal(response.status, 400);
 });
@@ -108,13 +86,11 @@ test("chat endpoint sends one fixed model and returns model text", async () => {
       method: "POST",
       headers: {
         "content-type": "application/json",
-        "authorization": "Bearer this-is-a-long-test-access-code"
       },
       body: JSON.stringify({ message: "你好" })
     });
     const response = await worker.fetch(request, {
       GEMINI_API_KEY: "test-key",
-      APP_ACCESS_CODE: "this-is-a-long-test-access-code"
     });
     const body = await response.json();
     assert.equal(response.status, 200);
@@ -149,13 +125,11 @@ test("search endpoint uses Tavily basic free search and returns source citations
       method: "POST",
       headers: {
         "content-type": "application/json",
-        "authorization": "Bearer this-is-a-long-test-access-code"
       },
       body: JSON.stringify({ message: "查找资料" })
     });
     const response = await worker.fetch(request, {
       GEMINI_API_KEY: "test-key",
-      APP_ACCESS_CODE: "this-is-a-long-test-access-code",
       TAVILY_API_KEY: "free-test-key"
     });
     const body = await response.json();
@@ -204,7 +178,6 @@ test("document endpoint uploads the file then requests document analysis", async
       method: "POST",
       headers: {
         "content-type": "application/json",
-        "authorization": "Bearer this-is-a-long-test-access-code"
       },
       body: JSON.stringify({
         message: "总结文件",
@@ -213,7 +186,6 @@ test("document endpoint uploads the file then requests document analysis", async
     });
     const response = await worker.fetch(request, {
       GEMINI_API_KEY: "test-key",
-      APP_ACCESS_CODE: "this-is-a-long-test-access-code"
     });
     const body = await response.json();
     assert.equal(response.status, 200);
