@@ -369,7 +369,7 @@ public class MainActivity extends FragmentActivity {
             try{
                 Uri uri=data.getData();String mime=getContentResolver().getType(uri);String name=getDocumentName(uri);
                 if(mime==null)mime=guessMime(name);
-                if(!isSupportedDocumentMime(mime)){Toast.makeText(this,"目前支持 PDF、TXT、CSV、Markdown、HTML 和 JSON 文件。",Toast.LENGTH_LONG).show();return;}
+                if(!isSupportedDocumentMime(mime)){Toast.makeText(this,"目前支持 PDF、Word、Excel、PowerPoint、OpenDocument、TXT、CSV、Markdown、HTML 和 JSON 文件。",Toast.LENGTH_LONG).show();return;}
                 byte[] bytes=readDocumentBytes(uri);
                 if(bytes==null){Toast.makeText(this,"文件超过 8 MB 或读取失败。",Toast.LENGTH_LONG).show();return;}
                 String encoded=Base64.encodeToString(bytes,Base64.NO_WRAP);
@@ -383,6 +383,7 @@ public class MainActivity extends FragmentActivity {
                     }).show();
             }catch(Exception e){Toast.makeText(this,"暂时无法读取这个文件。",Toast.LENGTH_LONG).show();}
         }
+        if((requestCode==REQ_EXPORT_BACKUP||requestCode==REQ_IMPORT_BACKUP)&&resultCode!=RESULT_OK)pendingBackupPassword="";
     }
 
     private void openDocumentPicker(){
