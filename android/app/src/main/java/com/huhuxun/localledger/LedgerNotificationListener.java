@@ -28,11 +28,10 @@ public class LedgerNotificationListener extends NotificationListenerService {
         String packageName = sbn.getPackageName();
         if (!WECHAT.equals(packageName) && !ALIPAY.equals(packageName)) return;
 
-        // Test build intentionally stores no notification text, amount, merchant,
-        // account details, or other notification content.
+        // Store metadata only. Never read notification text or personal transaction details.
+        int previous = getSharedPreferences(PREFS, MODE_PRIVATE).getInt("count_total", 0);
         getSharedPreferences(PREFS, MODE_PRIVATE).edit()
-                .putInt("count_total",
-                        getSharedPreferences(PREFS, MODE_PRIVATE).getInt("count_total", 0) + 1)
+                .putInt("count_total", previous + 1)
                 .putString("last_source", packageName)
                 .putLong("last_received_at", System.currentTimeMillis())
                 .apply();
