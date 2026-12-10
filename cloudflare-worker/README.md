@@ -37,3 +37,10 @@ Worker 名称：`dandan-ai`
 4. 在 Actions 页面手动运行 “Deploy Dandan Worker”。
 
 不要把 Token 发到聊天中。部署工作流尚未运行；当前 Worker 线上代码尚未被检查或替换。现有 `GEMINI_API_KEY` 和 `APP_ACCESS_CODE` 需要继续保留在 Cloudflare Secrets 中。
+
+
+## 当前模型与免费/付费边界（核对日期：2026-12-10）
+- 固定模型：`gemini-3.8-flash`。Google 官方价格表当前列出的 Free Tier 标准输入/输出 token 价格为免费。
+- Google Search grounding 在 Free Tier 不可用；付费层级目前列有每月 5,000 次免费搜索请求，超过后按每 1,000 次 14 美元计费。由于免费层级不可用，本项目默认关闭 `/v1/search`，必须明确同意潜在付费后才可设置 `ALLOW_PAID_SEARCH=true`。
+- 图片生成模型当前不在本项目中启用；相关图像生成价格和免费层级需单独核对并取得用户同意。
+- 应用和 Worker 不会自动切换付费模型或服务。但 Google 项目的计费层级由 Google 账户控制；代码无法识别该项目是否已绑定付费结算。严格零付费使用时，必须确保项目仍在 Free Tier，且不启用付费结算。
