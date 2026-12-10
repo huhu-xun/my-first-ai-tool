@@ -388,7 +388,7 @@ public class MainActivity extends FragmentActivity {
                 if(mime==null||!isSupportedDocumentMime(mime)){
                     String guessed=guessMime(name);if(isSupportedDocumentMime(guessed))mime=guessed;
                 }
-                if(!isSupportedDocumentMime(mime)){Toast.makeText(this,"目前支持 PDF、Word、Excel、PowerPoint、OpenDocument、TXT、CSV、Markdown、HTML 和 JSON 文件。",Toast.LENGTH_LONG).show();return;}
+                if(!isSupportedDocumentMime(mime)){Toast.makeText(this,"目前支持 PDF、TXT、CSV、Markdown、HTML 和 JSON 文件；Office/OpenDocument 暂未开放。",Toast.LENGTH_LONG).show();return;}
                 byte[] bytes=readDocumentBytes(uri);
                 if(bytes==null){Toast.makeText(this,"文件超过 8 MB 或读取失败。",Toast.LENGTH_LONG).show();return;}
                 String encoded=Base64.encodeToString(bytes,Base64.NO_WRAP);
@@ -409,12 +409,7 @@ public class MainActivity extends FragmentActivity {
         Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);intent.setType("*/*");
         intent.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{
-            "application/pdf","text/plain","text/csv","text/markdown","text/html","application/json",
-            "application/vnd.openxmlformats-officedocument.wordprocessingml.document","application/msword",
-            "application/vnd.openxmlformats-officedocument.wordprocessingml.template","application/vnd.oasis.opendocument.text",
-            "application/vnd.openxmlformats-officedocument.presentationml.presentation","application/vnd.ms-powerpoint",
-            "application/vnd.oasis.opendocument.presentation","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            "application/vnd.ms-excel","application/vnd.oasis.opendocument.spreadsheet"});
+            "application/pdf","text/plain","text/csv","text/markdown","text/html","application/json"});
         startActivityForResult(intent,REQ_PICK_DOCUMENT);
     }
 
@@ -436,27 +431,13 @@ public class MainActivity extends FragmentActivity {
         if(n.endsWith(".md"))return "text/markdown";
         if(n.endsWith(".html")||n.endsWith(".htm"))return "text/html";
         if(n.endsWith(".json"))return "application/json";
-        if(n.endsWith(".docx"))return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
-        if(n.endsWith(".doc"))return "application/msword";
-        if(n.endsWith(".dotx"))return "application/vnd.openxmlformats-officedocument.wordprocessingml.template";
-        if(n.endsWith(".odt"))return "application/vnd.oasis.opendocument.text";
-        if(n.endsWith(".pptx"))return "application/vnd.openxmlformats-officedocument.presentationml.presentation";
-        if(n.endsWith(".ppt"))return "application/vnd.ms-powerpoint";
-        if(n.endsWith(".odp"))return "application/vnd.oasis.opendocument.presentation";
-        if(n.endsWith(".xlsx"))return "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-        if(n.endsWith(".xls"))return "application/vnd.ms-excel";
-        if(n.endsWith(".ods"))return "application/vnd.oasis.opendocument.spreadsheet";
+        if(n.endsWith(".txt"))return "text/plain";
         return null;
     }
 
     private boolean isSupportedDocumentMime(String mime){
         return "application/pdf".equals(mime)||"text/plain".equals(mime)||"text/csv".equals(mime)
-            ||"text/markdown".equals(mime)||"text/html".equals(mime)||"application/json".equals(mime)
-            ||"application/vnd.openxmlformats-officedocument.wordprocessingml.document".equals(mime)||"application/msword".equals(mime)
-            ||"application/vnd.openxmlformats-officedocument.wordprocessingml.template".equals(mime)||"application/vnd.oasis.opendocument.text".equals(mime)
-            ||"application/vnd.openxmlformats-officedocument.presentationml.presentation".equals(mime)||"application/vnd.ms-powerpoint".equals(mime)
-            ||"application/vnd.oasis.opendocument.presentation".equals(mime)||"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet".equals(mime)
-            ||"application/vnd.ms-excel".equals(mime)||"application/vnd.oasis.opendocument.spreadsheet".equals(mime);
+            ||"text/markdown".equals(mime)||"text/html".equals(mime)||"application/json".equals(mime);
     }
 
     private byte[] readDocumentBytes(Uri uri)throws Exception{
