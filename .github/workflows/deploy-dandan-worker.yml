@@ -2,6 +2,12 @@ name: Deploy Dandan Worker
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - dandan-first-build
+    paths:
+      - "cloudflare-worker/**"
+      - ".github/workflows/deploy-dandan-worker.yml"
 
 permissions:
   contents: read
