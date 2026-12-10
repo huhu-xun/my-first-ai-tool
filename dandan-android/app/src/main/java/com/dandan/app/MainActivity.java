@@ -63,6 +63,9 @@ public class MainActivity extends FragmentActivity {
     private final int ink = Color.rgb(48, 41, 65);
     private final int muted = Color.rgb(132, 124, 148);
     private LinearLayout root, body, nav;
+    private final ArrayList<LinearLayout> navItems = new ArrayList<>();
+    private final ArrayList<TextView> navIcons = new ArrayList<>();
+    private final ArrayList<TextView> navLabels = new ArrayList<>();
     private int selected = 0;
     private boolean searchDetailOpen = false;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
@@ -116,15 +119,30 @@ public class MainActivity extends FragmentActivity {
             TextView icon=text(icons[i],22,purple,true); icon.setGravity(Gravity.CENTER);
             TextView label=text(labels[i],11,muted,false); label.setGravity(Gravity.CENTER);
             item.addView(icon); item.addView(label);
-            item.setPadding(0,dp(8),0,dp(7));
+            item.setPadding(0,dp(7),0,dp(6));
+            navItems.add(item);navIcons.add(icon);navLabels.add(label);
             nav.addView(item,new LinearLayout.LayoutParams(0,dp(58),1));
-            item.setOnClickListener(v->{selected=index; render();});
+            item.setOnClickListener(v->{selected=index;updateNavSelection();render();});
         }
+        updateNavSelection();
         root.addView(nav,lp(-1,58));
         setContentView(root);
     }
 
+    private void updateNavSelection(){
+        for(int i=0;i<navItems.size();i++){
+            boolean active=i==selected;
+            navIcons.get(i).setTextColor(active?purple:muted);
+            navLabels.get(i).setTextColor(active?purple:muted);
+            android.graphics.drawable.GradientDrawable bgShape=new android.graphics.drawable.GradientDrawable();
+            bgShape.setColor(active?Color.rgb(244,239,252):Color.TRANSPARENT);
+            bgShape.setCornerRadius(dp(14));
+            navItems.get(i).setBackground(bgShape);
+        }
+    }
+
     private void render() {
+        updateNavSelection();
         body.removeAllViews();
         switch(selected) {
             case 0: showHome(); break;
@@ -715,14 +733,9 @@ public class MainActivity extends FragmentActivity {
         TextView title=text("我们的记忆",16,ink,true);panel.addView(title);
         TextView desc=text("重要的共同经历可以保存在本机；你可以随时编辑或删除。",12,muted,false);desc.setPadding(0,dp(5),0,dp(8));panel.addView(desc);
         JSONArray memories=loadMemories();
-        if(memories.length()==0){TextView empty=text("还没有保存的长期记忆。",13,muted,false);panel.addView(empty);}
-        for(int i=0;i<memories.length();i++){
-            JSONObject item=memories.optJSONObject(i);if(item==null)continue;
-            final int index=i;
-            TextView entry=text("• "+item.optString("title")+"\n"+item.optString("content"),13,ink,false);
-            entry.setPadding(0,dp(8),0,dp(8));panel.addView(entry);
-            entry.setOnClickListener(v->showMemoryActions(index));
-        }
+        TextView memorySummary=text(memories.length()==0?"还没有保存长期记忆":"已保存 "+memories.length()+" 条记忆 · 点此查看和管理",13,muted,false);
+        memorySummary.setPadding(0,dp(8),0,dp(10));panel.addView(memorySummary);
+        memorySummary.setOnClickListener(v->showMemoryList());
         Button add=new Button(this);add.setText("＋ 添加一条记忆");panel.addView(add,lp(-1,46));add.setOnClickListener(v->editMemory(-1));
         LinearLayout.LayoutParams p=lp(-1,-2);p.setMargins(dp(18),dp(8),dp(18),dp(8));body.addView(panel,p);
         card("应用锁","生物识别优先，独立 APP 密码备用。",getSharedPreferences("dandan_state",MODE_PRIVATE).getBoolean("app_lock",false)?"已开启 · 点击管理":"未开启 · 点击设置",()->showLockSettings());
@@ -738,6 +751,14 @@ public class MainActivity extends FragmentActivity {
     private void saveMemories(JSONArray items){
         SecureStore.put(this,"memory_items",items.toString());
     }
+    private void showMemoryList(){
+        JSONArray items=loadMemories();
+        if(items.length()==0){Toast.makeText(this,"还没有保存的长期记忆。",Toast.LENGTH_SHORT).show();return;}
+        String[] labels=new String[items.length()];
+        for(int i=0;i<items.length();i++){JSONObject item=items.optJSONObject(i);labels[i]=item==null?"未命名":item.optString("title","未命名");}
+        new AlertDialog.Builder(this).setTitle("长期记忆").setItems(labels,(d,which)->showMemoryActions(which)).show();
+    }
+
     private void showMemoryActions(int index){
         new AlertDialog.Builder(this).setTitle("记忆管理").setItems(new String[]{"编辑","删除"},(d,which)->{
             if(which==0)editMemory(index);
