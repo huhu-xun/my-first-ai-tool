@@ -25,8 +25,13 @@ export default {
     if (request.method === "GET" && url.pathname === "/health") {
       return json({ ok: true, service: "dandan-ai", model: MODEL, paidFallback: false });
     }
-    if (request.method !== "POST" || url.pathname !== "/v1/chat") {
+    const isChat = url.pathname === "/v1/chat";
+    const isSearch = url.pathname === "/v1/search";
+    if (request.method !== "POST" || (!isChat && !isSearch)) {
       return json({ error: "Not found" }, 404);
+    }
+    if (isSearch && env.ALLOW_PAID_SEARCH !== "true") {
+      return json({ error: "联网搜索尚未启用。为避免未经同意产生可能的搜索费用，蛋蛋不会自动调用搜索服务。" }, 403);
     }
     if (!env.GEMINI_API_KEY || !env.APP_ACCESS_CODE) {
       return json({ error: "服务端尚未完成密钥配置。" }, 503);
@@ -58,13 +63,15 @@ export default {
 
     let upstream;
     try {
+      const payload = { model: MODEL, input, store: false };
+      if (isSearch) payload.tools = [{ type: "google_search" }];
       upstream = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
         method: "POST",
         headers: {
           "content-type": "application/json",
           "x-goog-api-key": env.GEMINI_API_KEY
         },
-        body: JSON.stringify({ model: MODEL, input, store: false })
+        body: JSON.stringify(payload)
       });
     } catch {
       return json({ error: "暂时无法连接 AI 服务，请稍后重试。" }, 502);
@@ -84,13 +91,22 @@ export default {
       }, status);
     }
     const steps = Array.isArray(data.steps) ? data.steps : [];
-    const reply = steps
+    const outputParts = steps
       .filter(step => step && step.type === "model_output" && Array.isArray(step.content))
-      .flatMap(step => step.content)
+      .flatMap(step => step.content);
+    const reply = outputParts
       .filter(part => part && part.type === "text" && typeof part.text === "string")
       .map(part => part.text)
       .join("");
     if (!reply) return json({ error: "模型没有返回可显示的文字，请重试。" }, 502);
-    return json({ reply, model: MODEL, usage: data.usage || null });
+    const citations = [];
+    for (const part of outputParts) {
+      for (const annotation of (Array.isArray(part.annotations) ? part.annotations : [])) {
+        if (annotation && annotation.type === "url_citation" && typeof annotation.url === "string") {
+          citations.push({ title: String(annotation.title || annotation.url), url: annotation.url });
+        }
+      }
+    }
+    return json({ reply, citations, model: MODEL, usage: data.usage || null });
   }
 };
