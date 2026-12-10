@@ -8,6 +8,9 @@ import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.SharedPreferences;
 import android.graphics.Canvas;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Path;
@@ -37,8 +40,11 @@ import android.text.method.LinkMovementMethod;
 
 import java.util.ArrayList;
 import java.util.Locale;
+import android.util.Base64;
 import java.util.Calendar;
 import java.text.DateFormat;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -55,6 +61,7 @@ public class MainActivity extends Activity {
     private static final int REQ_RECORD_AUDIO = 701;
     private EditText pendingVoiceInput;
     private TextToSpeech speechOutput;
+    private static final int REQ_PICK_IMAGE = 703;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -168,8 +175,10 @@ public class MainActivity extends Activity {
         EditText input=new EditText(this);input.setSingleLine(true);input.setTextSize(14);input.setHint("写下你想说的话…");
         composer.addView(input,new LinearLayout.LayoutParams(0,dp(48),1));
         Button send=new Button(this);send.setText("发送");composer.addView(send,lp(68,48));
-        Button mic=new Button(this);mic.setText("语音");composer.addView(mic,lp(64,48));
+        Button mic=new Button(this);mic.setText("语音");composer.addView(mic,lp(58,48));
         mic.setOnClickListener(v->requestVoiceInput(input));
+        Button image=new Button(this);image.setText("图片");composer.addView(image,lp(58,48));
+        image.setOnClickListener(v->openImagePicker());
         send.setOnClickListener(v->{
             String value=input.getText().toString().trim();
             if(value.isEmpty() || sending) return;
@@ -298,6 +307,72 @@ public class MainActivity extends Activity {
                 });
             }
         });
+    }
+
+    private void openImagePicker(){
+        Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);intent.setType("image/*");
+        startActivityForResult(intent,REQ_PICK_IMAGE);
+    }
+
+    @Override protected void onActivityResult(int requestCode,int resultCode,Intent data){
+        super.onActivityResult(requestCode,resultCode,data);
+        if(requestCode==REQ_PICK_IMAGE&&resultCode==RESULT_OK&&data!=null&&data.getData()!=null){
+            try{
+                String encoded=encodeImage(data.getData());
+                if(encoded==null){Toast.makeText(this,"图片读取失败，请换一张试试。",Toast.LENGTH_SHORT).show();return;}
+                String access=SecureStore.get(this,"worker_access_code","");
+                if(access.isEmpty()){
+                    EditText code=new EditText(this);code.setSingleLine(true);code.setHint("输入 APP_ACCESS_CODE");
+                    code.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+                    new AlertDialog.Builder(this).setTitle("连接蛋蛋服务").setView(code).setNegativeButton("取消",null)
+                        .setPositiveButton("保存并发送",(d,w)->{
+                            String value=code.getText().toString().trim();
+                            if(value.length()<16){Toast.makeText(this,"访问码长度不正确。",Toast.LENGTH_SHORT).show();return;}
+                            SecureStore.put(this,"worker_access_code",value);sendImageToDandan(value,encoded);
+                        }).show();
+                }else sendImageToDandan(access,encoded);
+            }catch(Exception e){Toast.makeText(this,"暂时无法读取这张图片。",Toast.LENGTH_LONG).show();}
+        }
+    }
+
+    private String encodeImage(Uri uri)throws Exception{
+        BitmapFactory.Options bounds=new BitmapFactory.Options();bounds.inJustDecodeBounds=true;
+        try(InputStream in=getContentResolver().openInputStream(uri)){BitmapFactory.decodeStream(in,null,bounds);}
+        int sample=1;
+        while(bounds.outWidth/sample>1600||bounds.outHeight/sample>1600)sample*=2;
+        BitmapFactory.Options options=new BitmapFactory.Options();options.inSampleSize=sample;
+        Bitmap bitmap;
+        try(InputStream in=getContentResolver().openInputStream(uri)){bitmap=BitmapFactory.decodeStream(in,null,options);}
+        if(bitmap==null)return null;
+        int max=Math.max(bitmap.getWidth(),bitmap.getHeight());
+        if(max>1600){
+            float ratio=1600f/max;
+            Bitmap scaled=Bitmap.createScaledBitmap(bitmap,Math.round(bitmap.getWidth()*ratio),Math.round(bitmap.getHeight()*ratio),true);
+            if(scaled!=bitmap)bitmap.recycle();bitmap=scaled;
+        }
+        ByteArrayOutputStream out=new ByteArrayOutputStream();bitmap.compress(Bitmap.CompressFormat.JPEG,82,out);bitmap.recycle();
+        return Base64.encodeToString(out.toByteArray(),Base64.NO_WRAP);
+    }
+
+    private void sendImageToDandan(String access,String imageBase64){
+        if(sending)return;
+        String message="请看看这张图片，帮我理解其中的内容。";
+        JSONArray prior=loadChat();String history=chatHistory(prior);
+        JSONArray withUser=loadChat();withUser.put(messageObject("user","[图片] "+message));saveChat(withUser);
+        sending=true;
+        new Thread(()->ChatApi.send(access,message,history,imageBase64,"image/jpeg",new ChatApi.Callback(){
+            @Override public void onSuccess(String reply){
+                mainHandler.post(()->{
+                    JSONArray updated=loadChat();updated.put(messageObject("assistant",reply));saveChat(updated);
+                    sending=false;Toast.makeText(MainActivity.this,"蛋蛋看完图片啦。",Toast.LENGTH_SHORT).show();
+                    if(speechOutput!=null)speechOutput.speak(reply,TextToSpeech.QUEUE_ADD,null,"dandan_image_reply");
+                });
+            }
+            @Override public void onError(String error){
+                mainHandler.post(()->{sending=false;Toast.makeText(MainActivity.this,error,Toast.LENGTH_LONG).show();});
+            }
+        })).start();
     }
 
     private void requestVoiceInput(EditText target){
