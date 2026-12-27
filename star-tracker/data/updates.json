@@ -1,13 +1,13 @@
 {
   "app": "星迹 · AI追星助手",
   "version": "0.1.0",
-  "last_checked_at": "2026-12-27T18:41:32.647098+00:00",
+  "last_checked_at": "2026-12-27T22:45:15.146818+00:00",
   "coverage_note": "第一阶段公开来源试运行版。Google News RSS 是搜索聚合，不是平台官方实时接口；B站搜索可能受风控影响；微博和小红书尚未接入稳定的直接公开接口。结果不保证完整或秒级实时。",
   "source_status": [
     {
       "name": "单依纯",
       "status": "ok",
-      "count": 43
+      "count": 41
     },
     {
       "name": "单依纯社交平台公开索引",
@@ -17,12 +17,12 @@
     {
       "name": "单依纯音乐与活动",
       "status": "ok",
-      "count": 36
+      "count": 35
     },
     {
       "name": "华语音乐圈动态",
       "status": "ok",
-      "count": 62
+      "count": 60
     },
     {
       "name": "B站：单依纯",
@@ -31,11 +31,24 @@
     },
     {
       "name": "B站：单依纯 现场",
-      "status": "unavailable",
-      "message": "HTTP Error 412: Precondition Failed"
+      "status": "ok",
+      "count": 20
     }
   ],
   "items": [
+    {
+      "id": "rss:https://news.google.com/rss/articles/CBMif0FVX3lxTE93RXhmVmhtMHBSMkUxR1JUR24yd3VPaHAtdmtjeEliekxuaWpHWld1ay1tY0xPc0JvWTBlNk45cXNkaTk3TmFqc3d4blBxY2VQakpEMWpjWFNheFJvZzQxV29nZm9ta2RFZUdLX2xQeG1BNXBnbW1nY2hqR1FzWnM?oc=5",
+      "artist": "音乐圈",
+      "title": "法兰克海洋无预警释出6年来首支新歌！圣诞假期惊喜上架 歌名尚未公布 - VOCO News",
+      "summary": "法兰克海洋无预警释出6年来首支新歌！圣诞假期惊喜上架 歌名尚未公布 VOCO News",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE93RXhmVmhtMHBSMkUxR1JUR24yd3VPaHAtdmtjeEliekxuaWpHWld1ay1tY0xPc0JvWTBlNk45cXNkaTk3TmFqc3d4blBxY2VQakpEMWpjWFNheFJvZzQxV29nZm9ta2RFZUdLX2xQeG1BNXBnbW1nY2hqR1FzWnM?oc=5",
+      "platform": "VOCO News",
+      "category": "新歌/专辑",
+      "published_at": "2026-12-27T18:02:15+00:00",
+      "source": "华语音乐圈动态",
+      "provider": "Google News RSS 搜索聚合",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
+    },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiiwFBVV95cUxPZnBFZzk2OUR2aVltXzhBV2ptTzl3WHNQN2lCb3dGR3djQUNJbzh0WXVrU01SZkdTb3hUekgwbFFEUVBuVVl5aVlpZ2xkbENvZEFOMUl3NXJZLTA2VkV1SmRIbmtTQVl3SDFlMHlkMFpKUC12UlRFMDZLUExDRm9SeTMxc0lfWVp5Q1JV?oc=5",
       "artist": "音乐圈",
@@ -47,7 +60,7 @@
       "published_at": "2026-12-27T16:15:00+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "bili:BV1mz27zaEK4",
@@ -61,20 +74,7 @@
       "source": "B站公开视频搜索",
       "provider": "B站公开搜索接口（可能受风控影响）",
       "author": "敘事謬誤",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
-    },
-    {
-      "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTFBHd01DRUFFVDVFeW9qRzRVOEFDajByaVVDcDBlZE82X2pGVHlZLWZvZkRQRk1hX25pazY1eUVYclJ0bng3cmx1am4yMHVaZEVuY3NaTkFJajNYa0ZNTkdXM2hEVEszTFhN?oc=5",
-      "artist": "单依纯",
-      "title": "#16岁女生持刀伤人被抓# ​ - 微博",
-      "summary": "#16岁女生持刀伤人被抓# ​ 微博",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBHd01DRUFFVDVFeW9qRzRVOEFDajByaVVDcDBlZE82X2pGVHlZLWZvZkRQRk1hX25pazY1eUVYclJ0bng3cmx1am4yMHVaZEVuY3NaTkFJajNYa0ZNTkdXM2hEVEszTFhN?oc=5",
-      "platform": "微博",
-      "category": "艺人动态",
-      "published_at": "2026-12-27T15:34:16+00:00",
-      "source": "单依纯社交平台公开索引",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "bili:BV1hV2EzuE4B",
@@ -88,7 +88,7 @@
       "source": "B站公开视频搜索",
       "provider": "B站公开搜索接口（可能受风控影响）",
       "author": "梵谷的小脚皮",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "bili:BV1UJ2EzNEqi",
@@ -102,7 +102,7 @@
       "source": "B站公开视频搜索",
       "provider": "B站公开搜索接口（可能受风控影响）",
       "author": "一洁加二恩",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE5MY0d5U0Y1NmQ0MG9IS0NWRHZVakYyU01tdkdBT0I2U01mRzVUeHptTVg4TENMcDdiR3d2bHdDblBEMGtFaWZVbHl3NmZKRnV2SkxjZFQ4ZEtlMVEtQWFSOXVqWXZLZkFC?oc=5",
@@ -115,7 +115,7 @@
       "published_at": "2026-12-27T14:52:25+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "bili:BV1Ez2EzHET6",
@@ -129,7 +129,7 @@
       "source": "B站公开视频搜索",
       "provider": "B站公开搜索接口（可能受风控影响）",
       "author": "天后接班人yi",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE9pUmRlbWVVQnJJMXEwdE1mZGtUdW5PdHJ4eTJ4dGVfR0NDRldkdTh2TkVQZ3RlRTdNY1lzS0ppSW1QdFpNYTQwZmpzNHJKSVlPN2Jac0h0LUVFNURNcHBNeVpxNVVscDAy?oc=5",
@@ -142,7 +142,7 @@
       "published_at": "2026-12-27T13:58:00+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "bili:BV17k2EzJEBr",
@@ -156,7 +156,7 @@
       "source": "B站公开视频搜索",
       "provider": "B站公开搜索接口（可能受风控影响）",
       "author": "天后接班人yi",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "bili:BV1KW2EzYEBA",
@@ -170,7 +170,7 @@
       "source": "B站公开视频搜索",
       "provider": "B站公开搜索接口（可能受风控影响）",
       "author": "Udonbrine",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTFA0cktyRTJpUzBJTThDZHhJMHBXWVJVSEc0eWl0c0FkQ3pWNTh5WngtTW1mTi1Bemh5YjdGUlhNRGppNXJNdXcybUxiT21PNkstcWpIR2tBSF9oT2xSMm5QaHBFeGdTaHdx?oc=5",
@@ -180,10 +180,10 @@
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFA0cktyRTJpUzBJTThDZHhJMHBXWVJVSEc0eWl0c0FkQ3pWNTh5WngtTW1mTi1Bemh5YjdGUlhNRGppNXJNdXcybUxiT21PNkstcWpIR2tBSF9oT2xSMm5QaHBFeGdTaHdx?oc=5",
       "platform": "微博",
       "category": "艺人动态",
-      "published_at": "2026-12-27T13:38:35+00:00",
+      "published_at": "2026-12-27T13:39:00+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE9aSWRkMnBXYXduNmROb0pWa3lBZ0JqSGlZVm50LUNYd1dnXzd0Vy1seGhHREJyMXVwZkJZLWJ2czFBWUtqeERJLTIwZjhQUUhTdWJkUnQ3d0lTczZERFpUa0FQVzlsNzFw?oc=5",
@@ -196,7 +196,7 @@
       "published_at": "2026-12-27T13:37:00+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "bili:BV1rY2EzxEDQ",
@@ -210,12 +210,12 @@
       "source": "B站公开视频搜索",
       "provider": "B站公开搜索接口（可能受风控影响）",
       "author": "内娱藤壶扇衣唇",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "bili:BV1W82EztETx",
       "artist": "单依纯",
-      "title": "❤️用9种歌手唱法唱《小幸运》：最后两段，20岁的我和现在的我",
+      "title": "❤️用9种唱法唱《小幸运》：最后两段，20岁的我和现在的我",
       "summary": "这次用九个歌手的唱法唱《小幸运》。 最后两段请一定听到最后： 倒数第二段，是我20岁时唱这首歌的声音；倒数第一段，是我现在的声音。 高考失利、考研失利、因为不加班被裁员两次…… 这一路音乐一直在陪我。 这辈子能喜欢上音乐，是我的幸运。 这个系列想让大家了解我喜欢的歌手，也想表达：普通老百姓也值得更好的审美，而不是只吃资本流水线快餐审美。 这是我最重要的一集。 希望大家可以关注我，也欢迎转发、评论、弹幕互动。好评恶评我都感谢，我会一直点赞和回复。 谢谢每一个听到最后的人。",
       "url": "http://www.bilibili.com/video/av117858466005160",
       "platform": "B站",
@@ -224,20 +224,7 @@
       "source": "B站公开视频搜索",
       "provider": "B站公开搜索接口（可能受风控影响）",
       "author": "夏依不加班",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
-    },
-    {
-      "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTFB0SDVxNUtwZm1BNjJVOElMWlA2cXhBV2ZJZkg3SWxHY1NRWkIzdG5YNU53dVRNeHpQckladjJLQjhxN2diVzY3emwxLV91aldZcEgxalMwRW9oTmlITzlMUDA3VGlHMUJw?oc=5",
-      "artist": "单依纯",
-      "title": "天霸刺激杯夺冠 - 微博",
-      "summary": "天霸刺激杯夺冠 微博",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB0SDVxNUtwZm1BNjJVOElMWlA2cXhBV2ZJZkg3SWxHY1NRWkIzdG5YNU53dVRNeHpQckladjJLQjhxN2diVzY3emwxLV91aldZcEgxalMwRW9oTmlITzlMUDA3VGlHMUJw?oc=5",
-      "platform": "微博",
-      "category": "艺人动态",
-      "published_at": "2026-12-27T13:19:39+00:00",
-      "source": "单依纯社交平台公开索引",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "bili:BV1p82EztEat",
@@ -251,7 +238,7 @@
       "source": "B站公开视频搜索",
       "provider": "B站公开搜索接口（可能受风控影响）",
       "author": "帅哥大赏",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "bili:BV18f2EzBE3Q",
@@ -265,7 +252,7 @@
       "source": "B站公开视频搜索",
       "provider": "B站公开搜索接口（可能受风控影响）",
       "author": "TonySton",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTFBqeE9KREd2dW9PRWM3ZEJ5SHByVVdVem5hVTBsenlmOUhDNnA0aVI3SDdUVkxVajZDTjhmaTV1QXVLSlFsSEZDTHNpdm9rc3AtcHVPZ3pIenpvUnNUV1hEYmFFTm5LNWhE?oc=5",
@@ -278,7 +265,7 @@
       "published_at": "2026-12-27T12:52:24+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "bili:BV1YS2EzyEru",
@@ -292,7 +279,7 @@
       "source": "B站公开视频搜索",
       "provider": "B站公开搜索接口（可能受风控影响）",
       "author": "王心凌小草莓",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "bili:BV1YX2EzkEN3",
@@ -306,7 +293,7 @@
       "source": "B站公开视频搜索",
       "provider": "B站公开搜索接口（可能受风控影响）",
       "author": "空白时光丿",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "bili:BV1YR2Ez3E3o",
@@ -320,7 +307,7 @@
       "source": "B站公开视频搜索",
       "provider": "B站公开搜索接口（可能受风控影响）",
       "author": "学唱歌找舒老湿",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "bili:BV1YT2jzvE8N",
@@ -334,7 +321,7 @@
       "source": "B站公开视频搜索",
       "provider": "B站公开搜索接口（可能受风控影响）",
       "author": "TaylorXR",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "bili:BV1xmU3zSEoN",
@@ -348,7 +335,7 @@
       "source": "B站公开视频搜索",
       "provider": "B站公开搜索接口（可能受风控影响）",
       "author": "勾栏听曲快哉快哉",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiswFBVV95cUxQQnEtTVNiYXFFU3kxdjlVNTBsT2V3aEJjSUFlSVRfbFRQTkdUVmRwdEN6UGxvWmk5Q1RxMExQaEVKMkZQZHBlLVBWRzd1dUE0UFE3anV4LVNQdVBSWHhvN0F3QjFyS3NEeEhBTXRzM1hFNlpRZU5tOUFwdDBIYmJIQ3hIMl9kb2pad0wtcU53dnJpWi11OTN4anRPU3ZfQWQyVFcwRGpnSUhVWE1SYURzWFl4OA?oc=5",
@@ -361,7 +348,7 @@
       "published_at": "2026-12-27T11:40:15+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "bili:BV1BZ2LzrE7M",
@@ -375,7 +362,7 @@
       "source": "B站公开视频搜索",
       "provider": "B站公开搜索接口（可能受风控影响）",
       "author": "_纯属娱乐",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "bili:BV1iF2jzgERh",
@@ -389,7 +376,7 @@
       "source": "B站公开视频搜索",
       "provider": "B站公开搜索接口（可能受风控影响）",
       "author": "纯牛奶的放映室",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMikAFBVV95cUxPVjNNR014dzVrcWhsNVhKaVd4LXRuU3cxY0ZRZWRHdE04Ml82VEtDeUt1aWg4cVU4Q1lqaHpsc09RZkpfa2JQUVNjNkZWYjZKQUdfLUhtUzdrcjMwcVhicEJBRmhhZ2gxQXQyMVhEb25FSV9sQXBkSzB0Tl8zWWNWdFk0bjdIN1MwZlVkQlR1Z0o?oc=5",
@@ -402,7 +389,7 @@
       "published_at": "2026-12-27T11:20:00+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "bili:BV1eP2jzqEJj",
@@ -416,7 +403,7 @@
       "source": "B站公开视频搜索",
       "provider": "B站公开搜索接口（可能受风控影响）",
       "author": "拾柒的听歌日记",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "bili:BV1sKUXzfEXK",
@@ -430,7 +417,7 @@
       "source": "B站公开视频搜索",
       "provider": "B站公开搜索接口（可能受风控影响）",
       "author": "小鱼的音乐梦想",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "bili:BV16i2jz1EPd",
@@ -444,7 +431,7 @@
       "source": "B站公开视频搜索",
       "provider": "B站公开搜索接口（可能受风控影响）",
       "author": "鱼淝菲菲",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE5MZWtBbVhSWmc2MVF2UTYtNmFja0Zpc0NLdmtLUmpqVXlEUk5FckliYmU2Y3Rjd1NMWndENnpWNGxWd001SHVJamwxWDN5QnpZQkRGakMxVzEzZjVYTU9jMmIwUzAxd19J?oc=5",
@@ -457,33 +444,35 @@
       "published_at": "2026-12-27T10:51:39+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
-      "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE9COFJwYWhycENORkpDd2FNM2NXMU92QVo3LXZPdUxic0NmTzU3TUxiWmtSaGQtTldXMHphOGV5NHo0c2tWRk5UemdBOE1qeGNTY2Uyck5SZkdPVHA4WU5NTTU0bWt0dks0?oc=5",
+      "id": "bili:BV12n2jzdEgp",
       "artist": "单依纯",
-      "title": "#终于知道为什么家长群里都是妈妈多# ​ - 微博",
-      "summary": "#终于知道为什么家长群里都是妈妈多# ​ 微博",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9COFJwYWhycENORkpDd2FNM2NXMU92QVo3LXZPdUxic0NmTzU3TUxiWmtSaGQtTldXMHphOGV5NHo0c2tWRk5UemdBOE1qeGNTY2Uyck5SZkdPVHA4WU5NTTU0bWt0dks0?oc=5",
-      "platform": "微博",
-      "category": "艺人动态",
-      "published_at": "2026-12-27T10:51:39+00:00",
-      "source": "单依纯社交平台公开索引",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "title": "声乐老师锐评2026年度神级演唱 现场 TOP10（上）｜周深｜ 单依纯 ｜窦靖童｜艾热｜黄龄｜庾澄庆",
+      "summary": "2026 年度演唱现场盘点来了！ 这一期整理了我和小鱼老师心中 2026 年最值得反复观看的演唱现场。 周深、单依纯、艾热、窦靖童、黄龄、庾澄庆... 排名只代表个人审美，不代表绝对标准。 你心中的年度 TOP1 是哪一个？ 欢迎在评论区补充！",
+      "url": "http://www.bilibili.com/video/av117857727873861",
+      "platform": "B站",
+      "category": "视频/现场",
+      "published_at": "2026-12-27T10:11:42+00:00",
+      "source": "B站公开视频搜索",
+      "provider": "B站公开搜索接口（可能受风控影响）",
+      "author": "杰西卡的音乐旅行",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
-      "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTFBFTXQ5cF9ubGJTbDIzX0x2bTk3S2toQWw2cTcxT25ZcjFub2xEQ1Z2VHVKdi1zd1hIZk5CS2dxQ0pNSlNUU1A3dXA3V29VaGxCc3RpRVdnVGU3UmRva3ZVNVZoczBOMDlN?oc=5",
+      "id": "bili:BV1g92jzPEW9",
       "artist": "单依纯",
-      "title": "郑渊洁自责让许飞蒙受不白之冤 - 微博",
-      "summary": "郑渊洁自责让许飞蒙受不白之冤 微博",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBFTXQ5cF9ubGJTbDIzX0x2bTk3S2toQWw2cTcxT25ZcjFub2xEQ1Z2VHVKdi1zd1hIZk5CS2dxQ0pNSlNUU1A3dXA3V29VaGxCc3RpRVdnVGU3UmRva3ZVNVZoczBOMDlN?oc=5",
-      "platform": "微博",
+      "title": "其实 单依纯 的《独白》ep早就有线索",
+      "summary": "-",
+      "url": "http://www.bilibili.com/video/av117857442594857",
+      "platform": "B站",
       "category": "艺人动态",
-      "published_at": "2026-12-27T08:52:37+00:00",
-      "source": "单依纯社交平台公开索引",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "published_at": "2026-12-27T08:58:42+00:00",
+      "source": "B站公开视频搜索",
+      "provider": "B站公开搜索接口（可能受风控影响）",
+      "author": "kencrazy",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMic0FVX3lxTFBERXFPYkJTc1FvRl9SVm5jalF3MU5WaXpCQXN2UjRPYnA4WlRrNTljVXVBZnlFZU1BMzlOT0pWQWJadWRndTdkdmxRaVhrV1FNdDlZUEUtUlRoSDQ3RzVjQTg0TjY2TXMydlZRZlhwZzhoUjA?oc=5",
@@ -496,7 +485,34 @@
       "published_at": "2026-12-27T07:59:36+00:00",
       "source": "单依纯",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
+    },
+    {
+      "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE90YWdrcWJ2V2s1ZWNhQ3FlRW1fLXpUZTJ2SFk3elhlMWw1UmhlaXpqLUZpaW5XbDRqTy01RW42bEFzcFpDaGRkWks3cEpReHR2Q2FXZ0xCNG5yZi10MmZpUk14bGFka3dw?oc=5",
+      "artist": "单依纯",
+      "title": "#冰雪经济释放的蓬勃活力# ​ - 微博",
+      "summary": "#冰雪经济释放的蓬勃活力# ​ 微博",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE90YWdrcWJ2V2s1ZWNhQ3FlRW1fLXpUZTJ2SFk3elhlMWw1UmhlaXpqLUZpaW5XbDRqTy01RW42bEFzcFpDaGRkWks3cEpReHR2Q2FXZ0xCNG5yZi10MmZpUk14bGFka3dw?oc=5",
+      "platform": "微博",
+      "category": "艺人动态",
+      "published_at": "2026-12-27T06:59:00+00:00",
+      "source": "单依纯社交平台公开索引",
+      "provider": "Google News RSS 搜索聚合",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
+    },
+    {
+      "id": "bili:BV1t925zxEEe",
+      "artist": "单依纯",
+      "title": "【纯妹妹2.0诸暨站】 单依纯 《续写》直拍",
+      "summary": "11.《续写》 单依纯「纯妹妹2.0」2026巡回演唱会-诸暨站 2026.11.21 | 诸暨西施篮球中心",
+      "url": "http://www.bilibili.com/video/av117856805128690",
+      "platform": "B站",
+      "category": "演唱会/活动",
+      "published_at": "2026-12-27T06:54:35+00:00",
+      "source": "B站公开视频搜索",
+      "provider": "B站公开搜索接口（可能受风控影响）",
+      "author": "单依纯官方粉丝后援会",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE5ySm1ocFlpN0xBVHEtR2xiNkxoV0w3aHVKSEdneDBQS1EzQnFvbkFoZjNkTjFjMnNoUk0wVURncllzeko0d2YxeTBCdlJpbjJpS2pHMVBSOFkxVVM2aVlJZEJtZHhLYWtD?oc=5",
@@ -509,7 +525,7 @@
       "published_at": "2026-12-27T06:53:07+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTFBWbkxFczlFaGFPRDRhMnI1d1ZtaGVocHhaamVSSEpIZVNtTU5ERkNQM3E4cnRVUjdlRFJDQlJNeVRvM051aXoyOHMxb0VKQlUzdU1ublZ2ZVdXOFFEdDE2dDZPOVZtUVUw?oc=5",
@@ -522,7 +538,7 @@
       "published_at": "2026-12-27T06:53:07+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE1qWm1FYjBNMDB3c1lIcHREcGJUUkxtMmY1U2tDUk4tQXFFcmlMbE9fQ2ZSWWNDbFQ3dVktRjA1WVBlVWNTOXVNYzFHbEk3QWozMmhsbFlPT005eEVEWGhjckx2RWtsYm95?oc=5",
@@ -535,7 +551,7 @@
       "published_at": "2026-12-27T06:53:07+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE9Yd1NpdzdNZzZicWxyR3VmVEU1YWVMOUpGZlZUODFVNzJTNWtlbUxoNVU0LUhMM2xnNHo4elp3OXFjMEN5OWNmS3owZWdsNDRWQ003Z1QxU0ZBR1pjU2YzSkhWTUtaSmJr?oc=5",
@@ -548,7 +564,7 @@
       "published_at": "2026-12-27T06:53:07+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE5jSWVzaDRKR1o1QUZuMUp0cXNza3ROMnhnNk9ESGZjRnphOVFnamxHcmg2X0NlV296YlZMUTQ1ZldXTVNwUDN1eDdtaHNVM2ZCSXptQnVpSEFZSFl0bFhGR2JFTkJpbi1t?oc=5",
@@ -561,20 +577,21 @@
       "published_at": "2026-12-27T06:53:07+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
-      "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE1xRGIxdnRvRW5TWHF6aG5ZN2NZQjB0ZmpYOHo1LUpPVE9kbkZnVXhseGhtSXRlaG1LTTg1R05VZ01SelcySnNvLWNPU2tVMXloU01QUzhlZjZya3cxV21ZLXNOS3hPV3Vo?oc=5",
+      "id": "bili:BV1px25zyEqU",
       "artist": "单依纯",
-      "title": "董子健 吴宜泽 - 微博",
-      "summary": "董子健 吴宜泽 微博",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1xRGIxdnRvRW5TWHF6aG5ZN2NZQjB0ZmpYOHo1LUpPVE9kbkZnVXhseGhtSXRlaG1LTTg1R05VZ01SelcySnNvLWNPU2tVMXloU01QUzhlZjZya3cxV21ZLXNOS3hPV3Vo?oc=5",
-      "platform": "微博",
+      "title": "单依纯 本来就不可能北京站",
+      "summary": "-",
+      "url": "http://www.bilibili.com/video/av117856905728364",
+      "platform": "B站",
       "category": "艺人动态",
-      "published_at": "2026-12-27T06:53:07+00:00",
-      "source": "单依纯社交平台公开索引",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "published_at": "2026-12-27T06:44:12+00:00",
+      "source": "B站公开视频搜索",
+      "provider": "B站公开搜索接口（可能受风控影响）",
+      "author": "纯巧克力饼干",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMib0FVX3lxTE80cFhXY2xJZWJKQzg5RUZJbGxRalVweFBaSUZPU3FYZ2dFTFVCYVc5X3kxUGtiV0hhLXJCMVZEbzFpZGwyTFlaYmthbzBOdHdSemRtUHhNSzlHbHVJeklBeTlxa1lmaFF4RmJGek5nQQ?oc=5",
@@ -587,7 +604,7 @@
       "published_at": "2026-12-27T06:19:08+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMia0FVX3lxTFByTEtMQlZHa1VCb1Yycy1mRWpFc2VWaU95anVIZGo3YnpvUGtCZktTTmVKRHU4Qm5jbGFXWklReUw1c0NsUHZQTG1XamxZajhlbTdSSE1ET3NiWW1PNTIxUmg5aWJ5VzB1SUQw?oc=5",
@@ -600,7 +617,7 @@
       "published_at": "2026-12-27T04:59:37+00:00",
       "source": "单依纯",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiY0FVX3lxTE1SWElXSGNVSXVwbHJuOGpkbEp4enIwYXVNbUpVQnpab2czUXdKb2xwME9leUFlSWFZX2RDSDlBZVd0Ul9GeExxZE42Q09jMkdHS3NLTmVxWllvV2R1SDdpajNkQQ?oc=5",
@@ -613,7 +630,7 @@
       "published_at": "2026-12-27T04:51:00+00:00",
       "source": "单依纯音乐与活动",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiY0FVX3lxTE9qMXF2NHBpdnN3S0hJRGdNNWFOUzF4ZF9VMlhUMXJTOHAxdXU3YW1mLTV3cmwtaldwckc2MlBUNDlDbXpNZzNKTWkzdnBSaVJpQVlBZmJFb0ppMDMwaU1qN1FDOA?oc=5",
@@ -626,7 +643,7 @@
       "published_at": "2026-12-27T04:48:00+00:00",
       "source": "单依纯音乐与活动",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiY0FVX3lxTE5pZFJheWdjeTg2cXNMTjlQZ1ZZdFNTSlBDUi1TZEtueUREUUxzWmJGVG95SFlrSTFPVmZIVmRZQmIxSmNmSC1XQmtVUndSRl8xQWtYY2NXcjhQc0lDSEtnUUhrYw?oc=5",
@@ -639,7 +656,7 @@
       "published_at": "2026-12-27T04:35:00+00:00",
       "source": "单依纯音乐与活动",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiY0FVX3lxTE1KbFdmVHVINlRMWDVRTWdybEtvUkh1MjNWakZzanpRcW4tN3FDSXBSQmhBc3o0VDJDaHhzWGE5MFRUY3N5WlRRb05OeWtlcmI4em1YbmFkTDI0NG92SlkxZl9SOA?oc=5",
@@ -652,7 +669,34 @@
       "published_at": "2026-12-27T04:00:00+00:00",
       "source": "单依纯",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
+    },
+    {
+      "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTFA5SFdRdFN2UmxZRWdGaWZtbG5IcDhiTVplUWJJWTlrRUozQVNBYk9PVHRQVXU2M1d4ODJjRFBsMWNHUDlKRklOTjlLMXR0bGJUMWxpWEpTZEZyZ0wtdXRZS2ZpaG9HLWtl?oc=5",
+      "artist": "单依纯",
+      "title": "#张雪醉酒吐网约车上赔5000元# ​ - 微博",
+      "summary": "#张雪醉酒吐网约车上赔5000元# ​ 微博",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFA5SFdRdFN2UmxZRWdGaWZtbG5IcDhiTVplUWJJWTlrRUozQVNBYk9PVHRQVXU2M1d4ODJjRFBsMWNHUDlKRklOTjlLMXR0bGJUMWxpWEpTZEZyZ0wtdXRZS2ZpaG9HLWtl?oc=5",
+      "platform": "微博",
+      "category": "艺人动态",
+      "published_at": "2026-12-27T04:00:00+00:00",
+      "source": "单依纯社交平台公开索引",
+      "provider": "Google News RSS 搜索聚合",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
+    },
+    {
+      "id": "bili:BV1vMSTz9EqQ",
+      "artist": "单依纯",
+      "title": "【汪苏泷x 单依纯 】惊艳的转音和情歌rap！《如果爱忘了》我可以循环好多年",
+      "summary": "https://www.youtube.com/watch?v=40iCGaUhTbE&list=RD40iCGaUhTbE&start_radio=1",
+      "url": "http://www.bilibili.com/video/av117846201862393",
+      "platform": "B站",
+      "category": "艺人动态",
+      "published_at": "2026-12-27T04:00:00+00:00",
+      "source": "B站公开视频搜索",
+      "provider": "B站公开搜索接口（可能受风控影响）",
+      "author": "网易云小宝-官方版",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMidEFVX3lxTFBfamFzelB1M0Vwazh5elNmbFVuWGtueEhOTERaS1RKWUpidW9nZWVnbGFZWUxndFdaU0dDa0lGTG1aOFNmMF83WGxVQ05hN0E3UkpFZENMRm9NNll4Z0l0ZTZIUnZWbW9FeUxwT3NVa2hGTEpl?oc=5",
@@ -665,7 +709,7 @@
       "published_at": "2026-12-27T03:59:42+00:00",
       "source": "单依纯",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE90dEtUS3dGbmVFbVlpMGd2UkZTTTREXzdKUnhCSk5FWlFmakVoMnhnVVV5TTdZUGVGU1ZKODFnX2Rwa1QzbnpBcTBhTmtuMWVVLUkyUU1sdkhvU25tLUhrODU0SUdnRWp3?oc=5",
@@ -678,7 +722,21 @@
       "published_at": "2026-12-27T03:37:00+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
+    },
+    {
+      "id": "bili:BV1Nd2GzjE3n",
+      "artist": "单依纯",
+      "title": "齐豫/ 单依纯 《梦田》2026 现场 对唱跟谱",
+      "summary": "1985年，三毛把自己的半生写进了专辑《回声》，其中的《梦田》由齐豫和潘越云合唱。2004年，齐豫在一次采访中说，想在现场再唱《梦田》，难就难在找到合适的搭档。2026年12月5日，鸿蒙星光盛典在深圳湾体育中心“春茧”体育场举行。这一晚，和齐豫一起唱《梦田》的是单依纯。 Terence Teo 编的四小节前奏里，吉他把和弦拆成一串短音，笛声在上面缓缓拉出长音。第5小节，两人先让过一个十六分音符，才一起唱出“每”字。三毛把“一亩”写了两遍，翁孝良的旋律却有个小变化。第二个“亩”比第一个低了一个全音，接着“",
+      "url": "http://www.bilibili.com/video/av117856016533821",
+      "platform": "B站",
+      "category": "新歌/专辑",
+      "published_at": "2026-12-27T03:30:00+00:00",
+      "source": "B站公开视频搜索",
+      "provider": "B站公开搜索接口（可能受风控影响）",
+      "author": "普洛米",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE9kdEV3Y2tzN2RWa1BoRDlkUHZOMlNjVUtKQVdNZGdabXRzOGVMWTlBc2VaWFUtaVdDUThuSkprTy1qNXV3dEdDWjlSdXBQR240cV9PQzl1Q3hkNDlyNUxVWWhWanhacnFD?oc=5",
@@ -691,7 +749,7 @@
       "published_at": "2026-12-27T03:16:48+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE1yb19JUEtPZWh5X0lPeFpiXy1seVpTcXlGVGlNRUd3dHZ3ODZiNVdIcXBEbm50ZDYxM283R0laY1R5RjQ5Qng3ZTRkN3U3NVNGM1VYRzZKcDdLZG1JajdscGRDd2I2QTdk?oc=5",
@@ -704,20 +762,20 @@
       "published_at": "2026-12-27T03:07:00+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
-      "id": "rss:https://news.google.com/rss/articles/CBMiY0FVX3lxTE40a3pBMTVUdDRjN0tkcHZwOW9LU1RDZG9HWjl1eXI1N2dTd3VNakV4eTdNcFJuZmY1M0tzVkJSWDFzT1hFaWRjWlJ3Wi0ySUNqN0JmOVRpcG83RW5oWXlMZW9YSQ?oc=5",
-      "artist": "音乐圈",
-      "title": "蹲下时那两次抬眼，是几十年舞台经验里本能的警觉|刘德华|林俊杰|敬业_新浪新闻 - 新浪网",
-      "summary": "蹲下时那两次抬眼，是几十年舞台经验里本能的警觉|刘德华|林俊杰|敬业_新浪新闻 新浪网",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE40a3pBMTVUdDRjN0tkcHZwOW9LU1RDZG9HWjl1eXI1N2dTd3VNakV4eTdNcFJuZmY1M0tzVkJSWDFzT1hFaWRjWlJ3Wi0ySUNqN0JmOVRpcG83RW5oWXlMZW9YSQ?oc=5",
-      "platform": "新浪网",
-      "category": "视频/现场",
-      "published_at": "2026-12-27T02:53:00+00:00",
-      "source": "华语音乐圈动态",
+      "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE9ZNTk1NU5qYzRKRi1YYm9lY3BYZEY3RDg1dVJ5bWpCVXhpal80YndyQWp6cHNHNzQ4a0pJNHBlOU02R1A5LXhnYWZXTXBVZTBZM2szeXVsdDhOVWJGaUZDWm5idTlxclNW?oc=5",
+      "artist": "单依纯",
+      "title": "#伊朗被炸孩子只剩2块10厘米碎片# ​ - 微博",
+      "summary": "#伊朗被炸孩子只剩2块10厘米碎片# ​ 微博",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9ZNTk1NU5qYzRKRi1YYm9lY3BYZEY3RDg1dVJ5bWpCVXhpal80YndyQWp6cHNHNzQ4a0pJNHBlOU02R1A5LXhnYWZXTXBVZTBZM2szeXVsdDhOVWJGaUZDWm5idTlxclNW?oc=5",
+      "platform": "微博",
+      "category": "艺人动态",
+      "published_at": "2026-12-27T02:52:38+00:00",
+      "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiY0FVX3lxTFBCZ3I5NmpKaU82eHdTN2xkemxTVkVYYldLOU0yZE5UUmJidGNJQWRRWHV3NTF2T2F1Q0o2SmtTOU5ib1lqc2R5bXBsU1BBY0FFbnJURDk3ckV5ZV9BampSb203UQ?oc=5",
@@ -730,20 +788,7 @@
       "published_at": "2026-12-27T02:20:00+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
-    },
-    {
-      "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE4tMWFId0RiLWY0MDRqTzVlS05iRFI2YkxBZmhGaXVPUE12czRldVFFWkROUVlGYTJpVlVDTlV6c1hIVkFqc0pySlYtZE9xZlQ0VTdlV0RqSGdMbmN2c3pKRFZ3Mk5IUVZQ?oc=5",
-      "artist": "单依纯",
-      "title": "#孙凡清时隔两年复出哭戏的表现力# ​ - 微博",
-      "summary": "#孙凡清时隔两年复出哭戏的表现力# ​ 微博",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4tMWFId0RiLWY0MDRqTzVlS05iRFI2YkxBZmhGaXVPUE12czRldVFFWkROUVlGYTJpVlVDTlV6c1hIVkFqc0pySlYtZE9xZlQ0VTdlV0RqSGdMbmN2c3pKRFZ3Mk5IUVZQ?oc=5",
-      "platform": "微博",
-      "category": "艺人动态",
-      "published_at": "2026-12-27T02:06:35+00:00",
-      "source": "单依纯社交平台公开索引",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiY0FVX3lxTFBZMTYyVzN2cVRGTU9RQjdZM0dmYnU0a2kzdGVaUHhZN2NvZGY3ZTgzTk4tdmpiaGxXR2Y0ZHZTVlFnT25FV2NEUFZUQ25DNFc4OXFnUzRFM253NUlUaG9qSmVudw?oc=5",
@@ -756,33 +801,7 @@
       "published_at": "2026-12-27T01:46:00+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
-    },
-    {
-      "id": "rss:https://news.google.com/rss/articles/CBMibEFVX3lxTFBFalNOWWExX2x0c0pqaVNfUG9TMXBoU0NBb0gyN18wRWNzZzdyeUp0UUFyU25YYzBfUzNzbktxNlZ4MU0xNjlHN3V0R1NrdkR6UjBUVy1vMGpGcnFzRTVfa3k3S0diNFJ5ODhySg?oc=5",
-      "artist": "单依纯",
-      "title": "微博正文 - 微博",
-      "summary": "微博正文 微博",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBFalNOWWExX2x0c0pqaVNfUG9TMXBoU0NBb0gyN18wRWNzZzdyeUp0UUFyU25YYzBfUzNzbktxNlZ4MU0xNjlHN3V0R1NrdkR6UjBUVy1vMGpGcnFzRTVfa3k3S0diNFJ5ODhySg?oc=5",
-      "platform": "微博",
-      "category": "艺人动态",
-      "published_at": "2026-12-27T00:28:27+00:00",
-      "source": "单依纯社交平台公开索引",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
-    },
-    {
-      "id": "rss:https://news.google.com/rss/articles/CBMic0FVX3lxTE01QzVFYVF5YXpoT2VsV1daUU9xNjhEV1hTVERXVWc5TXhQQlFBVXQ1WkNTUExaUWU0Q2dNU3hBN3NNNkZ2YUdLeFBaTjA4MC11VlJRVTJpam5XVC13aWVxUmlLRU43RzFtRkNYZWF6UDhYVzA?oc=5",
-      "artist": "单依纯",
-      "title": "宋雨琦这是说了什么？给单依纯整得一脸懵圈，真的笑死丨爆裂舞台 - 新浪网",
-      "summary": "宋雨琦这是说了什么？给单依纯整得一脸懵圈，真的笑死丨爆裂舞台 新浪网",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE01QzVFYVF5YXpoT2VsV1daUU9xNjhEV1hTVERXVWc5TXhQQlFBVXQ1WkNTUExaUWU0Q2dNU3hBN3NNNkZ2YUdLeFBaTjA4MC11VlJRVTJpam5XVC13aWVxUmlLRU43RzFtRkNYZWF6UDhYVzA?oc=5",
-      "platform": "新浪网",
-      "category": "视频/现场",
-      "published_at": "2026-12-26T22:14:31+00:00",
-      "source": "单依纯",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiVEFVX3lxTE1ZdGVKc1FyQnpaSm1fM0c2QWp6WnRuOVEzeHZiZTB0ZDBoQS1KT1JnRkxqSUNaRHFDSkRtU2RuVkVMdTZka0lMQkNNcVllZklhRkp0ZA?oc=5",
@@ -795,7 +814,7 @@
       "published_at": "2026-12-26T18:01:54+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiY0FVX3lxTE1wcGNQWFp2SWg4WUUxNWYyb2p1SHFMSWYyVjlqbWVSemJyRkR3Ri1rMkZLZzAzQV9CRmdxRG1lVENyOGtOTENyc01RZm9jNFpBSWxtNmd4eDlUTkxZMk16c1F5TQ?oc=5",
@@ -808,7 +827,21 @@
       "published_at": "2026-12-26T16:32:00+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
+    },
+    {
+      "id": "bili:BV1bmSJz1Emd",
+      "artist": "单依纯",
+      "title": "【 单依纯 】20261219 纯妹妹2.0 北京Day2（自存）",
+      "summary": "Part1： 七彩光、LAVA、珠玉、这是艺术 + 有趣、好想谈恋爱、我表示理解 Part2： 向日葵朝着夜、还有什么更好的、我管不住我自己、爱里、续写、爱我的时候、纤维、天空 Part3： 纯寐寐、Tender、一个人跳舞、橄榄树、空耳、还你茉莉 Part4： 君、假如我们还爱着、在夜里跳舞、分身、照片、想你时风起 Part5： Dear Friend、另一种答案、光波",
+      "url": "http://www.bilibili.com/video/av117853265073897",
+      "platform": "B站",
+      "category": "艺人动态",
+      "published_at": "2026-12-26T15:43:25+00:00",
+      "source": "B站公开视频搜索",
+      "provider": "B站公开搜索接口（可能受风控影响）",
+      "author": "Const_Wuy",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE12clVOcUd6VUN6T012VzYzTFhtQlNUbi1FODd2ZEI0RnpuWTlQYVB2ZmZpRS1TdkdFbGhGOFR5RmxUVmlhc1p6VnRUUFA5QlpXeEpzNVVNS2tPYlQ2aVBWXzBkWVQtUkk1?oc=5",
@@ -821,20 +854,7 @@
       "published_at": "2026-12-26T15:17:00+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
-    },
-    {
-      "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE9FMnZXX05ZazgzOEJuczFfcGFiWjd1b3l5NXlwS3ltZzdsUk8tdTg5ZmNEdmhiV0V3SXdRZHVjb2RrTUZfRmJJRlBZQXRlU2xQZHVzeWJiWUJGVUxkcmFuS1RGdmRPVTJY?oc=5",
-      "artist": "单依纯",
-      "title": "#古巴局势或出现四种走向# ​ - 微博",
-      "summary": "#古巴局势或出现四种走向# ​ 微博",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9FMnZXX05ZazgzOEJuczFfcGFiWjd1b3l5NXlwS3ltZzdsUk8tdTg5ZmNEdmhiV0V3SXdRZHVjb2RrTUZfRmJJRlBZQXRlU2xQZHVzeWJiWUJGVUxkcmFuS1RGdmRPVTJY?oc=5",
-      "platform": "微博",
-      "category": "艺人动态",
-      "published_at": "2026-12-26T15:17:00+00:00",
-      "source": "单依纯社交平台公开索引",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiU0FVX3lxTE82Y24zSzhBV0VMSjNFQjNwNmxxSENFSlZ6UmVUM2NxMnZra0JmbklxOGxRS1NVZEUwMDcwTlpzTmYwVGV1ZGFlU0RWNUVqckJGSXJz?oc=5",
@@ -847,7 +867,7 @@
       "published_at": "2026-12-26T14:44:43+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE4zc19EZV9RRk5RUk05SzFXb1BhelhWQzFOc2ZyTTd4U1FfSHBnOUtxdHNuQVBzMV96bmhjaHpEU0hNR2lvaG9PbkR4S2E0QmE0bU8telFQa2FVcHdSeWFmN2x2RTdsMzFv?oc=5",
@@ -860,7 +880,7 @@
       "published_at": "2026-12-26T14:40:00+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE1TTC1SRkgyNDlCMU9ZNGd4c0sxdmFOeTFTNTRFQkIxQ0sxUDdRVy13VnJQVWZ1TVc4cmRfUVVNcDFuSmh4UEZnc2VOLXNvWGdXdHdkQm5VN1hGbEFKTGwwRVpZbHotcFNi?oc=5",
@@ -873,7 +893,7 @@
       "published_at": "2026-12-26T14:04:00+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE5zQlUyLWkwS3BEUnAyX3JZNlU5RldCSVZfWjRoNFVxc3d4VzFSa1RKeFEzSTE5WjlOdGY1b09HZ1pmRkhkSzNVSDhjZmhHMF9UeDVoeWtXdTlhS0J1TWxkOF84SU4xNEhj?oc=5",
@@ -886,7 +906,21 @@
       "published_at": "2026-12-26T13:52:00+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
+    },
+    {
+      "id": "bili:BV1y8StzFEwx",
+      "artist": "单依纯",
+      "title": "开口即封神！把情绪推到极致的 6 段 单依纯 神级bridge｜ 单依纯 神级bridge1",
+      "summary": "听单依纯唱歌，最让人屏息的往往不是第一句惊艳，而是中后段那十几秒看似轻描淡写、实则把整首歌的情绪推到临界点的神级bridge（桥段）。 从江苏卫视跨年现场《想你时风起》落叶如雪间的哽咽蓄力与彻底爆发、澳门永利皇宫音乐会《情人》三连「多少」层层递进的粤语深情咏叹，到《续写》暖光现场里「故事的尽头、某一个宇宙」宿命感急转直冲副歌、《还有什么更好的》官方影像中「落了泪就升繁花」的烂漫明媚释放，再到纯妹妹2.0武汉演唱会《另一种答案》一气呵成冲破穹顶的滚烫呐喊，最后用《还你茉莉》由一句轻声「无论你是谁」推开豁然",
+      "url": "http://www.bilibili.com/video/av117841705568658",
+      "platform": "B站",
+      "category": "演唱会/活动",
+      "published_at": "2026-12-26T13:30:00+00:00",
+      "source": "B站公开视频搜索",
+      "provider": "B站公开搜索接口（可能受风控影响）",
+      "author": "十二月飞葡萄",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMikAFBVV95cUxPeEYtWVVzcUlSbGtKOGlJeWtBTmR4SXNwblQxTDFlcWVFeDdiSHhfaHUyd3ZKTUR5bWkzOWZaWDc2R0V6SGtHS1ZhNHU1aW5uMzlYeEp5R01PWWl2b1ZZNGlkdUw5V25Pdm1CQlVrSVI1UGRLdXA4V2JyaGVld0lBY3M2SzlXRkQzOWlhSFA5aFA?oc=5",
@@ -899,7 +933,7 @@
       "published_at": "2026-12-26T13:28:31+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMif0FVX3lxTE9jTmpUdGRfVkd4YlN3RmZpOGNsT19Ka0hXVXNhU1FvWHN5UE14RnkwU2tUZE9kTU0zdFpwNVcyTzREZF9ISTVYNHVXMzZMekozZkZnSzVjLS0xTEl6MThHcnFrVjNtTGVpZGZXRDhoazFiRDR0MURyR25SUWhKT0k?oc=5",
@@ -912,7 +946,7 @@
       "published_at": "2026-12-26T13:25:07+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE1WN0VTa19xTEFWTjkwWHVmd2JGT2d4SFJDMWFqOXZGSC0yNWF1b0huQmFDMW9yd0FOYklBWjZzQVlYS0M1MlJDbzljVXpueVl0aTh6cVdoTnFIWk9BMEd1cVh5MHE2aGJh?oc=5",
@@ -925,7 +959,21 @@
       "published_at": "2026-12-26T13:02:00+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
+    },
+    {
+      "id": "bili:BV19SSjz2Eik",
+      "artist": "单依纯",
+      "title": "国外声乐老师点评 单依纯 「纯妹妹2.0」收官 现场 LIVE｜过活 烈 本来就不可能 独白 LIVE REACTION",
+      "summary": "不吹不黑 真实点评 团队介绍和声明：https://b23.tv/RQj83Im 商业合作/演出邀约请私信或联系: clubzero@qq.com Rozette官方简介：https://clubzeromedia.com/rozette",
+      "url": "http://www.bilibili.com/video/av117850916260532",
+      "platform": "B站",
+      "category": "视频/现场",
+      "published_at": "2026-12-26T13:00:00+00:00",
+      "source": "B站公开视频搜索",
+      "provider": "B站公开搜索接口（可能受风控影响）",
+      "author": "JKAI杰凯",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiY0FVX3lxTFB0TjNYS1JTSmpiTHVHUkx4Y1phNURJXzNJc0x0UkctZlhSS2ZDN2FETVNzdHNTRkc5dE8tREg3aUFpZTBjZmN4b2pkUlZHbWhkRmltUGJvSGNpRmQ3VEJfUkg1OA?oc=5",
@@ -938,7 +986,7 @@
       "published_at": "2026-12-26T12:22:00+00:00",
       "source": "单依纯",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTFA5akxSUU1lbVZtelM2aGdZVlN1VlV5SlZVNzJoc0NaNjBCbDJqRGlKTGdWcGlGaFpDYmFKek1pdEc3eGdoem45QVZrS25QaS05dlhjX2pQeXllTFNmMHB2RVdVcmlGSmZi?oc=5",
@@ -951,7 +999,7 @@
       "published_at": "2026-12-26T12:20:00+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiY0FVX3lxTE1OdHhfRFp5NDRIb0FoRF8xcjF0dHFJS0FSdHgzdXFKdnZlX3pDN0tDc19TejBuWXFRODQtVmg3Q2FvdDhMM1k2elJDRGdLVDlBdjk2VkNBWEZJUVN6UFI0aFJLZw?oc=5",
@@ -964,7 +1012,7 @@
       "published_at": "2026-12-26T12:13:00+00:00",
       "source": "单依纯",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiY0FVX3lxTE4zNnJrX1h4dnZCR0NkTGtGZUFmaVNyT3pjaW9fZ2FPZndFY3I5bHBCLTUyTmVVenFFRE1tbF9xbW9nejNua3RUMUtjd1VfbjZ6UkVPOUJwTHFpOXk2UUxHVUg0OA?oc=5",
@@ -977,7 +1025,7 @@
       "published_at": "2026-12-26T12:02:00+00:00",
       "source": "单依纯",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMia0FVX3lxTE1Mek9IMHBPQWRYc1dMbUgyZ0k5WEVZSWY1SjkzODFoUEpraVlLQmZ6b2VzSU5DczVhbEhLb0hZSjdRdGVraEpjY2tyV0hWaFl3ZGhmVldCdFRoenNQWG9aMkh1XzJSQnJkemJv?oc=5",
@@ -990,7 +1038,21 @@
       "published_at": "2026-12-26T06:36:49+00:00",
       "source": "单依纯",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
+    },
+    {
+      "id": "bili:BV1x8SjzhEGB",
+      "artist": "单依纯",
+      "title": "每次 现场 听假爱都要疯狂惊叹于此蛋的语感...太美了！《假如我们还爱着》 单依纯 【北京day2|261219 纯妹妹2.0|内场4k60帧】",
+      "summary": "好美好美好美好美",
+      "url": "http://www.bilibili.com/video/av117851134431546",
+      "platform": "B站",
+      "category": "视频/现场",
+      "published_at": "2026-12-26T06:27:58+00:00",
+      "source": "B站公开视频搜索",
+      "provider": "B站公开搜索接口（可能受风控影响）",
+      "author": "纯味小笋my",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMicEFVX3lxTE5HdlE3djJSQmJ3Q0JZVFVaZ3Rkd0Y4ZXUxczZNUFB2Y1ZBYUFSRWEybEk3bnJVMGU1Vlg5TlhJZmJDb28welROS0w5V3puWXN0WlRaUlBiT0lhOFZ0ZklCc0tsUVhTQWVrdldNSTZzM1I?oc=5",
@@ -1003,7 +1065,7 @@
       "published_at": "2026-12-26T05:50:46+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMic0FVX3lxTE0xelc0QUNMbExqSkx4NDZnV1R2Zl9JTl9jZHNSODAwZWdBcHJRNGYzU1FwLTZHR1NhcTQ1Mm02eHByUkZpMkVhTUpYSHVla2lqVXBWTm5mdWh4U2hLbHEyWkFvUFFuRFVEeDYwOXRUYWVTSWs?oc=5",
@@ -1016,7 +1078,7 @@
       "published_at": "2026-12-26T05:50:00+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTFB5cnNpRmpqdzBRZ3o3aEgyeG1RZldBOU85eWl4SzRhY2VxYWo3NmVfS05OQlF2Z0lTYklISkNSYVRXTjlkYjdxN25Lck5TOFRQU2wtNHJTRTlXYmFlNk9pLTBfVmdiYWJw?oc=5",
@@ -1029,7 +1091,7 @@
       "published_at": "2026-12-26T05:48:21+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiU0FVX3lxTFBybFg0WldpWnFxM3N1WmF0WjdzTmNvYUlxNWd5QklCdWlJS3ViQ3ZQUHFiZG90OGVsV1FxaFVWaHFxdzNFazdET0FWMFVKdTRqekZz?oc=5",
@@ -1042,7 +1104,7 @@
       "published_at": "2026-12-26T04:54:36+00:00",
       "source": "单依纯",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTFAzbGEtUXZnQ3gyVkZGWVhmMFRadGdCVEdNYlRLSTZPQjFKX3hEXzNCS25NVjNsbl9QWkZ6b3RmdEpwRXhzYlJRdnVlbXdwaXZ0eXJBcEdUZ2ZZbWR0N1pYbTBSRFprVllXdExoUExmV0N2Zw?oc=5",
@@ -1055,7 +1117,7 @@
       "published_at": "2026-12-26T04:46:38+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiY0FVX3lxTE43WW5paS1rdUpnX3dvN3BmRDBPQ0ZkVkdZeENCUlhONjhwQ2s3TDdoMW56cThjMGlUbzlNdzhBUkZjUGp2N0ducHpaa0M0alp3NnFyYXdGNUFHWEluVnd4MVptZw?oc=5",
@@ -1068,7 +1130,7 @@
       "published_at": "2026-12-26T04:37:00+00:00",
       "source": "单依纯",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTFBNVkExb0JKYVU3SVVqdy1GLWotNEtUaE85Q0lSMmNjMVdESDFGZ1BEMVNhZXpPMXZKMHVEbHI3b2ttYjN5cjlkZVE5TjFBdGlGU2RrRU04czhMWTVnT2hUUWJTbXZKN0syODJfTllPX3F5dw?oc=5",
@@ -1081,7 +1143,7 @@
       "published_at": "2026-12-26T04:26:29+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTFB5OFlrdHN0R0ZMNlBDQjJ6aEpERnZSWGxTd0E1ZFhCdERKWWhVMHYwTllzUGRYX05zM2J1cUY2dHRKVUQ1OE4wenMzVExXQzlYanYzV1lxV0RZejhjd3h0dGY0ajgxUGJvaTZKZ3pKbDhtQQ?oc=5",
@@ -1094,7 +1156,7 @@
       "published_at": "2026-12-26T04:25:54+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTE1OQ0lTazlfODBGaktySURaSVhWcEVXLXpGREZmLUtSajBQOHpTT29rN29McUZSekZSYXhjcUVHeVJvQzJJelFzb0dqNGlEbExGb2lYVXJfWVpicHpoSFI2dDNFOERENFJweUpON2lIYjNHZw?oc=5",
@@ -1107,7 +1169,7 @@
       "published_at": "2026-12-26T04:07:15+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTE11eGg5V0dqTFRqaWRmVDZ0bFp3RUJySE13V0I3cExuQURncW4xNV9FdkdsT21LUl96aVlzTXNhNUV1WDFOTUF0bmdnaXkxTzZVMkFmVWZ4cUdtWXphLVhYa3ViS3RDejVhWmRJZm5lTGEwdw?oc=5",
@@ -1120,7 +1182,7 @@
       "published_at": "2026-12-26T03:43:04+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTFA0X0dUT1pTUUJwQkRQc3JFMVItckZEek9fYk44VW45dWRVSTN6X2FDSnVFLUlpY2R3VVU5SGF6SGhRdTRKR2h3anN4eEtrclljMV9pazhXSmNrb09zXzRtN05zanBaek5IQ2FwMTZSank1dw?oc=5",
@@ -1133,7 +1195,7 @@
       "published_at": "2026-12-26T03:23:20+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTE5taUVWSnNxQnludFdNTGxCX0pndmhHZWVXWHJBZ1h4N1JGRWkzeVhKQkhoRFQzakxnWHRlbVYtMU1GYlJHR3NHc3N4eVFqbG9XLUEtbkdwTlRXVmUyc0xabjVEMVoyNVRBRmRBTkV5Zk1lZw?oc=5",
@@ -1146,7 +1208,7 @@
       "published_at": "2026-12-26T03:21:50+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiV0FVX3lxTE15UU1sbjJ5MDJXaUdNcEZLeGdYVzRmWjdaNXFDbl9GQTBfbFJOQkZ4T1RhRmJSV0t5bi0yR1NUbU8weVZwaWpoZGZVdEJsWU50RFZUMHNOYw?oc=5",
@@ -1159,7 +1221,7 @@
       "published_at": "2026-12-26T03:05:00+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTFBHc1l3eDd6ZklpcGtISzdnSFVfdGhUaDR6MjF1ZVBsMWNkekVMaWtUMk5vbnJmMUhQTkVuMVBkWC04R2VtbU5kTXhnX1dvLV9OMUxaUkZUM1pWMHVDbzVLZUpMRXNNY0FUN2FGM3NaVkNWZw?oc=5",
@@ -1172,7 +1234,7 @@
       "published_at": "2026-12-26T03:01:27+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTFBkOWktVUl0TTdqVkhneVBkNzNMa282X0p5UDhYNHBtakpENUV0eFdYeVpCTG9YVEV5aWYwUHFDTXp1TjRvMlNSdmd1Nk5SZU02RS14d2s1Z19FWGNBeWN5dlZqeDRNeW9IQnNnU0J2RkNRdw?oc=5",
@@ -1185,7 +1247,7 @@
       "published_at": "2026-12-26T02:40:54+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTE1EVnRKM3NwcGNJTU1iOGc3SmFDeVBON2VsbGlwWU9uQkJjSERaUWZDRkg4ZDJ6U1FRQmtTVzVQcktaN1AzM0VEZHdhSlRlS2lsbEJtOGwxVWpCVU83cU0tVkJLOHplNTZlLUw1WlNRaUdpdw?oc=5",
@@ -1198,7 +1260,7 @@
       "published_at": "2026-12-26T02:40:33+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTE5OQVpGdDVHVFdFSkNmQUZpWUhSbkl0RlBPTmxFWnphVE9tVHRJenJQeDZ3WHNGRzdlWk1BMi1qRTBfNkxFaHNDTVNtSXdwRDY5bm13a1JkQTJzNUViNjJuZmlMcHNLRUplZnBtSHdzdzZsQQ?oc=5",
@@ -1211,7 +1273,7 @@
       "published_at": "2026-12-26T01:37:13+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiY0FVX3lxTFBGU0xIOEo3UzRmc0xYcEZwQlQxNy1QaUlCVmppcGs4WnlCei13T2owWi1HY1ZMenFJdkRpZXppSmNWUklYcUxueTd6TzNPbktob29LZU1uNGpZNDRBbkg4UDIwMA?oc=5",
@@ -1224,7 +1286,7 @@
       "published_at": "2026-12-26T01:28:00+00:00",
       "source": "单依纯音乐与活动",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMimwFBVV95cUxNaDNqVXcySGZJS05UalNqUlNFYVNIQTVrVFY0YW0xS0NLaUlWek9IeTdUSURVbzNNYkVTUWVRODB6V251ZFpCYkRKTlByNHRJTFJjTTU2S1RpUThLZnVsM2EzdkZ0REx1SlNQZFpVRGFaWmxfbXdIeHczSDBMMFQwYnJfZnl2bDJISmNHZ242V21leVJSZ0RIaDNDUQ?oc=5",
@@ -1237,20 +1299,20 @@
       "published_at": "2026-12-26T01:15:58+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
-      "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTE9zTFNiVEZGWk1SbGF5UzlLekpMclR2YVNSSGx0UmJWM1JkTzVVajRFYXhzYlJ0Qmxsek0xRWtMUF8ydmI3cUxKSEtNOHhNVWR2NThEcjRFZno2VThkbkN6UVZNVk96b0tXVVRCWHFjOVZmQQ?oc=5",
+      "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTFBQZFBuSDIya2ZKNU1DS3l3UzhPeWtMVjU4MlJva25iVnhBbW9uOTZ1elNJSjZ6TmVlVWl4LUswZlZ0UFZvT0xPWEU3R3Focks0bWhJSFV4MHVneFpvcm9yaWdHNFlDdEtLT1BkbU5LaFRadw?oc=5",
       "artist": "音乐圈",
-      "title": "郑容和重返釜山南山高中与后辈合唱 - www.famtimes.co.kr",
-      "summary": "郑容和重返釜山南山高中与后辈合唱 www.famtimes.co.kr",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9zTFNiVEZGWk1SbGF5UzlLekpMclR2YVNSSGx0UmJWM1JkTzVVajRFYXhzYlJ0Qmxsek0xRWtMUF8ydmI3cUxKSEtNOHhNVWR2NThEcjRFZno2VThkbkN6UVZNVk96b0tXVVRCWHFjOVZmQQ?oc=5",
+      "title": "Roy Kim谈演技挑战赛：希望演员能像读台词般朗读歌词 - www.famtimes.co.kr",
+      "summary": "Roy Kim谈演技挑战赛：希望演员能像读台词般朗读歌词 www.famtimes.co.kr",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBQZFBuSDIya2ZKNU1DS3l3UzhPeWtMVjU4MlJva25iVnhBbW9uOTZ1elNJSjZ6TmVlVWl4LUswZlZ0UFZvT0xPWEU3R3Focks0bWhJSFV4MHVneFpvcm9yaWdHNFlDdEtLT1BkbU5LaFRadw?oc=5",
       "platform": "www.famtimes.co.kr",
       "category": "艺人动态",
-      "published_at": "2026-12-25T22:27:00+00:00",
+      "published_at": "2026-12-25T22:49:00+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiV0FVX3lxTE5oSUtialdjNHlsZ21wZXRzek03UkcyS0laWmNGMmFDTzRpbGpuYjI0alNUMGpuT3plT3FFdHI0Uy1acldyWTg2dGt3NVhROWNzRDJpVE1MNA?oc=5",
@@ -1263,7 +1325,7 @@
       "published_at": "2026-12-25T20:24:27+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiakFVX3lxTE4wTVk5dVJ2am5FdmJJVEg3R1FMMkV0RjlzRWZBajQ3QlBGU0JkNXJ5c3dOMGpPZ3FxdzhCbE9lX1p1bWhKLUtOZkNnUzdfVE9FU2J1a1R0RnpYOVQtOC1Ld3g4Mjg2dUtPbGc?oc=5",
@@ -1276,7 +1338,7 @@
       "published_at": "2026-12-25T17:51:46+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiY0FVX3lxTE51ckVCN3JLR1hlNGN4VmpaLVVZOVNwOHlaNHFmV3cwZ1E0RDZhMXZFbmFKNXhhUXVqVmEzb1hfT2VKRHE2S3RxOHVLR09xZ0VFODhRam1kLW5xNjhlTHBobm44MA?oc=5",
@@ -1289,7 +1351,7 @@
       "published_at": "2026-12-25T15:45:57+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE5mZDNVRWY2ZDkwWWZtNTRpZWF2enMwcFJOMGRxdjl2T3EyYk0zVkxlTVBmSkZIaDBINUNlOUtiZkRDTVIzbUstQkVMcXhJMzhaNUFGbjgtakhDVC10dUxmVFE1a1hyTnFG?oc=5",
@@ -1302,7 +1364,7 @@
       "published_at": "2026-12-25T15:06:00+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiV0FVX3lxTFB3ZmtiREF5bGNuNU1CZVM1cmo4RjdWdmp5RmljemRnOUNaekQzOFVLTGtCMDlTQTZwWmtIX0RDWG1xTlBWVUY2a1dmVHlnbkgyT1hfcTRyUQ?oc=5",
@@ -1315,7 +1377,35 @@
       "published_at": "2026-12-25T13:27:53+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
+    },
+    {
+      "id": "bili:BV1i3Suz8Ej3",
+      "artist": "单依纯",
+      "title": "【铁豆钢蛋】歌剧老师锐评新声代歌手曾沛慈、马嘉祺、周菲戈、 单依纯 live 现场",
+      "summary": "【铁豆钢蛋】歌剧老师锐评新声代歌手曾沛慈、马嘉祺、周菲戈、单依纯live现场",
+      "url": "http://www.bilibili.com/video/av117847007168948",
+      "platform": "B站",
+      "category": "视频/现场",
+      "published_at": "2026-12-25T13:27:53+00:00",
+      "source": "B站公开视频搜索",
+      "provider": "B站公开搜索接口（可能受风控影响）",
+      "author": "铁豆钢蛋",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
+    },
+    {
+      "id": "bili:BV1thSuz2E1F",
+      "artist": "单依纯",
+      "title": "单依纯 北京演唱会（1219）：君",
+      "summary": "单依纯北京演唱会（1219）：君",
+      "url": "http://www.bilibili.com/video/av117847057502615",
+      "platform": "B站",
+      "category": "演唱会/活动",
+      "published_at": "2026-12-25T13:08:48+00:00",
+      "source": "B站公开视频搜索",
+      "provider": "B站公开搜索接口（可能受风控影响）",
+      "author": "牧童1987",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTFByNlFpTE5Za0dQcElsRE8wRk1ORTlyZTg4X3dNcnNjZ0VUaDJObUhrT19obWtuamdZbThWR2dRNldkUmZmRklNYThhbEF0elhlaDNNbzVLUkxKV2VmNlRTRm1TVUR1SUtq?oc=5",
@@ -1328,7 +1418,7 @@
       "published_at": "2026-12-25T12:28:00+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiVkFVX3lxTE1WZ0Flakw4eVhfTEY1S3RxTy1ZYjFWQ0hMb0RvOFlZMGE4aFFPWnRhZE9DRWZJa3pXbTZJMXFGMXJaWlc5Q3o0SlZtTHluZEd0enFJYjBB?oc=5",
@@ -1341,7 +1431,21 @@
       "published_at": "2026-12-25T11:53:50+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
+    },
+    {
+      "id": "bili:BV1wkSuzgE4N",
+      "artist": "单依纯",
+      "title": "【𝟒𝐊】 单依纯 《过活 · 烈》棚版MV (Live Films)",
+      "summary": "chunmeimei2.0 @单依纯 北京演唱会D3 Live Film & 录音室audio Remix. Video",
+      "url": "http://www.bilibili.com/video/av117846671753258",
+      "platform": "B站",
+      "category": "演唱会/活动",
+      "published_at": "2026-12-25T11:25:20+00:00",
+      "source": "B站公开视频搜索",
+      "provider": "B站公开搜索接口（可能受风控影响）",
+      "author": "空白时光丿",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMikAFBVV95cUxQeUkwTjFELXpsVjhEUEVidmpIU2JfQ0dvVHNPSnlQcExkMXgteFl0Y1E2Slo4bUlpMlcyVWRQb0N0X19jbFFWUWhLeVlYTkU0dkRJeElOYmlzRUdNa3lTbXhZc3dYT0s5UWROanBaQjlYcGcwMnhkWDl6cGlwSGNXaS0za0NDaDAyOUdFZnNTZ20?oc=5",
@@ -1354,7 +1458,21 @@
       "published_at": "2026-12-25T10:45:00+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
+    },
+    {
+      "id": "bili:BV18pSTz5Eie",
+      "artist": "单依纯",
+      "title": "《天空》【 单依纯 】我们天空何时能成一片☁️",
+      "summary": "《天空》【单依纯】我们天空何时能成一片☁️",
+      "url": "http://www.bilibili.com/video/av117846319307720",
+      "platform": "B站",
+      "category": "艺人动态",
+      "published_at": "2026-12-25T10:05:00+00:00",
+      "source": "B站公开视频搜索",
+      "provider": "B站公开搜索接口（可能受风控影响）",
+      "author": "我们家萨顶顶",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMid0FVX3lxTE9aYzFsTTVkWUwzVWxMM3RNMmxBR0xhOVd0a0tiMk5neHAxNDNnM3hXWDcwOUVsZlJ4Z0lTb1hYU1hndmRHTjlpUFpxZmZ6RXlaaUFOQTRBaFdEaWFpYUc2ZjBmcFRwMC03QTBkOU9FcGhtWkQ2UlFj?oc=5",
@@ -1367,7 +1485,49 @@
       "published_at": "2026-12-25T09:59:08+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
+    },
+    {
+      "id": "bili:BV1iXSTz9EVq",
+      "artist": "单依纯",
+      "title": "北京收官纪念下 单依纯 纯妹妹2.0巡回演唱会4K HiRes 长边全景，收官纪念",
+      "summary": "妹妹3.0再见，感谢这一年的陪伴。 2026.12.20 北京.国家体育馆",
+      "url": "http://www.bilibili.com/video/av117845983826281",
+      "platform": "B站",
+      "category": "演唱会/活动",
+      "published_at": "2026-12-25T09:13:40+00:00",
+      "source": "B站公开视频搜索",
+      "provider": "B站公开搜索接口（可能受风控影响）",
+      "author": "_纯属娱乐",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
+    },
+    {
+      "id": "bili:BV1vXSTz9Efj",
+      "artist": "单依纯",
+      "title": "单依纯 「纯妹妹2.0」演唱会北京站Day3 - Part6",
+      "summary": "单依纯「纯妹妹2.0」演唱会北京站Day3 - Part6 只有在现场的人才能体会到这几首歌的震撼......",
+      "url": "http://www.bilibili.com/video/av117845983827625",
+      "platform": "B站",
+      "category": "演唱会/活动",
+      "published_at": "2026-12-25T08:40:53+00:00",
+      "source": "B站公开视频搜索",
+      "provider": "B站公开搜索接口（可能受风控影响）",
+      "author": "对味Cherry",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
+    },
+    {
+      "id": "bili:BV11YSTzqEpQ",
+      "artist": "单依纯",
+      "title": "单依纯 「纯妹妹2.0」演唱会北京站Day3 - Part5",
+      "summary": "单依纯「纯妹妹2.0」演唱会北京站Day3 - Part5 Ps. 没人告诉我Pocket 4P的12倍这么糊啊......",
+      "url": "http://www.bilibili.com/video/av117845933496197",
+      "platform": "B站",
+      "category": "演唱会/活动",
+      "published_at": "2026-12-25T08:13:08+00:00",
+      "source": "B站公开视频搜索",
+      "provider": "B站公开搜索接口（可能受风控影响）",
+      "author": "对味Cherry",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiV0FVX3lxTFBpNEVYRkdPclhkc2U0aUppWXJFbHZGcWNBTzBuQlhjWlR2NlJlcUYtbEZfSGZpZXBVNm9aN1BlcFR6em5hNGRlWDlFbXdFTEczRTdoNVBucw?oc=5",
@@ -1380,7 +1540,21 @@
       "published_at": "2026-12-25T07:58:35+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
+    },
+    {
+      "id": "bili:BV115SMzzExB",
+      "artist": "单依纯",
+      "title": "单依纯 「纯妹妹2.0」演唱会北京站Day3 - Part4",
+      "summary": "单依纯「纯妹妹2.0」演唱会北京站Day3 - Part4",
+      "url": "http://www.bilibili.com/video/av117845816120852",
+      "platform": "B站",
+      "category": "演唱会/活动",
+      "published_at": "2026-12-25T07:58:35+00:00",
+      "source": "B站公开视频搜索",
+      "provider": "B站公开搜索接口（可能受风控影响）",
+      "author": "对味Cherry",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiV0FVX3lxTE1ZV3pYTDMyeEN3VGxRWFpmTkxqVmUtLVdGWkhlZ21YaThmQk4xTEZzaFRoSmRKVXpkcllYY2w2Zm4zNUxnQnpfRFYzaTJzdkpXWFVwZHJFdw?oc=5",
@@ -1393,7 +1567,21 @@
       "published_at": "2026-12-25T07:55:44+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
+    },
+    {
+      "id": "bili:BV1KVSMzgE5k",
+      "artist": "单依纯",
+      "title": "是什么歌让大家听完全场鼓掌？《君》 单依纯 【北京day2|261219 纯妹妹2.0|内场4k60帧】",
+      "summary": "作为致敬邓丽君小姐的歌，在每次唱完《君》之后，全场的听众不会欢呼，而是一起鼓掌，像是听众与歌手一起在纪念那样美好的一位女士。",
+      "url": "http://www.bilibili.com/video/av117845832767318",
+      "platform": "B站",
+      "category": "艺人动态",
+      "published_at": "2026-12-25T07:47:05+00:00",
+      "source": "B站公开视频搜索",
+      "provider": "B站公开搜索接口（可能受风控影响）",
+      "author": "纯味小笋my",
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiV0FVX3lxTFBxQ1ZjRXhSRnlGNFBFVmhxUTJRVU9renNlWkpmRnJGb2JkRUNUbnhmdHh6UDVfX2xQLUxEalA2d2ZhR044SzM2TTlvNGxqVkJFS3R6bm9qUQ?oc=5",
@@ -1406,7 +1594,7 @@
       "published_at": "2026-12-25T07:17:57+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbkhHY25rNEltVjlIREE1anVFVGI2NjM5cTJORVJ1NVhwcm5Ga1E2ajdyWG9LT2lMOWdnckZENEtRb0ZGclBHU0o0VUlVRm5xN2FLNFlOMGNHRGtQWkRreElWaXBwZjhCYzlmSlFyRzdfREdmSzhFbWdheFZUWGl1dEpXSE1KYkJa?oc=5",
@@ -1419,7 +1607,7 @@
       "published_at": "2026-12-25T06:01:00+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTE4wZTJXY3otLTFnNWhJLUlKcVZmNUR5X0libHhHd2hONEhZMVpOcFFMMzZSOWlOLTFoeWRpVnFQY1hFYnBENEJjb1lfSmRnOERBYzdMLWFmdWw0UlJGaWFoR1V2VTBfWjY4d2JCcGNHQkdDdw?oc=5",
@@ -1432,7 +1620,7 @@
       "published_at": "2026-12-25T05:34:39+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTE9NYlVqeVFjTzAxTVJNU1JGbjk3RTBpSHowbno5aDhhNF9FUUltU3R5bmJYVWJETnhDNU1oTmdHQWpVSXNPcG1tbEY2amc4VUNRekMwaFFOVFhPMEM5YzhQNWZfaV9STEFYS1o0MHRVQUhqUQ?oc=5",
@@ -1445,7 +1633,7 @@
       "published_at": "2026-12-25T05:34:15+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTE1NdU9ScElSay1yQWxmd2M1a19EYkFYc0YwYWdqZnAzaWthai1QMkNYREtLV1FCd1J0NVMwdlhSVUZsUm5iUWl0d25sZ2hVSWNld05kME5RTjFfRm9Da05SVlR6ejdYc0szdFRQMjdta1Y2dw?oc=5",
@@ -1458,7 +1646,7 @@
       "published_at": "2026-12-25T04:25:38+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTE5UWFU3ZGROdDhjRWNOakU1eDBIYlE2RDRyZE1wNjBtTFRtY3JrNXNBYXhvcTBEMUE0VXhVQjV0elRRM0plYVllQ19XR1RMblZ3eGFGcnNzWkZkTm01dTJPSHVtOVpzWmNHTmJvdHFIa1lfdw?oc=5",
@@ -1471,7 +1659,7 @@
       "published_at": "2026-12-25T03:26:08+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTFA0Ykh4NDNuVDNBUlJuMVJlaHhyRVA5MU0yX1V1bkpwQXdMblBJcS1LSHc4TkdNM0NtRmt1X29neE5KbXZZT24wQm5tS2MzaHBIemhDcjFWN2hOMDFVcU10WE5Qakw0cVNOc2FxQ3F3QlJVUQ?oc=5",
@@ -1484,7 +1672,7 @@
       "published_at": "2026-12-25T03:02:06+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTE9FNkZQOGluZ1M3Nl9EXzA2V3Fnek1WRXhLdzFxV2daNEpBUXJxcG42aXcwVlRPaUVfNUpwR0xOUEs2ZXN3MTByanI5SktJTnBCVVExQjEyaVN5Mk04T2trY0w0Z3RmSGZIdm5RUjZnYXZmZw?oc=5",
@@ -1497,7 +1685,7 @@
       "published_at": "2026-12-25T01:37:30+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTE1RTjhubkE0czc4anFubFR4V05ab1NsYUpjcHpmRlNjb2hoOVppRkxnc2ZLdGlCUEtKQXBwTi1WOGZPZWV3WlJTS2F6OVY3M2dObElJSTZ6X05RY0oxdXJCU0llUmhucVgxTG5kcV8wNV9Ddw?oc=5",
@@ -1510,7 +1698,7 @@
       "published_at": "2026-12-25T00:55:58+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTFBmX1ZhOGhDbUx0dXhPUlhtWExxdU16UnJPWVRvQndkNHl1WjFXOGR6R3Rpd3dkUkdnUVZNLWQ3NWJpdHB0ak95SjRxSXNSZGh3RkVoTWdnYjBhY21haFBTRVFLX0ZuUVpOa0tlQVZHOHRxUQ?oc=5",
@@ -1523,7 +1711,7 @@
       "published_at": "2026-12-25T00:53:59+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTE8wOFVTcVA1OW5qZ2lVLTJhZ05kOEVkd00wQnlPU3NnRERETnNUMFl2bE0wX0ZaWGJZWjd1U25tN2ZLUVFBa05YN2wxSWZpU1c0R2lHSlZXdzRtaXdFbS1aOFpPZ2NvTHJRSVVrVENsektJUQ?oc=5",
@@ -1536,7 +1724,7 @@
       "published_at": "2026-12-24T22:27:00+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTE5CbHhwUTMtQmNxbGxvT0VqcmlhUW5aMG84U05hVFFNNVE1OWFib2k0RzA1Z0Fha1Z3cXZVekpzQ0ZxQVByT3doTEhFRFc4aEVNbHBCRU9LVzhfdE5MU1luWmdQVXVCU2JXbjZLV05IemZLZw?oc=5",
@@ -1549,7 +1737,7 @@
       "published_at": "2026-12-24T21:47:00+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTE1QUmlXcERhVl9iU0FLY0FqZjhRck5qMXRkblZyT01HVmVCZHV1aFl6T1ByNDU4VFI2eE5IWXRYNEJjeVdZMHIwWWJqODdTa1FveUVKNUx5ZzRiYXJLaUFxOXBTRThyZnIxM1VfOF9tekVvdw?oc=5",
@@ -1562,7 +1750,7 @@
       "published_at": "2026-12-24T21:28:00+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiXkFVX3lxTE5GcHJqbGJ4cXktWU9jM1BlR3BYX0hQaUJXWUR0SXVnaUFlUDNidVYyUjhWNldDVHA0OWJCT3N5Z1JNUkQyTzI1Slh6U0JNQU5OOEJFOGhYMGN1LTRfZVE?oc=5",
@@ -1575,7 +1763,7 @@
       "published_at": "2026-12-24T20:00:00+00:00",
       "source": "单依纯",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMia0FVX3lxTE9TQWYxX3lOdEQwTGpHdWdHQ2pYWFV5dEFYc0dXTml0TmJCVDhoamptT1Z6X08zNXFYaXdIWktHM0xIVTNWUGtrUmpMcGNWRWY2NThzSjVRMzNzZmg2U0RtcDhPMjN3MExEX0dr?oc=5",
@@ -1588,7 +1776,7 @@
       "published_at": "2026-12-24T18:29:05+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiV0FVX3lxTFA5YUlEeDBOazEtVGhwMlBoWGdjWi14UnJuZy1wdVlNNmFZdk9JNUt4UVNzaFlmbG10RTZIQ3NJQTJJZ3ZVWThNV3ZZd1VDZkdqWjhHRUtaSQ?oc=5",
@@ -1601,7 +1789,7 @@
       "published_at": "2026-12-24T14:38:12+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiY0FVX3lxTE51cEhTbjBSQU1mYWx5ZElBVFlxa2tYQl9lU0dKYXVlOXJQclh3aEJtSzAtcVUzcDRmc2JKXy0ySGtKOVBtY1UyaUd3TWF2MUJMUjJVSlY2S0pDVDUycmEzTXFlRQ?oc=5",
@@ -1614,7 +1802,7 @@
       "published_at": "2026-12-24T14:38:00+00:00",
       "source": "单依纯音乐与活动",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTE9LT1ZHOFJOY0VRTUFrMG01dk5kcHNaay0yWE1ST09LbHpvRG9tTXZmY083ZFRZbFpNNVNvRFZickQ0VDZ4QWduOVUzeXpfTUZLZV9CSDdxSEdSakkzQi1XdDZTSWNYdzVGaVROemNfTnBJdw?oc=5",
@@ -1627,7 +1815,7 @@
       "published_at": "2026-12-24T14:04:34+00:00",
       "source": "单依纯音乐与活动",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiY0FVX3lxTE13amdtU3F1VXlMN3k1M2d6VWo1VXlha09neXNGUWJCT3piSENwQzZHQWJ0WUlYVmNEclRPcHk1bUpCdklUOXRDN0FtWXFTMnZFY0FOQmRFNlFaWDJwbmlWaTdMMA?oc=5",
@@ -1640,7 +1828,7 @@
       "published_at": "2026-12-24T12:53:00+00:00",
       "source": "单依纯",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMioAFBVV95cUxPTDRVTzZWVnZBYjI2SmZjaHVXMTJrUFlMNWk2bkhRWVQyMjN0b3FYMzExd0o0Sm5zNDNPYTY0NU9kQ21RUE1xZUQzMTB5OUpfUnNlUUdrRGt5SFRlMUZxcUtRV1UxSXVjTjQ0bXJldi1ZUk1yUmhQdEo0dkJLc3VQM1dPaHBWbldwS1VvN0tMeUZ5Sy1UZnUzY0N1Yk95aTdf?oc=5",
@@ -1653,7 +1841,7 @@
       "published_at": "2026-12-24T08:16:07+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMihAFBVV95cUxPYkN3MlNLNHdEanh5dXRFcVl1OUlJWnh3V2hPQWxDcFJrWWdKUHdmOExTMFdxTFZlMjJwdXkzUWg4Y1VKaE5KUkg1X1NKeEZIX21QaEEyMFFHQ3dLVTRGa0NfVTRMeVdhUkxnWlBOeUh5RkF2UXpGcjFDQmZvX2lZeFplLWM?oc=5",
@@ -1666,33 +1854,20 @@
       "published_at": "2026-12-24T07:29:37+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
-      "id": "rss:https://news.google.com/rss/articles/CBMiS0FVX3lxTE9tMXpSOEJnWTNfdllDNzh4V3BvTVJLd2ZZX2lnX0ZiY3E1bF9Na3ljeGZVajdIeUJsaEZsOEdxWlJQNUlYNkJOemRjMA?oc=5",
+      "id": "rss:https://news.google.com/rss/articles/CBMiTkFVX3lxTE5VYU1oT0FaZW5oQkM2VXRHai1aZ29pTVVRM3JfLUdhU3BVOUs2RFp5ZmVSazVpWDVPLVBDbTFQWG41ZkdvM0VoSkxTNWRiZw?oc=5",
       "artist": "音乐圈",
       "title": "张杰香港生日演唱会奏响两地文化交融强音 - 360娱乐",
       "summary": "张杰香港生日演唱会奏响两地文化交融强音 360娱乐",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9tMXpSOEJnWTNfdllDNzh4V3BvTVJLd2ZZX2lnX0ZiY3E1bF9Na3ljeGZVajdIeUJsaEZsOEdxWlJQNUlYNkJOemRjMA?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5VYU1oT0FaZW5oQkM2VXRHai1aZ29pTVVRM3JfLUdhU3BVOUs2RFp5ZmVSazVpWDVPLVBDbTFQWG41ZkdvM0VoSkxTNWRiZw?oc=5",
       "platform": "360娱乐",
       "category": "演唱会/活动",
-      "published_at": "2026-12-24T06:55:19+00:00",
+      "published_at": "2026-12-24T06:55:20+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
-    },
-    {
-      "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTE9pX1FJejdCZlN4Nk15RnFKRkdPQWp3enlWeklrRXpCZ0p3cnF3YUlaS3hmQzF0Z2xHejBTNnRHN2xpeGl5Z19ENWhSVU1uMWJvbFViZGo3STF6YWVHR0VDVk1hcUlTOEE0QUQ4dDN4azlwdw?oc=5",
-      "artist": "音乐圈",
-      "title": "太阳分享BIGBANG 2026-2027 WORLD TOUR [XX : COSMOS] 行程：为保持状态与粉丝一同跑步 - www.famtimes.co.kr",
-      "summary": "太阳分享BIGBANG 2026-2027 WORLD TOUR [XX : COSMOS] 行程：为保持状态与粉丝一同跑步 www.famtimes.co.kr",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9pX1FJejdCZlN4Nk15RnFKRkdPQWp3enlWeklrRXpCZ0p3cnF3YUlaS3hmQzF0Z2xHejBTNnRHN2xpeGl5Z19ENWhSVU1uMWJvbFViZGo3STF6YWVHR0VDVk1hcUlTOEE0QUQ4dDN4azlwdw?oc=5",
-      "platform": "www.famtimes.co.kr",
-      "category": "艺人动态",
-      "published_at": "2026-12-24T05:14:21+00:00",
-      "source": "华语音乐圈动态",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiY0FVX3lxTE5wLW5MYkZiYnVvTjA1WVRucTF2eUh6c3RXblJFN0ZqV2hFd0RjSGdPY0hCVDRuM1RTU1NBbjJ2NVNCZjRRRllnQ3pmRGV4VjlDTkpmMnlZdGttbFBDczhkd3k2Zw?oc=5",
@@ -1703,9 +1878,9 @@
       "platform": "新浪网",
       "category": "艺人动态",
       "published_at": "2026-12-24T05:00:00+00:00",
-      "source": "单依纯音乐与活动",
+      "source": "单依纯",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiY0FVX3lxTFB1bHYtd2RSUnljUnNiSjl6Nms2ZkhEMU1NTnEwam5HakZBeWhvbm1QTzNweWFLb3F2VWJWNjFXVkJQY1FTMlJwblVoNFhhWlI2VHlrV0Iwd25qanNfN2RPQVdBVQ?oc=5",
@@ -1718,7 +1893,7 @@
       "published_at": "2026-12-24T04:33:00+00:00",
       "source": "单依纯",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiaEFVX3lxTE8xSGNva1RHTE1td2xOYnNLck5hMlI3ZVdOOG80YUhyV2U4dnZUUXFlRFF0UW1IMmxFT0dWa3BaeFlfMy1UalF0NHd0STIzOVlKUGlnQVBrZXVCeFR4NzQ3RVM5am41Umx5?oc=5",
@@ -1731,7 +1906,7 @@
       "published_at": "2026-12-24T04:17:00+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiVkFVX3lxTE52NnFyMmp1N25UN0RDXzJTV2FzZkV1RjlIamhSTjFJVFpsdUt4dU92bThwNjZWbzhXMmRsMnN0Tm9aNW5GdzhEVGhiZUQwdGNySktxcTVn?oc=5",
@@ -1744,7 +1919,7 @@
       "published_at": "2026-12-24T02:32:36+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTE1Nang4a3FvRlNOMWkydmxQWWZfd2RUdS1ZYy0xQjNKbGVoMnpQdDFfY0VXdkpJZ0RuQURUalVoWGdxYks5U1FsN2VXMTNQOFVLamsycGd2dWxRd2FZUzhsYTlOOFlGTEdMb2FQMzJjN3EzQQ?oc=5",
@@ -1757,7 +1932,7 @@
       "published_at": "2026-12-24T01:36:12+00:00",
       "source": "华语音乐圈动态",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiU0FVX3lxTE4wMHNoUU1LTjVxeHlpS3dUR3NRWFZ0WFI3WTZmVk9pa25MSHh0UFRockhrVmxvN3JYdmlkTkJ2WDdSM05zd3NzWnVJLUU4MVlFcHBV?oc=5",
@@ -1770,7 +1945,7 @@
       "published_at": "2026-12-23T21:14:59+00:00",
       "source": "单依纯",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiU0FVX3lxTE9hNWpHanZYVkVfVnpMT3ZUQ2JrYlhhNkdaS3p0bnVQbVo4Y0NGSml5eDRuTEVIWDZCeV8yZ1pRY01DQ3BscS00aDhnNm5JbFFvQnFv?oc=5",
@@ -1781,9 +1956,9 @@
       "platform": "网易新闻客户端",
       "category": "演唱会/活动",
       "published_at": "2026-12-23T21:03:22+00:00",
-      "source": "单依纯",
+      "source": "单依纯音乐与活动",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiU0FVX3lxTFBrY0dSVzNUNVYtOEtZTUYxbUVoeUJwb01BNFdBczhQZzJJMkxTY25VSko2TFloeE1mWE80Vk4zMW10SmVnLV9GSE9GNTVMbHRUY3ZJ?oc=5",
@@ -1796,7 +1971,7 @@
       "published_at": "2026-12-23T20:56:02+00:00",
       "source": "单依纯",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiU0FVX3lxTE1YUkxnV3BMVFFEd004cDNzQ1B2OG5EcFU0ZmtPM092QmdBWF9RcFZwbzFWQnNwbDNCaWZ1Vkx3OGFSZmpVLUx6amJCYkNXWUlkX09B?oc=5",
@@ -1809,7 +1984,7 @@
       "published_at": "2026-12-23T16:04:30+00:00",
       "source": "单依纯",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMikgFBVV95cUxQeDF4VHBnOW9lYml6QnpmaFF6NkR3SDNFeXZvaWJHbGpSbFRrbmJuVGlraHlxbjNvQUpVOFF6c2JzOEdUWnlJNFZKOW5wMTNFdmUtMHNwTjMzZkswYVJZUUd0Q3FsZXRwcnNyYTdiS0JWY0cwRFZZY25tc3dyXzZLMWNuVkFiOGxSSTlISDRCUThHQQ?oc=5",
@@ -1822,7 +1997,7 @@
       "published_at": "2026-12-23T12:44:06+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMiV0FVX3lxTFBpbmhSbUwwamZxbFBiVTRzT3JNV2hqZ0ZyU3VpdWxONmF4NUJKY3B6di1mQWZGSHN1aHJmYzROSjhWell0Vl90QTRNVmNYcWdJVHlnSTh1NA?oc=5",
@@ -1835,7 +2010,7 @@
       "published_at": "2026-12-23T11:40:25+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     },
     {
       "id": "rss:https://news.google.com/rss/articles/CBMijgFBVV95cUxNSEl5aXlVVnpsSjZJb0gtMGtGcnJjMmlSUkJFdlh6Rnp4OTBBcHdrY2NJLWFSd1A5V2NteHZDaUxodlhfNGQ2cUFEcnZFdVRCMlB1a0YyUzN1bzRvSl8tU0hQLWYwVnhOd2xkTjBEVVF1eDN1aXExQ1l4b3lEMDNFVzAwRDZXSlRIa1VYSm5B?oc=5",
@@ -1848,163 +2023,7 @@
       "published_at": "2026-12-23T10:51:02+00:00",
       "source": "单依纯社交平台公开索引",
       "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
-    },
-    {
-      "id": "rss:https://news.google.com/rss/articles/CBMijgFBVV95cUxQSmE0ZFdUX0s5TGNPQUg5YUpvZWdwTFJtd1k1QnY2c3FJakhTY2ZwcFJCVTBaSjZ4UWsyQmdBZUlQQ3c4cUFvQzN5VW5icG1iVDQyTmk4WkhqUnZpM1l3MG5GUFRwTHpQc2c3UUNRZklpQmoza1NwNzVKTHNySTd1Q25nOXc2allER2lNY3Vn?oc=5",
-      "artist": "单依纯",
-      "title": "单依纯25岁微博生日直播2026.12.23_哔哩哔哩 - Bilibili",
-      "summary": "单依纯25岁微博生日直播2026.12.23_哔哩哔哩 Bilibili",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQSmE0ZFdUX0s5TGNPQUg5YUpvZWdwTFJtd1k1QnY2c3FJakhTY2ZwcFJCVTBaSjZ4UWsyQmdBZUlQQ3c4cUFvQzN5VW5icG1iVDQyTmk4WkhqUnZpM1l3MG5GUFRwTHpQc2c3UUNRZklpQmoza1NwNzVKTHNySTd1Q25nOXc2allER2lNY3Vn?oc=5",
-      "platform": "Bilibili",
-      "category": "艺人动态",
-      "published_at": "2026-12-23T10:25:35+00:00",
-      "source": "单依纯社交平台公开索引",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
-    },
-    {
-      "id": "rss:https://news.google.com/rss/articles/CBMiY0FVX3lxTFAtVlBGMHB1c1lTOUF3SGRRejhCajFoaGJkRWhyb1BSdzZaQkdRWklrV3RWOHcwS0hyc0JuckFWeXBUbDd4TVNIaVhQbVFmZm1YT2RGNExoZ1VNc2h1VHg4aVJjRQ?oc=5",
-      "artist": "音乐圈",
-      "title": "周深新歌：英文原词是热恋，中文译词却是自我剖析|Enough|Cirkut|周深|全英文专辑_新浪新闻 - 新浪网",
-      "summary": "周深新歌：英文原词是热恋，中文译词却是自我剖析|Enough|Cirkut|周深|全英文专辑_新浪新闻 新浪网",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFAtVlBGMHB1c1lTOUF3SGRRejhCajFoaGJkRWhyb1BSdzZaQkdRWklrV3RWOHcwS0hyc0JuckFWeXBUbDd4TVNIaVhQbVFmZm1YT2RGNExoZ1VNc2h1VHg4aVJjRQ?oc=5",
-      "platform": "新浪网",
-      "category": "新歌/专辑",
-      "published_at": "2026-12-23T09:59:00+00:00",
-      "source": "华语音乐圈动态",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
-    },
-    {
-      "id": "rss:https://news.google.com/rss/articles/CBMijAFBVV95cUxNTk9HZ0lnVHI3bURMNDlWekN0WjNTX3lsdjEyTVZVRUNueGxhSW5icldmNHROUXJ6VHZaeXc4UWRLWU1FVGxQcndzNHBBTGNudUFzOURyNXluR19ZUXFpM05lOW14dlpiZk5yZEduSi1vaUhyOE1hNUc3N0NnT3N1eFdlR1I4VG1YSW5Fdg?oc=5",
-      "artist": "音乐圈",
-      "title": "她是隐藏最深的富婆，21岁胜过王菲却主动过气，今活成想要的样子 - 搜狐网",
-      "summary": "她是隐藏最深的富婆，21岁胜过王菲却主动过气，今活成想要的样子 搜狐网",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNTk9HZ0lnVHI3bURMNDlWekN0WjNTX3lsdjEyTVZVRUNueGxhSW5icldmNHROUXJ6VHZaeXc4UWRLWU1FVGxQcndzNHBBTGNudUFzOURyNXluR19ZUXFpM05lOW14dlpiZk5yZEduSi1vaUhyOE1hNUc3N0NnT3N1eFdlR1I4VG1YSW5Fdg?oc=5",
-      "platform": "搜狐网",
-      "category": "艺人动态",
-      "published_at": "2026-12-23T09:49:00+00:00",
-      "source": "华语音乐圈动态",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
-    },
-    {
-      "id": "rss:https://news.google.com/rss/articles/CBMixAFBVV95cUxNU1ZHRDdQT3MwTk1IYWt0cHprV3dRTk9BZnMxem1UU0N6VmtOMmJVRnRsT3NyUVcxSXMwZTJGWUt4OWJfTWJWMWM1VWNJM2RTVTNLckNITWtLcEg2RExUYjZETG0zSm5lRGQtN1BNVXlxNmRmQjFCZURQTGFxYUw1S2NuV1ZLTkJRUUtkTU1maXN6a1pfa0xyYmhFLTJ2aVI1M0pvZk9wV2VGUzBiWDJjOGd2c3doalNjck5FNFlqRmI3Wlox?oc=5",
-      "artist": "音乐圈",
-      "title": "BTS在新加坡：追星的名人与国务资政李显龙Instagram账号管理员现身演唱会 - The Straits Times",
-      "summary": "BTS在新加坡：追星的名人与国务资政李显龙Instagram账号管理员现身演唱会 The Straits Times",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNU1ZHRDdQT3MwTk1IYWt0cHprV3dRTk9BZnMxem1UU0N6VmtOMmJVRnRsT3NyUVcxSXMwZTJGWUt4OWJfTWJWMWM1VWNJM2RTVTNLckNITWtLcEg2RExUYjZETG0zSm5lRGQtN1BNVXlxNmRmQjFCZURQTGFxYUw1S2NuV1ZLTkJRUUtkTU1maXN6a1pfa0xyYmhFLTJ2aVI1M0pvZk9wV2VGUzBiWDJjOGd2c3doalNjck5FNFlqRmI3Wlox?oc=5",
-      "platform": "The Straits Times",
-      "category": "演唱会/活动",
-      "published_at": "2026-12-23T06:34:00+00:00",
-      "source": "华语音乐圈动态",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
-    },
-    {
-      "id": "rss:https://news.google.com/rss/articles/CBMiwAFBVV95cUxOaWlyZnI4UUtBN2wyNGJacjUwRnFZVUVJaEpEV0VpRTM5bHZ3MGJkalpJMWtISTdSWjkzRGxiMVlOZTh5NlNYMlg2ejk3Z2Q5TllxZTQ5VndnTzB3MkdremtvSlozbkV3NUVzYVlnUmpkTng0REpRLVNUN1psMnI0Q1pZQm9GQkh1bjh0eGVySWl2V1JTanBfM1RTTHFhWDYxemI3UFIyR1Fqb2o4VVh6clduZkM4anBlcVBQSElVaUw?oc=5",
-      "artist": "音乐圈",
-      "title": "ARMY众生相：肾病患者、听障粉丝与家政工共赏BTS演唱会 - The Straits Times",
-      "summary": "ARMY众生相：肾病患者、听障粉丝与家政工共赏BTS演唱会 The Straits Times",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOaWlyZnI4UUtBN2wyNGJacjUwRnFZVUVJaEpEV0VpRTM5bHZ3MGJkalpJMWtISTdSWjkzRGxiMVlOZTh5NlNYMlg2ejk3Z2Q5TllxZTQ5VndnTzB3MkdremtvSlozbkV3NUVzYVlnUmpkTng0REpRLVNUN1psMnI0Q1pZQm9GQkh1bjh0eGVySWl2V1JTanBfM1RTTHFhWDYxemI3UFIyR1Fqb2o4VVh6clduZkM4anBlcVBQSElVaUw?oc=5",
-      "platform": "The Straits Times",
-      "category": "演唱会/活动",
-      "published_at": "2026-12-23T06:17:00+00:00",
-      "source": "华语音乐圈动态",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
-    },
-    {
-      "id": "rss:https://news.google.com/rss/articles/CBMiY0FVX3lxTE9aT2lfbHk3RXl3MmxCRTRYQ3p2ZlM1dEExX2M3YlREd2VndEQzSDZVRjNISmEzNTRxNWJPN0JyVF9CWVpBdlpYbFl1QktXQ0U4MENBdi00OE10RE94Nm52akMwUQ?oc=5",
-      "artist": "单依纯",
-      "title": "关于丁太升点评单依纯新歌，群内这样说 - 新浪网",
-      "summary": "关于丁太升点评单依纯新歌，群内这样说 新浪网",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9aT2lfbHk3RXl3MmxCRTRYQ3p2ZlM1dEExX2M3YlREd2VndEQzSDZVRjNISmEzNTRxNWJPN0JyVF9CWVpBdlpYbFl1QktXQ0U4MENBdi00OE10RE94Nm52akMwUQ?oc=5",
-      "platform": "新浪网",
-      "category": "新歌/专辑",
-      "published_at": "2026-12-23T05:08:00+00:00",
-      "source": "单依纯音乐与活动",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
-    },
-    {
-      "id": "rss:https://news.google.com/rss/articles/CBMiV0FVX3lxTE81QnFqSUh2S0ZVZ3hibGl6cDk3RV9wMFF5VFhzVW5tYTZZSnJSS1FoRTBfRnRvYUZZSUwwS1VDUm1BZkxpVU4zeFdhUVY1ZkNRQ2pnM2x5bw?oc=5",
-      "artist": "单依纯",
-      "title": "单依纯生日快乐_哔哩哔哩 - Bilibili",
-      "summary": "单依纯生日快乐_哔哩哔哩 Bilibili",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE81QnFqSUh2S0ZVZ3hibGl6cDk3RV9wMFF5VFhzVW5tYTZZSnJSS1FoRTBfRnRvYUZZSUwwS1VDUm1BZkxpVU4zeFdhUVY1ZkNRQ2pnM2x5bw?oc=5",
-      "platform": "Bilibili",
-      "category": "艺人动态",
-      "published_at": "2026-12-23T04:22:12+00:00",
-      "source": "单依纯社交平台公开索引",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
-    },
-    {
-      "id": "rss:https://news.google.com/rss/articles/CBMiVkFVX3lxTFBOZkFIRm92OXAxVUtqODF5eWdjaFBoV1Q3QUItVjlhaUhDZk1Hd3lCVlpqTTk0LUk0Sl8zOGZWdThUeEk1aENNZWF1VkhFNmlRQUtteXJ3?oc=5",
-      "artist": "单依纯",
-      "title": "12月16日江苏卫视官宣2027跨年首波阵容，18岁出道28天的贝儿与单依纯刘宇宁李佳薇同批入选 - 腾讯新闻",
-      "summary": "12月16日江苏卫视官宣2027跨年首波阵容，18岁出道28天的贝儿与单依纯刘宇宁李佳薇同批入选 腾讯新闻",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBOZkFIRm92OXAxVUtqODF5eWdjaFBoV1Q3QUItVjlhaUhDZk1Hd3lCVlpqTTk0LUk0Sl8zOGZWdThUeEk1aENNZWF1VkhFNmlRQUtteXJ3?oc=5",
-      "platform": "腾讯新闻",
-      "category": "演唱会/活动",
-      "published_at": "2026-12-23T03:45:42+00:00",
-      "source": "单依纯",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
-    },
-    {
-      "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTE5XWlI4UG5CdFpCUEhjQ2szRHhzMm5CZG0zMEhBZG16dFdpMmRjOWRrZHg1WDFUcDExaWYyYlRiSlNaV0t6VjNwZy1FdW04X1hfTUM4LUR0R0dhTnY4aVBWWS1vd3RobExzTXZDVFlzQm5ZUQ?oc=5",
-      "artist": "音乐圈",
-      "title": "Kangnam与林元熙奔波5小时终买到宝可梦卡包 - www.famtimes.co.kr",
-      "summary": "Kangnam与林元熙奔波5小时终买到宝可梦卡包 www.famtimes.co.kr",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5XWlI4UG5CdFpCUEhjQ2szRHhzMm5CZG0zMEhBZG16dFdpMmRjOWRrZHg1WDFUcDExaWYyYlRiSlNaV0t6VjNwZy1FdW04X1hfTUM4LUR0R0dhTnY4aVBWWS1vd3RobExzTXZDVFlzQm5ZUQ?oc=5",
-      "platform": "www.famtimes.co.kr",
-      "category": "艺人动态",
-      "published_at": "2026-12-23T03:38:13+00:00",
-      "source": "华语音乐圈动态",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
-    },
-    {
-      "id": "rss:https://news.google.com/rss/articles/CBMibEFVX3lxTFAwVmJEcWJNaFJpUWwtcXoyZmpYc2FxMktmc2JLQVppb0lyN3h1WDFMRm1wenZ5LXRVZkw3aExJRGNjeEtfd2phN2NGWWFDdkZpX3c2alE3ZVNzUmQ2cG56VHVER2dGeWY4MzFMZQ?oc=5",
-      "artist": "单依纯",
-      "title": "单依纯工作室切错单依纯账号 手滑乌龙引发共鸣 - 中华网",
-      "summary": "单依纯工作室切错单依纯账号 手滑乌龙引发共鸣 中华网",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAwVmJEcWJNaFJpUWwtcXoyZmpYc2FxMktmc2JLQVppb0lyN3h1WDFMRm1wenZ5LXRVZkw3aExJRGNjeEtfd2phN2NGWWFDdkZpX3c2alE3ZVNzUmQ2cG56VHVER2dGeWY4MzFMZQ?oc=5",
-      "platform": "中华网",
-      "category": "艺人动态",
-      "published_at": "2026-12-23T02:46:55+00:00",
-      "source": "单依纯",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
-    },
-    {
-      "id": "rss:https://news.google.com/rss/articles/CBMieEFVX3lxTE5wZEk2eVVWYXB6ZGdraHlUejhEdXE0MVlGUE1MeG1WdnFwbWxDRlF0NWhxSG1iSVl6ckZFS1J2NkFqZnNzQkJEakZTRTFpQi15N0lIZW1acUZrRThWZHFhVDVybTFvd21CMnpfQkd2MERWNUxpZlJJag?oc=5",
-      "artist": "单依纯",
-      "title": "单依纯工作室发布声明：已取得巡演后续场次所有演唱曲目版权。 - 网易新闻客户端",
-      "summary": "单依纯工作室发布声明：已取得巡演后续场次所有演唱曲目版权。 网易新闻客户端",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5wZEk2eVVWYXB6ZGdraHlUejhEdXE0MVlGUE1MeG1WdnFwbWxDRlF0NWhxSG1iSVl6ckZFS1J2NkFqZnNzQkJEakZTRTFpQi15N0lIZW1acUZrRThWZHFhVDVybTFvd21CMnpfQkd2MERWNUxpZlJJag?oc=5",
-      "platform": "网易新闻客户端",
-      "category": "演唱会/活动",
-      "published_at": "2026-12-23T02:39:59+00:00",
-      "source": "单依纯",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
-    },
-    {
-      "id": "rss:https://news.google.com/rss/articles/CBMickFVX3lxTE1VMGtheWxxaDhVY19mU3JzanFoR2x5SDdCWHlWT1ZTSGRtaWdYMU9RWndWNm91dUo2ckdnWjBmOVVjMmRwa192NGRNU09OYVN1R2NCNTN3aWhOZjItYW5xaXc0V0hPYzNZZDgzNFg2bWpPdw?oc=5",
-      "artist": "音乐圈",
-      "title": "CUTIE STREET公开爱知巡演Vlog记录两日行程 - www.famtimes.co.kr",
-      "summary": "CUTIE STREET公开爱知巡演Vlog记录两日行程 www.famtimes.co.kr",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1VMGtheWxxaDhVY19mU3JzanFoR2x5SDdCWHlWT1ZTSGRtaWdYMU9RWndWNm91dUo2ckdnWjBmOVVjMmRwa192NGRNU09OYVN1R2NCNTN3aWhOZjItYW5xaXc0V0hPYzNZZDgzNFg2bWpPdw?oc=5",
-      "platform": "www.famtimes.co.kr",
-      "category": "演唱会/活动",
-      "published_at": "2026-12-23T02:16:11+00:00",
-      "source": "华语音乐圈动态",
-      "provider": "Google News RSS 搜索聚合",
-      "collected_at": "2026-12-27T18:41:32.647098+00:00"
+      "collected_at": "2026-12-27T22:45:15.146818+00:00"
     }
   ]
 }
